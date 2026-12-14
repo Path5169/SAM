@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:12:34",
+  "prompt": "portrait photograph of an elderly Mediterranean fisherman with deep weathered laugh lines, gray beard, wearing a woolen cable-knit sweater, warm directional sunset lighting, shallow depth of field, sharp eyes, natural skin texture",
+  "negative_prompt": "deformed eyes, extra limbs, bad anatomy, blurry, plastic skin, distorted face, watermark",
+  "seed": 2011,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 20.67,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1637.2,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

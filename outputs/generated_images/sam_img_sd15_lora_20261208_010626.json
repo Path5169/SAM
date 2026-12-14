@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "a solitary wooden rowboat anchored on calm turquoise water, morning mist, 35mm film photograph",
+  "final_prompt": "photograph of a solitary wooden rowboat anchored on calm turquoise water, morning mist, 35mm film photograph, authentic real-world materials, subtle environmental wear and realistic lighting, natural dynamic range, unedited documentary style",
+  "negative_prompt": "3d render, cartoon, digital art, plastic texture, synthetic look, airbrushed",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 10,
+  "guidance_scale": 7.5,
+  "seed": 555,
+  "duration_seconds": 586.91,
+  "lease_id": "lease_sd15_lora_1_1796672191",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\generated_images\\sam_img_sd15_lora_20261208_010626.png",
+  "timestamp": "20261208_010626"
+}

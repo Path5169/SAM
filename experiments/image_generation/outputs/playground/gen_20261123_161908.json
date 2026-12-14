@@ -1,0 +1,23 @@
+{
+  "model": "FLUX.1-schnell (12B Flow Transformer)",
+  "quantization": "GGUF (flux1-schnell-Q3_K_S.gguf) + FP8 T5-XXL",
+  "prompt": "extreme macro photograph of an elegant crystal prism reflecting a rainbow beam across obsidian floor, photorealistic, 8k, diffuse ring light, crystalline specular reflections, 100mm f/2.8 macro lens, 1:1 reproduction ratio, razor-thin depth of field",
+  "final_prompt": "extreme macro photograph of an elegant crystal prism reflecting a rainbow beam across obsidian floor, photorealistic, 8k, diffuse ring light, crystalline specular reflections, 100mm f/2.8 macro lens, 1:1 reproduction ratio, razor-thin depth of field",
+  "seed": 777,
+  "steps": 4,
+  "guidance_scale": 0.0,
+  "dimensions": "768x768",
+  "duration_seconds": 186.72,
+  "peak_vram_allocated_mb": 5574.2,
+  "peak_vram_reserved_mb": 5992.0,
+  "director": null,
+  "saved_file": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\outputs\\playground\\gen_20261123_161908.png",
+  "prompt_director": {
+    "mode": "heuristic",
+    "detected_domain": "macro",
+    "applied_style": "macro",
+    "raw_tokens": 20,
+    "expanded_tokens": 60,
+    "within_budget": true
+  }
+}

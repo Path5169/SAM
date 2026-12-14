@@ -1,0 +1,20 @@
+{
+  "id": "sam_textures_088",
+  "domain": "textures",
+  "image_file": "sam_textures_088.png",
+  "caption_file": "sam_textures_088.txt",
+  "caption": "macro texture of genuine brown full-grain leather showing organic pore distribution, natural creasing, and saddle stitching, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "val",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "REJECTED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:58",
+  "reviewed_at": "2026-11-21 20:07:57",
+  "review_notes": "Low contrast (std_dev 11.6) below hygiene gate"
+}

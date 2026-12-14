@@ -1,0 +1,59 @@
+{
+  "connection": {
+    "passed": true,
+    "session_id": "sess_a2c610343b9a",
+    "health": null
+  },
+  "telemetry": {
+    "passed": true,
+    "payload": {
+      "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "vram_total": 6141,
+      "vram_used": 634,
+      "vram_free": 5507,
+      "ram_total": 24205,
+      "ram_used": 15305,
+      "resident_model": "qwen2.5:7b",
+      "emergency_stopped": false
+    }
+  },
+  "memory_stats": {
+    "passed": true,
+    "payload": {
+      "working_focus": "None",
+      "scratchpad_slots": 0,
+      "episodic_count": 1119,
+      "semantic_concepts": 4,
+      "skills_count": 0
+    }
+  },
+  "activity_log": {
+    "passed": true,
+    "count": 0
+  },
+  "tasks_list": {
+    "passed": true,
+    "count": 0
+  },
+  "emergency_stop_resume": {
+    "passed": true
+  },
+  "scenario_A_conversation": {
+    "passed": true,
+    "turn1": "Acknowledged.",
+    "turn2": "The code word you gave us is BLUEBIRD-42."
+  },
+  "scenario_D_file_creation": {
+    "passed": true,
+    "response": "Created 'sam_e2e_verify_1795971335.txt' on your Desktop and wrote the requested text inside it."
+  },
+  "scenario_B_autonomous_task": {
+    "passed": true,
+    "response": "### Autonomous Task [tsk-8ab4e37c27] \u2014 COMPLETED\n\n**Objective:** Inspect this project and summarize its core entry point sam.py\n\n**State:** `COMPLETED`\n\n**Execution Plan (4 steps):**\n\n- `tool`: workspace.find_files\n\n- `tool`: workspace.find"
+  },
+  "scenario_E_cross_session_memory": {
+    "passed": true,
+    "session2_id": "sess_919d04628c66",
+    "response": "I am uncertain about the specific code word you mentioned earlier, as no such information was previously provided in our conversation. Could you please provide more context or clarify your question?"
+  }
+}

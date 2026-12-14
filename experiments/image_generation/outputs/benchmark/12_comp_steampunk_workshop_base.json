@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:20:50",
+  "prompt": "an intricate steampunk inventor workshop packed with brass gears, optical telescopes, glowing vacuum tubes, rolled parchment blueprints on a workbench, clutter with coherent depth and perspective",
+  "negative_prompt": "blurry, unrecognizable blobs, flat lighting, low quality, watermark",
+  "seed": 6077,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 56.41,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 74.4,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:29:52",
+  "prompt": "charming French street cafe storefront with a clearly painted wooden sign above the door reading 'CAFE DE FLORE', outdoor bistro tables and chairs, Paris sidewalk, sunny day",
+  "negative_prompt": "garbled text, illegible squiggles, blurry, low resolution, watermark",
+  "seed": 9011,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 40.89,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 289.1,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

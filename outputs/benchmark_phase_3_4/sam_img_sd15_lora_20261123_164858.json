@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "portrait photograph of an elderly Portuguese fisherman with weathered skin and deep laugh lines, woolen turtleneck sweater, overcast day",
+  "final_prompt": "candid 35mm portrait photograph of portrait photograph of an elderly Portuguese fisherman with weathered skin and deep laugh lines, woolen turtleneck sweater, overcast day, natural skin microtexture, visible pores and subtle imperfections, soft directional natural window light, shot on Kodak Portra 400, f/2.0, unposed authentic expression, slight natural film grain",
+  "negative_prompt": "plastic skin, airbrushed, mannequin, oversaturated, 3d render, cartoon, digital illustration, smooth CGI",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "seed": 1002,
+  "duration_seconds": 20.05,
+  "lease_id": "lease_sd15_lora_2_1795432738",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_sd15_lora_20261123_164858.png",
+  "timestamp": "20261123_164858"
+}

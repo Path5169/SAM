@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "realistic sci-fi habitat greenhouse module on Mars, frosted pressurized glass, hydroponic plant beds, red dust outside",
+  "final_prompt": "authentic architectural photograph of realistic sci-fi habitat greenhouse module on Mars, frosted pressurized glass, hydroponic plant beds, red dust outside, real physical construction materials, concrete and brushed aluminum textures, natural dust motes, realistic ambient daylight, true linear perspective, 24mm tilt-shift lens, documentary photography",
+  "negative_prompt": "cgi, 3d game render, octane render, glowing neon overload, surreal plastic, concept art",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "seed": 1005,
+  "duration_seconds": 36.01,
+  "lease_id": "lease_sd15_lora_5_1795433135",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_sd15_lora_20261123_165535.png",
+  "timestamp": "20261123_165535"
+}

@@ -1,0 +1,253 @@
+"""SAM YouTube Studio plugin.
+
+The plugin owns the orchestration boundary for YouTube-specific capabilities while
+reusing SAM's shared rights gate, tool registry, model system, configuration, and
+logging. Backends are deliberately replaceable: trend research, local media rendering,
+thumbnail generation, metadata, analytics, and official YouTube publishing each live
+behind a small adapter.
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from content_rights import ContentRightsDenied, PublishRightsRequest, RightsDecisionStatus, SourceMaterial, default_gate
+from plugin_system.descriptor import (
+    PluginCapability, PluginConfigSpec, PluginContext, PluginDescriptor, PluginHealth,
+    PluginHealthStatus, PluginMetadata, PluginPermissions,
+)
+from .backends.metadata import MetadataGenerator
+from .backends.pipeline import ContentPipeline
+from .backends.thumbnail import ThumbnailBackend
+from .backends.trend_store import TrendStore
+from .backends.trends import TrendEngine
+from .backends.video import FFmpegVideoBackend
+from .jobs import YouTubeJobStore
+
+
+class YouTubeCapabilityNotImplemented(RuntimeError):
+    """Raised when an optional external backend is unavailable or fails."""
+
+
+def _output_root() -> Path:
+    from config.app_paths import data_root
+    root = data_root() / "youtube_studio"
+    root.mkdir(parents=True, exist_ok=True)
+    return root
+
+
+def _jsonable_trends(items):
+    return [{"title": i.title, "traffic": i.traffic, "url": i.url, "score": i.score, "source": i.source} for i in items]
+
+
+async def research(**kwargs):
+    topic = str(kwargs.get("topic", "")).strip()
+    if not topic:
+        raise ValueError("youtube.research requires a non-empty topic")
+    geo = str(kwargs.get("geo", "IN"))
+    limit = max(1, min(int(kwargs.get("limit", 10)), 50))
+    try:
+        items = TrendEngine(geo=geo).search(topic, limit=limit)
+    except Exception as exc:
+        raise YouTubeCapabilityNotImplemented(f"youtube.research unavailable: {exc}") from exc
+    store = TrendStore()
+    for item in items:
+        store.record(topic=topic, title=item.title, traffic=item.traffic, score=item.score, url=item.url, source=item.source)
+    return {"topic": topic, "geo": geo.upper(), "items": _jsonable_trends(items), "history": store.history(topic, limit=limit), "source": "Google Trends daily RSS"}
+
+
+async def create_video(**kwargs):
+    brief = str(kwargs.get("brief", "")).strip()
+    if not brief:
+        raise ValueError("youtube.create_video requires a non-empty brief")
+    topic = str(kwargs.get("topic", brief[:120])).strip()
+    store = YouTubeJobStore()
+    job = store.create(topic=topic, brief=brief, assets=kwargs.get("assets") or {})
+    images = [Path(x) for x in (kwargs.get("images") or [])]
+    audio = Path(kwargs["audio"]) if kwargs.get("audio") else None
+    if not images:
+        return {"job_id": job.id, "status": job.status, "message": "Job persisted; provide explicit local images to render with FFmpeg."}
+    try:
+        store.update_status(job.id, "EDITING")
+        result = ContentPipeline(output_root=_output_root() / "jobs").build(
+            job_id=job.id, topic=topic, brief=brief, images=images, audio=audio, tags=kwargs.get("tags")
+        )
+        store.update_assets(job.id, result)
+        store.update_status(job.id, "READY", quality_status="pending")
+        return {"job_id": job.id, "status": "READY", "result": result}
+    except Exception as exc:
+        store.update_status(job.id, "FAILED")
+        raise YouTubeCapabilityNotImplemented(f"youtube.create_video media backend failed: {exc}") from exc
+
+
+async def generate_thumbnail(**kwargs):
+    video_id = str(kwargs.get("video_id", "")).strip() or "preview"
+    text = str(kwargs.get("text", video_id)).strip()
+    output = Path(kwargs.get("output_path") or (_output_root() / "thumbnails" / f"{video_id}.jpg"))
+    try:
+        path = ThumbnailBackend().generate(text=text, output_path=output)
+    except Exception as exc:
+        raise YouTubeCapabilityNotImplemented(f"youtube.generate_thumbnail unavailable: {exc}") from exc
+    if video_id != "preview" and YouTubeJobStore().get(video_id):
+        YouTubeJobStore().update_assets(video_id, {"thumbnail_path": str(path)})
+    return {"video_id": video_id, "path": str(path)}
+
+
+async def render_video(**kwargs):
+    images = [Path(x) for x in (kwargs.get("images") or [])]
+    if not images:
+        raise ValueError("youtube.render_video requires images")
+    output = Path(kwargs.get("output_path") or (_output_root() / "renders" / "render.mp4"))
+    audio = Path(kwargs["audio"]) if kwargs.get("audio") else None
+    try:
+        path = FFmpegVideoBackend().render_slideshow(images=images, output_path=output, audio=audio,
+                                                     seconds_per_image=float(kwargs.get("seconds_per_image", 4)))
+    except Exception as exc:
+        raise YouTubeCapabilityNotImplemented(f"youtube.render_video unavailable: {exc}") from exc
+    return {"path": str(path)}
+
+
+async def generate_script(**kwargs):
+    from .backends.script import LocalScriptBackend
+    topic = str(kwargs.get("topic", "")).strip()
+    brief = str(kwargs.get("brief", "")).strip()
+    script = LocalScriptBackend().generate(topic=topic, brief=brief)
+    return {"hook": script.hook, "body": script.body, "outro": script.outro, "text": script.text}
+
+
+async def narrate(**kwargs):
+    text = str(kwargs.get("text", "")).strip()
+    if not text:
+        raise ValueError("youtube.narrate requires text")
+    output = Path(kwargs.get("output_path") or (_output_root() / "audio" / "narration.mp3"))
+    try:
+        from .backends.narration import NarrationBackend
+        path = await NarrationBackend().synthesize_to_file(text, output, voice=kwargs.get("voice"))
+        return {"path": str(path)}
+    except Exception as exc:
+        raise YouTubeCapabilityNotImplemented(f"youtube.narrate unavailable: {exc}") from exc
+
+
+async def generate_metadata(**kwargs):
+    topic = str(kwargs.get("topic", "")).strip()
+    brief = str(kwargs.get("brief", "")).strip()
+    if not topic and not brief:
+        raise ValueError("topic or brief is required")
+    m = MetadataGenerator().generate(topic=topic, brief=brief, tags=kwargs.get("tags"))
+    return {"title": m.title, "description": m.description, "tags": list(m.tags), "category_id": m.category_id}
+
+
+async def get_analytics(**kwargs):
+    video_id = str(kwargs.get("video_id", "")).strip()
+    if not video_id:
+        raise ValueError("youtube.get_analytics requires video_id")
+    try:
+        from .backends.analytics import YouTubeAnalytics
+        from .backends.publisher import YouTubePublisher
+        publisher = YouTubePublisher(credentials_file=kwargs.get("credentials_file"), token_file=kwargs.get("token_file"))
+        return YouTubeAnalytics(publisher).video(video_id)
+    except Exception as exc:
+        raise YouTubeCapabilityNotImplemented(f"youtube.get_analytics unavailable: {exc}") from exc
+
+
+def _build_rights_request(kwargs: dict) -> PublishRightsRequest:
+    materials = tuple(SourceMaterial(name=m.get("name", ""), owned_or_licensed=bool(m.get("owned_or_licensed", False)),
+                                     license_note=m.get("license_note", ""))
+                      for m in kwargs.get("source_materials", []) or [])
+    return PublishRightsRequest(
+        content_id=kwargs.get("video_id", ""), content_type="video", platform="youtube",
+        visibility=kwargs.get("visibility", "private"), ownership_asserted=bool(kwargs.get("ownership_asserted", False)),
+        ownership_statement=kwargs.get("ownership_statement", ""), source_materials=materials,
+        approved_by_human=kwargs.get("approved_by_human"),
+    )
+
+
+async def publish(**kwargs):
+    request = _build_rights_request(kwargs)
+    decision = default_gate().enforce(request)
+    if decision.status == RightsDecisionStatus.DENY:
+        raise ContentRightsDenied("YouTube publish denied by content rights gate")
+    video_path = Path(kwargs.get("video_path", ""))
+    if not video_path.is_file():
+        raise ValueError("youtube.publish requires an existing video_path")
+    try:
+        from .backends.publisher import YouTubePublisher
+        metadata = MetadataGenerator().generate(topic=str(kwargs.get("title", video_path.stem)),
+                                                 brief=str(kwargs.get("description", "")), tags=kwargs.get("tags"))
+        response = YouTubePublisher(credentials_file=kwargs.get("credentials_file"), token_file=kwargs.get("token_file")).upload(
+            video_path=video_path, title=metadata.title, description=metadata.description,
+            tags=metadata.tags, visibility=decision.effective_visibility, category_id=metadata.category_id,
+        )
+        if request.content_id:
+            YouTubeJobStore().update_status(request.content_id, "PUBLISHED", publish_status="published")
+        return {"status": "published", "visibility": decision.effective_visibility, "response": response}
+    except ContentRightsDenied:
+        raise
+    except Exception as exc:
+        raise YouTubeCapabilityNotImplemented(f"youtube.publish backend unavailable or failed: {exc}") from exc
+
+
+async def research_edit_plan(**kwargs):
+    brief = str(kwargs.get("brief", "")).strip()
+    if not brief:
+        raise ValueError("youtube.research_edit_plan requires brief")
+    from .backends.edit_research import EditResearcher, plan_to_dict
+    plan = EditResearcher().plan(brief, assets=kwargs.get("assets"), asset_root=kwargs.get("asset_root"))
+    return plan_to_dict(plan)
+
+
+def _health_check(ctx: PluginContext) -> PluginHealth:
+    return PluginHealth(
+        PluginHealthStatus.HEALTHY,
+        detail="YouTube Studio backends are wired; optional API publishing/analytics require Google OAuth dependencies and credentials.",
+        capability_notes={
+            "youtube.research": "Google Trends daily RSS signal source",
+            "youtube.create_video": "durable jobs + local FFmpeg pipeline when explicit assets are supplied",
+            "youtube.generate_thumbnail": "local Pillow thumbnail backend",
+            "youtube.render_video": "local FFmpeg backend",
+            "youtube.generate_metadata": "deterministic local metadata backend",
+            "youtube.get_analytics": "official YouTube Data API adapter",
+            "youtube.publish": "official YouTube Data API adapter with rights gate",
+        },
+    )
+
+
+PLUGIN = PluginDescriptor(
+    id="youtube_studio",
+    metadata=PluginMetadata(
+        name="YouTube Studio", version="0.2.0",
+        description="Modular YouTube research, content production, analytics, and official publishing.",
+    ),
+    capabilities=[
+        PluginCapability("youtube.research_edit_plan", "Research an appropriate edit style and identify required local/external resources without silently acquiring them.",
+                         {"type": "object", "properties": {"brief": {"type": "string"}, "assets": {"type": "array", "items": {"type": "string"}}, "asset_root": {"type": "string"}}, "required": ["brief"]}, research_edit_plan, "read_only"),
+        PluginCapability("youtube.research", "Research trend signals for a topic.",
+                         {"type": "object", "properties": {"topic": {"type": "string"}, "geo": {"type": "string"}, "limit": {"type": "integer"}}, "required": ["topic"]}, research, "read_only"),
+        PluginCapability("youtube.create_video", "Create a durable video job and optionally render explicit local assets.",
+                         {"type": "object", "properties": {"brief": {"type": "string"}, "topic": {"type": "string"}, "images": {"type": "array", "items": {"type": "string"}}, "audio": {"type": "string"}, "tags": {"type": "array", "items": {"type": "string"}}}, "required": ["brief"]}, create_video, "reversible"),
+        PluginCapability("youtube.generate_thumbnail", "Generate an original local thumbnail.",
+                         {"type": "object", "properties": {"video_id": {"type": "string"}, "text": {"type": "string"}, "output_path": {"type": "string"}}, "required": []}, generate_thumbnail, "reversible"),
+        PluginCapability("youtube.render_video", "Render a slideshow from explicit local assets using FFmpeg.",
+                         {"type": "object", "properties": {"images": {"type": "array", "items": {"type": "string"}}, "audio": {"type": "string"}, "output_path": {"type": "string"}, "seconds_per_image": {"type": "number"}}, "required": ["images"]}, render_video, "reversible"),
+        PluginCapability("youtube.generate_script", "Generate a deterministic baseline script structure from a brief.",
+                         {"type": "object", "properties": {"topic": {"type": "string"}, "brief": {"type": "string"}}, "required": ["brief"]}, generate_script, "read_only"),
+        PluginCapability("youtube.narrate", "Generate narration audio through SAM's existing local SpeechEngine.",
+                         {"type": "object", "properties": {"text": {"type": "string"}, "output_path": {"type": "string"}, "voice": {"type": "string"}}, "required": ["text"]}, narrate, "reversible"),
+        PluginCapability("youtube.generate_metadata", "Generate title, description, tags and category metadata.",
+                         {"type": "object", "properties": {"topic": {"type": "string"}, "brief": {"type": "string"}, "tags": {"type": "array", "items": {"type": "string"}}}}, generate_metadata, "read_only"),
+        PluginCapability("youtube.get_analytics", "Read available YouTube video statistics through the official API.",
+                         {"type": "object", "properties": {"video_id": {"type": "string"}, "credentials_file": {"type": "string"}, "token_file": {"type": "string"}}, "required": ["video_id"]}, get_analytics, "read_only"),
+        PluginCapability("youtube.publish", "Publish through the official YouTube API after the SAM rights gate.",
+                         {"type": "object", "properties": {
+                             "video_id": {"type": "string"}, "video_path": {"type": "string"}, "title": {"type": "string"}, "description": {"type": "string"},
+                             "tags": {"type": "array", "items": {"type": "string"}}, "credentials_file": {"type": "string"}, "token_file": {"type": "string"},
+                             "visibility": {"type": "string", "enum": ["private", "unlisted", "public"]}, "ownership_asserted": {"type": "boolean"},
+                             "ownership_statement": {"type": "string"}, "source_materials": {"type": "array", "items": {"type": "object"}}, "approved_by_human": {"type": "string"}},
+                          "required": ["video_id"]}, publish, "destructive"),
+    ],
+    config=PluginConfigSpec(env_prefix="SAM_YOUTUBE", optional_keys=("CHANNEL_ID", "API_KEY", "OAUTH_TOKEN")),
+    permissions=PluginPermissions(network_access=True, filesystem_write=True,
+                                   credentials_required=("SAM_YOUTUBE_API_KEY", "SAM_YOUTUBE_OAUTH_TOKEN"),
+                                   external_side_effects=True,
+                                   notes="Publishing is restricted to the official API and always passes through ContentRightsGate."),
+    requires_components=["model_orchestrator"], health_check=_health_check,
+)

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reward-system"
+version = "0.1.0"
+description = "Reward component for the SAM digital application."
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["reward_system*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

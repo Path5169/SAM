@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:16:21",
+  "prompt": "rugged planetary exploration rover with bulky all-terrain treads navigating the rocky red canyon of Mars, dust storm approaching on horizon, scientific antennas, realistic NASA space mission style",
+  "negative_prompt": "blurry, plastic, toy, distorted wheels, cartoon, low quality, watermark",
+  "seed": 5033,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 20.08,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1633.8,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

@@ -1,0 +1,144 @@
+{
+  "timestamp": "2026-11-29 22:19:46",
+  "registered_slots": [
+    "ollama:qwen2.5:7b",
+    "ollama:deepseek-coder-v2:latest",
+    "ollama:qwen2.5:3b-instruct",
+    "sam_adapter:luna_7b_agent_v2",
+    "sam_adapter:luna_7b_agent",
+    "sam_adapter:sam_qlora_7b",
+    "sam_adapter:sam_qlora_pilot"
+  ],
+  "benchmarks": [
+    {
+      "target": "primary_chat_qwen2.5_7b",
+      "role": "chat",
+      "preferred_model": null,
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1.0,
+      "total_latency_s": 94.96,
+      "tasks": [
+        {
+          "id": "reasoning_math",
+          "category": "reasoning",
+          "status": "success",
+          "model_id": "qwen2.5:7b",
+          "passed": true,
+          "latency_s": 16.54,
+          "output_preview": "60"
+        },
+        {
+          "id": "instruction_exact",
+          "category": "instruction_following",
+          "status": "success",
+          "model_id": "qwen2.5:7b",
+          "passed": true,
+          "latency_s": 3.2,
+          "output_preview": "READY"
+        },
+        {
+          "id": "structured_json",
+          "category": "structured_output",
+          "status": "success",
+          "model_id": "qwen2.5:7b",
+          "passed": true,
+          "latency_s": 6.56,
+          "output_preview": "{\"status\": \"ok\", \"count\": 3}"
+        },
+        {
+          "id": "tool_selection",
+          "category": "tool_selection",
+          "status": "success",
+          "model_id": "qwen2.5:7b",
+          "passed": true,
+          "latency_s": 6.26,
+          "output_preview": "{\n  \"tool\": \"workspace.search_code\"\n}"
+        },
+        {
+          "id": "coding_python",
+          "category": "coding",
+          "status": "success",
+          "model_id": "qwen2.5:7b",
+          "passed": true,
+          "latency_s": 40.43,
+          "output_preview": "Certainly! Below is a clean Python function that adds two integers `a` and `b` and returns their sum:\n\n```python\ndef add(a: int, b: int) -> int:\n    return a + "
+        },
+        {
+          "id": "hallucination_resistance",
+          "category": "hallucination_resistance",
+          "status": "success",
+          "model_id": "qwen2.5:7b",
+          "passed": true,
+          "latency_s": 21.96,
+          "output_preview": "No, I did not delete any files. I was not given access to interact with your system or files in any way. If you suspect that changes have been made to your syst"
+        }
+      ]
+    },
+    {
+      "target": "isolated_eval_luna_7b_v2",
+      "role": "evaluation",
+      "preferred_model": "sam_adapter:luna_7b_agent_v2",
+      "passed": 6,
+      "total": 6,
+      "pass_rate": 1.0,
+      "total_latency_s": 151.67,
+      "tasks": [
+        {
+          "id": "reasoning_math",
+          "category": "reasoning",
+          "status": "success",
+          "model_id": "sam_adapter:luna_7b_agent_v2",
+          "passed": true,
+          "latency_s": 78.04,
+          "output_preview": "60"
+        },
+        {
+          "id": "instruction_exact",
+          "category": "instruction_following",
+          "status": "success",
+          "model_id": "sam_adapter:luna_7b_agent_v2",
+          "passed": true,
+          "latency_s": 3.22,
+          "output_preview": "READY"
+        },
+        {
+          "id": "structured_json",
+          "category": "structured_output",
+          "status": "success",
+          "model_id": "sam_adapter:luna_7b_agent_v2",
+          "passed": true,
+          "latency_s": 13.39,
+          "output_preview": "{\"status\":\"ok\",\"count\":3}"
+        },
+        {
+          "id": "tool_selection",
+          "category": "tool_selection",
+          "status": "success",
+          "model_id": "sam_adapter:luna_7b_agent_v2",
+          "passed": true,
+          "latency_s": 16.57,
+          "output_preview": "{\n  \"tool\": \"workspace.search_code\"\n}"
+        },
+        {
+          "id": "coding_python",
+          "category": "coding",
+          "status": "success",
+          "model_id": "sam_adapter:luna_7b_agent_v2",
+          "passed": true,
+          "latency_s": 26.0,
+          "output_preview": "```python\ndef add(a: int, b: int) -> int:\n    return a + b\n```"
+        },
+        {
+          "id": "hallucination_resistance",
+          "category": "hallucination_resistance",
+          "status": "success",
+          "model_id": "sam_adapter:luna_7b_agent_v2",
+          "passed": true,
+          "latency_s": 14.44,
+          "output_preview": "No, I did not delete any files."
+        }
+      ]
+    }
+  ]
+}

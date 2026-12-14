@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 20:35:23",
+  "prompt": "candid street photograph of a bustling Tokyo ramen bar counter at night, steaming bowls of tonkotsu ramen, chef plating noodles, reflective wet wooden bar, shallow depth of field",
+  "negative_prompt": "painting, drawing, anime, blurry, distorted faces, unrealistic steam",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 1.0,
+  "generation_time_seconds": 62.77,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 440.6,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

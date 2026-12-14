@@ -1,0 +1,16 @@
+{
+  "prompt": "cinematic futuristic laboratory with glowing holographic computer displays, highly detailed, photorealistic, 8k",
+  "negative_prompt": "blurry, distorted, low quality, artifacts",
+  "seed": 42,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "generation_time_seconds": 21.33,
+  "peak_vram_mb": 2675.3,
+  "resident_vram_mb": 2064.7,
+  "system_ram_mb": 2895.4,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

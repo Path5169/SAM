@@ -1,0 +1,18 @@
+{
+  "id": "sam_materials_117",
+  "domain": "materials",
+  "image_file": "sam_materials_117.png",
+  "caption_file": "sam_materials_117.txt",
+  "caption": "extreme close-up of forged Damascus steel blade displaying intricate organic wavy pattern layers and razor sharp polished bevel, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:57"
+}

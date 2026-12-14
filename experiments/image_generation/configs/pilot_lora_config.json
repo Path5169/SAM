@@ -1,0 +1,20 @@
+{
+  "pretrained_model_name_or_path": "runwayml/stable-diffusion-v1-5",
+  "dataset_dir": "experiments/image_generation/datasets/processed/sam_pilot_v1",
+  "output_dir": "experiments/image_generation/checkpoints/pilot_lora_001",
+  "resolution": 512,
+  "train_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "max_train_steps": 30,
+  "learning_rate": 1e-4,
+  "lr_warmup_steps": 5,
+  "mixed_precision": "fp16",
+  "gradient_checkpointing": true,
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_target_modules": ["to_k", "to_q", "to_v", "to_out.0"],
+  "lora_dropout": 0.0,
+  "logging_steps": 5,
+  "checkpoint_steps": 15,
+  "seed": 42
+}

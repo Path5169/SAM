@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "a red apple on a wooden table",
+  "final_prompt": "photograph of a red apple on a wooden table, authentic real-world materials, subtle environmental wear and realistic lighting, natural dynamic range, unedited documentary style",
+  "negative_prompt": "3d render, cartoon, digital art, plastic texture, synthetic look, airbrushed",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 10,
+  "guidance_scale": 7.5,
+  "seed": null,
+  "duration_seconds": 139.3,
+  "lease_id": "lease_sd15_lora_1_1795970441",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\generated_images\\sam_img_sd15_lora_20261129_221027.png",
+  "timestamp": "20261129_221027"
+}

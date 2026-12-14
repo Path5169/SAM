@@ -1,0 +1,8 @@
+.cs-starters { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; padding: 0 4px 2px; }
+.cs-starters-label { margin-right: 2px; color: var(--subtle); font-size: 10.5px; }
+.cs-starter { padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 999px; background: rgba(16,19,26,.72); color: var(--subtle); font-family: var(--sans); font-size: 11px; cursor: pointer; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.cs-starter:hover { border-color: rgba(125,211,252,.35); background: rgba(125,211,252,.08); color: var(--text); }
+.command-surface { gap: 6px; }
+.cs-bar { min-height: 48px; }
+.cs-bar textarea::placeholder { color: #7f8998; }
+@media (max-width: 600px) { .cs-starters { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-left: 4px; } .cs-starters-label { flex: none; } .cs-starter { flex: none; } }

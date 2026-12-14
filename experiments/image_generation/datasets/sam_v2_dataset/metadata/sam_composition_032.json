@@ -1,0 +1,18 @@
+{
+  "id": "sam_composition_032",
+  "domain": "composition",
+  "image_file": "sam_composition_032.png",
+  "caption_file": "sam_composition_032.txt",
+  "caption": "artisan carpenter workbench with three chisels arranged in order of size to the left of a wooden hand plane, fresh curled wood shavings in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56"
+}

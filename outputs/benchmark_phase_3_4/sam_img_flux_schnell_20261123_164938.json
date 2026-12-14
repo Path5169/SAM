@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "flux_schnell",
+  "original_prompt": "modern autonomous research laboratory interior at dusk, clean industrial workbench with wire bundles and monitors, natural ambient light",
+  "final_prompt": "authentic architectural photograph of modern autonomous research laboratory interior at dusk, clean industrial workbench with wire bundles and monitors, natural ambient light, real physical construction materials, concrete and brushed aluminum textures, natural dust motes, realistic ambient daylight, true linear perspective, 24mm tilt-shift lens, documentary photography",
+  "negative_prompt": "cgi, 3d game render, octane render, glowing neon overload, surreal plastic, concept art",
+  "photorealism_mode": true,
+  "dimensions": [
+    768,
+    768
+  ],
+  "format": "PNG",
+  "steps": 4,
+  "guidance_scale": 0.0,
+  "seed": 1004,
+  "duration_seconds": 356.07,
+  "lease_id": "lease_flux_schnell_4_1795432778",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_flux_schnell_20261123_164938.png",
+  "timestamp": "20261123_164938"
+}

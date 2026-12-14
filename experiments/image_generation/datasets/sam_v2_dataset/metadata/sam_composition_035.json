@@ -1,0 +1,18 @@
+{
+  "id": "sam_composition_035",
+  "domain": "composition",
+  "image_file": "sam_composition_035.png",
+  "caption_file": "sam_composition_035.txt",
+  "caption": "checkerboard surface with a single white marble chess king positioned in the center, flanked by two black obsidian pawns in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56"
+}

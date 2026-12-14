@@ -1,0 +1,23 @@
+{
+  "model": "deepseek-coder-v2:latest",
+  "file_size_on_disk_gb": 8.9,
+  "ollama_runtime": {
+    "name": "deepseek-coder-v2:latest",
+    "total_size_mb": 9781.4,
+    "vram_size_mb": 3999.8,
+    "ram_size_mb": 5781.7,
+    "gpu_offload_percentage": 40.9,
+    "context_length": null,
+    "parameter_size": "15.7B",
+    "quantization": "Q4_0"
+  },
+  "hardware_telemetry": {
+    "vram_total_mb": 6141,
+    "vram_baseline_mb": 2815,
+    "vram_loaded_mb": 4093,
+    "vram_delta_mb": 1278,
+    "system_ram_baseline_mb": 11185.6,
+    "system_ram_loaded_mb": 16760.0,
+    "system_ram_delta_mb": 5574.4
+  }
+}

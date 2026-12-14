@@ -1,0 +1,52 @@
+{
+  "experiment_name": "luna_agent_qlora_v1",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "task_type": "CAUSAL_LM"
+  },
+  "training": {
+    "num_train_epochs": 2,
+    "max_steps": 60,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "learning_rate": 2e-4,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "optim": "paged_adamw_8bit",
+    "max_grad_norm": 0.3,
+    "logging_steps": 5,
+    "eval_steps": 20,
+    "save_steps": 20,
+    "save_total_limit": 2,
+    "max_seq_length": 512,
+    "dataloader_num_workers": 0
+  },
+  "paths": {
+    "train_data": "data/train/train.jsonl",
+    "val_data": "data/validation/validation.jsonl",
+    "output_dir": "checkpoints/luna_agent_qlora",
+    "adapter_export_dir": "adapters/luna_agent_qlora"
+  }
+}

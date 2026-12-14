@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-11-21 20:07:37",
+  "events": [
+    {
+      "timestamp": "2026-11-21 20:07:38",
+      "action": "STATUS_CHANGE_TO_REJECTED",
+      "image_id": "sam_nature_029",
+      "details": {
+        "previous_status": "APPROVED",
+        "new_status": "REJECTED",
+        "previous_caption": "close-up macro of frosted autumn maple leaf with intricate ice crystals lining venation pattern, soft overcast background, sharp focal plane, naturalistic textures, clean balanced lighting",
+        "updated_caption": "close-up macro of frosted autumn maple leaf with intricate ice crystals lining venation pattern, soft overcast background, sharp focal plane, naturalistic textures, clean balanced lighting",
+        "notes": "Low contrast (std_dev 11.9) below hygiene gate"
+      }
+    },
+    {
+      "timestamp": "2026-11-21 20:07:57",
+      "action": "STATUS_CHANGE_TO_REJECTED",
+      "image_id": "sam_textures_088",
+      "details": {
+        "previous_status": "APPROVED",
+        "new_status": "REJECTED",
+        "previous_caption": "macro texture of genuine brown full-grain leather showing organic pore distribution, natural creasing, and saddle stitching, sharp focal plane, naturalistic textures, clean balanced lighting",
+        "updated_caption": "macro texture of genuine brown full-grain leather showing organic pore distribution, natural creasing, and saddle stitching, sharp focal plane, naturalistic textures, clean balanced lighting",
+        "notes": "Low contrast (std_dev 11.6) below hygiene gate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sam_lighting_043",
+  "domain": "lighting",
+  "image_file": "sam_lighting_043.png",
+  "caption_file": "sam_lighting_043.txt",
+  "caption": "dramatic cinematic backlighting on a silhouette figure standing in doorway of fog-filled industrial warehouse, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56"
+}

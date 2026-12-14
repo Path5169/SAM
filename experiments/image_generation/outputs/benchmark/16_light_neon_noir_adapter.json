@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:28:26",
+  "prompt": "moody portrait in a narrow dark alley illuminated entirely by a single flickering crimson neon sign, intense rim lighting on the silhouette, wet pavement reflections, high contrast cinematic noir",
+  "negative_prompt": "flat lighting, washed out, blurry, bright daylight, low contrast, watermark",
+  "seed": 8066,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 58.16,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 416.0,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

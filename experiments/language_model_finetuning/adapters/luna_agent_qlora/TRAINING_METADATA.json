@@ -1,0 +1,29 @@
+{
+  "experiment_name": "luna_agent_qlora_v1",
+  "timestamp": "2026-11-21 21:46:17",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "quantization": "4-bit NormalFloat4 (NF4) with Double Quantization",
+  "precision": "bfloat16",
+  "trainable_parameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "task_type": "CAUSAL_LM"
+  },
+  "steps_completed": 60,
+  "train_loss": 0.9572138508160909,
+  "duration_seconds": 719.67,
+  "peak_vram_mb": 3605.8,
+  "dataset_records_trained": 484,
+  "status": "SUCCESS"
+}

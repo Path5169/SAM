@@ -1,0 +1,20 @@
+{
+  "id": "sam_nature_029",
+  "domain": "nature",
+  "image_file": "sam_nature_029.png",
+  "caption_file": "sam_nature_029.txt",
+  "caption": "close-up macro of frosted autumn maple leaf with intricate ice crystals lining venation pattern, soft overcast background, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "REJECTED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56",
+  "reviewed_at": "2026-11-21 20:07:38",
+  "review_notes": "Low contrast (std_dev 11.9) below hygiene gate"
+}

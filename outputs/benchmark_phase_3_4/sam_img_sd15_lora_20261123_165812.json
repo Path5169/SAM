@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "minimalist architectural study of sharp geometric concrete angles and deep triangular shadow in bright desert sunlight",
+  "final_prompt": "high-resolution documentary landscape photograph of minimalist architectural study of sharp geometric concrete angles and deep triangular shadow in bright desert sunlight, natural weather conditions, authentic atmospheric haze, true geographical foliage, unedited natural color science, shot on medium format camera, realistic depth of field",
+  "negative_prompt": "fantasy painting, saturated oversaturated colors, digital matte painting, cgi",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "seed": 1012,
+  "duration_seconds": 20.05,
+  "lease_id": "lease_sd15_lora_12_1795433292",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_sd15_lora_20261123_165812.png",
+  "timestamp": "20261123_165812"
+}

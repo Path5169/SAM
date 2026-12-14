@@ -1,0 +1,205 @@
+{
+  "dataset_id": "sam_pilot_v1",
+  "version": "1.0.0",
+  "source_description": "Internal SAM Asset Pipeline",
+  "license": "CC0-1.0",
+  "target_resolution": [
+    512,
+    512
+  ],
+  "total_items": 10,
+  "train_count": 8,
+  "val_count": 2,
+  "items": [
+    {
+      "id": "sam_pilot_v1_001",
+      "filename": "sam_pilot_v1_001.png",
+      "relative_path": "val/sam_pilot_v1_001.png",
+      "sha256": "708c43efc0b2e4235d655d0c87aeef170885057f0f01f27d5ba81740a070a33c",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "caption": "a blue quantum crystalline lattice structure with glowing interconnected nodal points, clean sci-fi laboratory render, 8k resolution",
+      "caption_words": 17
+    },
+    {
+      "id": "sam_pilot_v1_002",
+      "filename": "sam_pilot_v1_002.png",
+      "relative_path": "val/sam_pilot_v1_002.png",
+      "sha256": "cc0148d2edc8eb5ce90a7bc0f0a252af740fb314f94a15dfcdbffc9d566ce6af",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "caption": "a vivid emerald green cybernetic matrix cube floating over dark reflections, glowing data grid, neon green lighting, futuristic digital asset",
+      "caption_words": 20
+    },
+    {
+      "id": "sam_pilot_v1_003",
+      "filename": "sam_pilot_v1_003.png",
+      "relative_path": "train/sam_pilot_v1_003.png",
+      "sha256": "0bbe73d54d162da1e129e8825a854c4c24c08aa5a91a956cf8cc50307b6ac75c",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a towering dark metallic alien monolith with etched glowing red hieroglyphs against a stormy horizon, epic science fiction composition",
+      "caption_words": 19
+    },
+    {
+      "id": "sam_pilot_v1_004",
+      "filename": "sam_pilot_v1_004.png",
+      "relative_path": "train/sam_pilot_v1_004.png",
+      "sha256": "1d2e7e9707305fce64bfcc0e356ab9f747f382e2c98509c5d3a2892d3df4d881",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a golden solar flare lens with radiating sunburst beams and circular optical rings, bright cinematic lighting, atmospheric wallpaper",
+      "caption_words": 18
+    },
+    {
+      "id": "sam_pilot_v1_005",
+      "filename": "sam_pilot_v1_005.png",
+      "relative_path": "train/sam_pilot_v1_005.png",
+      "sha256": "1b0f2b7833a55fa6d8bea5762227dc28bbe3afe01571a86020ac319a49872d0d",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a massive planetary orbital ring structure encircling a midnight blue planet, realistic earthshine lighting, photorealistic hard surface sci-fi",
+      "caption_words": 18
+    },
+    {
+      "id": "sam_pilot_v1_006",
+      "filename": "sam_pilot_v1_006.png",
+      "relative_path": "train/sam_pilot_v1_006.png",
+      "sha256": "0de55cd7218d70acf5fed96701d9d0000a1d241b7c8d320b134bfc09de109421",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a defensive plasma energy shield with shimmering blue forcefield arcs on a dark starfield, game asset concept art, highly rendered",
+      "caption_words": 20
+    },
+    {
+      "id": "sam_pilot_v1_007",
+      "filename": "sam_pilot_v1_007.png",
+      "relative_path": "train/sam_pilot_v1_007.png",
+      "sha256": "44039fe437ccd8626c4ebdf402a3e52d15211952130ace5e7b169509195a667a",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a luminescent violet and magenta spiral cosmic nebula in deep space with distant glowing stars, fantasy astronomy artwork, highly detailed",
+      "caption_words": 20
+    },
+    {
+      "id": "sam_pilot_v1_008",
+      "filename": "sam_pilot_v1_008.png",
+      "relative_path": "train/sam_pilot_v1_008.png",
+      "sha256": "481a76376f6426f5a98bb3dac935e7a3fc9105b4af695e7cc8061775874db179",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a glowing cyan holographic spherical core suspended in dark space with glowing concentric rings, cybernetic interface, high contrast, 8k",
+      "caption_words": 19
+    },
+    {
+      "id": "sam_pilot_v1_009",
+      "filename": "sam_pilot_v1_009.png",
+      "relative_path": "train/sam_pilot_v1_009.png",
+      "sha256": "4d31aa6a59ba54b24797687ebe9c2a42b8b6b776aa05d7a5e034d0210b6b78cf",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "an amber glowing fusion reactor lattice with hexagonal power conduits, dark metallic background, warm volumetric lighting, photorealistic",
+      "caption_words": 17
+    },
+    {
+      "id": "sam_pilot_v1_010",
+      "filename": "sam_pilot_v1_010.png",
+      "relative_path": "train/sam_pilot_v1_010.png",
+      "sha256": "28818a82aabfd579d47cf09dc84f42fbe8b48f4722283fc7047187a225ce3626",
+      "source": "Internal SAM Asset Pipeline",
+      "license": "CC0-1.0",
+      "original_dimensions": [
+        512,
+        512
+      ],
+      "processed_dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "caption": "a deep crimson circular hyperspace portal surrounded by red solar flares and dark cosmic dust, dramatic cinematic lighting, concept art",
+      "caption_words": 20
+    }
+  ]
+}

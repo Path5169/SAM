@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:17:57",
+  "prompt": "sprawling futuristic cyberpunk megacity at night, multi-tiered highway overpasses with glowing vehicle light trails, holographic corporate advertisements, dense atmospheric fog, blade runner aesthetic",
+  "negative_prompt": "blurry, washed out, low contrast, messy, noisy, watermark",
+  "seed": 5088,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 50.17,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 45.4,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sam_portraits_023",
+  "domain": "portraits",
+  "image_file": "sam_portraits_023.png",
+  "caption_file": "sam_portraits_023.txt",
+  "caption": "candid photograph of an artisan potter with clay-dusted hands shaping a spinning wet earthenware vase on a pottery wheel, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56"
+}

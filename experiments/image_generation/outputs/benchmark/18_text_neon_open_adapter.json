@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:32:20",
+  "prompt": "glowing blue and violet neon sign mounted on an exposed brick wall spelling the letters 'OPEN 24/7', electrical wires, realistic glass tube reflections and neon glow",
+  "negative_prompt": "misspelled words, blurry, messy glowing blob, distorted font, watermark",
+  "seed": 9073,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 72.67,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 106.4,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

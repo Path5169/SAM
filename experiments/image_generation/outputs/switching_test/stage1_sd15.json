@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-23 16:10:55",
+  "prompt": "a glowing obsidian obelisk in an ancient sandstorm, cinematic lighting, 8k",
+  "negative_prompt": "blurry, low quality, distorted, deformed, watermark",
+  "seed": 42,
+  "steps": 10,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 9.68,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1870.8,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "sam_composition_034",
+  "domain": "composition",
+  "image_file": "sam_composition_034.png",
+  "caption_file": "sam_composition_034.txt",
+  "caption": "laboratory table with four glass test tubes containing amber, cyan, magenta, and clear liquids supported in a brushed aluminum rack, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56"
+}

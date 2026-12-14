@@ -1,0 +1,10 @@
+# runtime/requirements.txt: DEPRECATED
+#
+# This file is a leftover from when runtime/ was a standalone package.
+# All runtime dependencies are now consolidated in the root requirements.txt.
+#
+# Install from the project root:
+#   pip install -r requirements.txt
+#
+# This file is kept to avoid breaking any tooling that references it,
+# but it does not need to be maintained.

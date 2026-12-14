@@ -1,0 +1,84 @@
+{
+  "phase": "3.2",
+  "experiment_name": "luna_7b_agent_phase3_2",
+  "timestamp": "2026-11-23 01:37:45",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "hardware": {
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "dedicated_vram_mb": 6140,
+    "system_ram_gb": 24,
+    "driver_model": "WDDM 3.2",
+    "compute_dtype": "bfloat16"
+  },
+  "architecture": {
+    "quantization": "4-bit NormalFloat4 (NF4) with Double Quantization",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_parameters": 40370176,
+    "trainable_percentage": 0.53,
+    "optimizer": "adamw_torch",
+    "learning_rate": 1.5e-4,
+    "lr_scheduler": "cosine",
+    "gradient_checkpointing": true,
+    "effective_batch_size": 4,
+    "max_seq_length": 320
+  },
+  "dataset": {
+    "train_samples": 630,
+    "validation_samples": 91,
+    "test_samples": 50,
+    "total_samples": 771,
+    "data_path": "data/phase_3_2/"
+  },
+  "execution_metrics": {
+    "total_optimizer_steps": 30,
+    "microbatches_executed": 120,
+    "total_training_duration_seconds": 1944.13,
+    "total_training_duration_minutes": 32.40,
+    "peak_vram_allocated_mb": 7632.0,
+    "peak_working_set_mb": 9314.3,
+    "initial_train_loss": 4.2460,
+    "final_train_loss": 0.9859,
+    "mean_train_loss": 1.4548,
+    "initial_eval_loss": 1.1235,
+    "final_eval_loss": 0.6159,
+    "initial_eval_token_accuracy": 0.7848,
+    "final_eval_token_accuracy": 0.8622,
+    "total_floating_point_ops": 1.0319e15,
+    "status": "SUCCESS"
+  },
+  "step_history": [
+    {"step": 2, "train_loss": 4.2460, "grad_norm": 5.81, "token_accuracy": 0.4832},
+    {"step": 4, "train_loss": 3.6020, "grad_norm": 2.09, "token_accuracy": 0.4759},
+    {"step": 6, "train_loss": 2.5571, "grad_norm": 1.93, "token_accuracy": 0.5870},
+    {"step": 8, "train_loss": 2.2827, "grad_norm": 3.23, "token_accuracy": 0.5567},
+    {"step": 10, "train_loss": 1.5704, "grad_norm": 2.98, "token_accuracy": 0.6953, "eval_loss": 1.1235, "eval_accuracy": 0.7848},
+    {"step": 12, "train_loss": 0.9507, "grad_norm": 1.73, "token_accuracy": 0.8151},
+    {"step": 14, "train_loss": 0.8012, "grad_norm": 1.94, "token_accuracy": 0.8300},
+    {"step": 16, "train_loss": 0.6349, "grad_norm": 1.27, "token_accuracy": 0.8502},
+    {"step": 18, "train_loss": 0.7969, "grad_norm": 1.45, "token_accuracy": 0.8377},
+    {"step": 20, "train_loss": 0.8289, "grad_norm": 1.23, "token_accuracy": 0.8174, "eval_loss": 0.6441, "eval_accuracy": 0.8587},
+    {"step": 22, "train_loss": 0.5551, "grad_norm": 1.16, "token_accuracy": 0.8782},
+    {"step": 24, "train_loss": 0.6993, "grad_norm": 1.04, "token_accuracy": 0.8446},
+    {"step": 26, "train_loss": 0.6274, "grad_norm": 0.92, "token_accuracy": 0.8545},
+    {"step": 28, "train_loss": 0.6830, "grad_norm": 0.80, "token_accuracy": 0.8484},
+    {"step": 30, "train_loss": 0.9859, "grad_norm": 1.17, "token_accuracy": 0.8127, "eval_loss": 0.6159, "eval_accuracy": 0.8622}
+  ],
+  "checkpoints_saved": [
+    "checkpoints/phase_3_2_luna7b/checkpoint-10",
+    "checkpoints/phase_3_2_luna7b/checkpoint-20",
+    "checkpoints/phase_3_2_luna7b/checkpoint-30"
+  ],
+  "final_adapter_export": "experiments/language_model_finetuning/adapters/luna_7b_agent_v2",
+  "root_adapter_sync": "adapters/luna_7b_agent_v2"
+}

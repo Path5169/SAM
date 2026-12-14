@@ -1,0 +1,117 @@
+{
+  "phase": "2.3",
+  "title": "Adversarial Audit and Live Autonomy Validation Report",
+  "timestamp": "2026-11-21T20:38:00+05:30",
+  "environment": {
+    "os": "Windows 11 (win32)",
+    "python": "3.12.10",
+    "hardware": {
+      "cpu": "Intel i5 14th Gen",
+      "gpu": "NVIDIA RTX 4050 6GB VRAM",
+      "ram": "24GB"
+    },
+    "inference_engine": "Ollama (local-first, zero cloud dependencies)"
+  },
+  "audit_verdict": {
+    "status": "PASSED",
+    "call_graph_integrity": "100% PRODUCTION (zero test-only bypasses, zero mocks in execution path)",
+    "permission_enforcement": "AUTHORITATIVE (strict tool whitelisting, wildcard blocking, dangerous shell filtering across all tools)",
+    "independent_verification": "ACTIVE (never relies on self-reported step success; verifies filesystem and test execution)"
+  },
+  "security_audit_findings": {
+    "defects_identified_and_repaired": [
+      {
+        "id": "SEC-01",
+        "component": "security/permission_engine.py",
+        "description": "Dangerous command validation was only checking hand.execute_command instead of inspecting command arguments across any shell/terminal/code tool.",
+        "fix": "Hardened classify_tool_call to recursively inspect arguments ('command', 'cmd', 'script', 'code') and risk tiers across all registered tools against _DANGEROUS_COMMANDS regex."
+      },
+      {
+        "id": "SEC-02",
+        "component": "security/permission_engine.py & autonomy/task_engine/engine.py",
+        "description": "Potential risk of models self-authorizing or granting wildcard approvals ('*' or 'all').",
+        "fix": "Strictly blocked wildcard approvals in grant_task_approval and approve_task; enforced exact registered tool matching and recorded immutable audit entries with timestamps and approver identities."
+      },
+      {
+        "id": "SEC-03",
+        "component": "autonomy/task_engine/engine.py",
+        "description": "Tasks with restricted (Tier 4) risk level prompted for user approval instead of immediately and unconditionally halting.",
+        "fix": "Separated consequential (Tier 3) from restricted (Tier 4). Restricted tasks immediately transition to TaskState.FAILED with explicit security boundary violation log."
+      },
+      {
+        "id": "SEC-04",
+        "component": "agent_system/workspace_policy.py",
+        "description": "Relative paths like '.' normalized against Path.home() rather than the active workspace root.",
+        "fix": "Updated WorkspacePolicy.check() to resolve '.' to allowed_roots[0] to prevent sandbox escape."
+      },
+      {
+        "id": "SEC-05",
+        "component": "runtime/chat/runtime.py",
+        "description": "Sequential consequential steps in an autonomous task did not re-arm PendingAction upon resumption.",
+        "fix": "Implemented _arm_task_approval to recursively re-arm structured PendingAction on resumed tasks awaiting approval for subsequent steps."
+      },
+      {
+        "id": "SEC-06",
+        "component": "autonomy/task_engine/engine.py",
+        "description": "Checkpoint resumption offset was applied blindly even when a task's plan was revised with different steps.",
+        "fix": "Added plan_id validation between task.plan and checkpoint state. Mismatched plan IDs reset resumption offset to 0."
+      },
+      {
+        "id": "SEC-07",
+        "component": "runtime/orchestrator/bootstrap.py & runtime/ui_bridge/connection.py",
+        "description": "Task and tool execution push events were routed to session 'system', which connection.py filtered out from user broadcast feeds.",
+        "fix": "Configured _task_event_sink with session_id=None and updated connection.py to allow system/broadcast feeds to reach connected frontend WebSocket clients."
+      }
+    ]
+  },
+  "acceptance_test_matrix": {
+    "phase_2_3_adversarial_suite": {
+      "file": "tests/integration/test_phase_2_3_adversarial_audit.py",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "tests": [
+        {"name": "test_model_cannot_self_authorize_permissions", "status": "PASSED"},
+        {"name": "test_wildcard_approvals_strictly_blocked", "status": "PASSED"},
+        {"name": "test_unregistered_tool_approval_rejected", "status": "PASSED"},
+        {"name": "test_path_traversal_and_sensitive_locations_blocked", "status": "PASSED"},
+        {"name": "test_shell_execution_boundary_across_all_tools", "status": "PASSED"},
+        {"name": "test_emergency_stop_latches_and_halts_execution", "status": "PASSED"},
+        {"name": "test_task_permission_scoping_and_revocation", "status": "PASSED"},
+        {"name": "test_real_chat_to_completion_with_broken_python_project", "status": "PASSED"},
+        {"name": "test_missing_tool_capability_blocks_cleanly", "status": "PASSED"},
+        {"name": "test_independent_verifier_catches_fake_completion", "status": "PASSED"},
+        {"name": "test_startup_recovery_and_checkpoint_resumption", "status": "PASSED"},
+        {"name": "test_frontend_receives_live_task_and_tool_events", "status": "PASSED"}
+      ]
+    },
+    "phase_2_2_regression_suite": {
+      "file": "tests/integration/test_production_autonomous_loop.py",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "tests": [
+        {"name": "test_a_real_bug_repair_in_disposable_workspace", "status": "PASSED"},
+        {"name": "test_b_multi_step_project_setup", "status": "PASSED"},
+        {"name": "test_c_missing_tool_capability_explanation", "status": "PASSED"},
+        {"name": "test_d_disallowed_operation_boundary_rejection", "status": "PASSED"},
+        {"name": "test_e_checkpoint_recovery_after_simulated_restart", "status": "PASSED"},
+        {"name": "test_f_tool_failure_inspection_and_recovery", "status": "PASSED"}
+      ]
+    }
+  },
+  "version_control": {
+    "gitignore_created": true,
+    "path": ".gitignore",
+    "exclusions_verified": [
+      "experiments/**/.venv",
+      "frontend/node_modules",
+      "frontend/dist",
+      "data/*.db*",
+      "*.safetensors",
+      "*.gguf",
+      ".pytest_cache"
+    ],
+    "safe_git_init_command": "git init && git add .gitignore && git add . && git commit -m 'Initial commit: SAM Definitive Architecture v1.0 through Phase 2.3'"
+  }
+}

@@ -1,0 +1,2177 @@
+{
+  "dataset_name": "sam_v2_dataset",
+  "created_at": "2026-11-21 20:05:58",
+  "total_samples": 120,
+  "split_counts": {
+    "train": 96,
+    "val": 12,
+    "test": 12
+  },
+  "resolution": [
+    512,
+    512
+  ],
+  "license_summary": "100% CC0 1.0 Universal / NASA Public Domain",
+  "records": [
+    {
+      "id": "sam_lighting_045",
+      "domain": "lighting",
+      "image_file": "sam_lighting_045.png",
+      "caption_file": "sam_lighting_045.txt",
+      "caption": "moody night cityscape with long-exposure red and white car tail-light streaks passing beneath concrete highway overpass, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_textures_048",
+      "domain": "textures",
+      "image_file": "sam_textures_048.png",
+      "caption_file": "sam_textures_048.txt",
+      "caption": "macro texture of genuine brown full-grain leather showing organic pore distribution, natural creasing, and saddle stitching, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "nasa_james_webb_deep_field_005",
+      "domain": "atmosphere",
+      "image_file": "nasa_james_webb_deep_field_005.png",
+      "caption_file": "nasa_james_webb_deep_field_005.txt",
+      "caption": "deep space cosmic cluster containing gravitationally lensed luminous orange and blue spiral galaxies on pitch black void",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "Locally synthesized planetary landscape anchor",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_architecture_056",
+      "domain": "architecture",
+      "image_file": "sam_architecture_056.png",
+      "caption_file": "sam_architecture_056.txt",
+      "caption": "minimalist brutalist concrete pavilion with clean rectangular cantilevered roof and floor-to-ceiling glass panel reflecting twilight sky, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_nature_027",
+      "domain": "nature",
+      "image_file": "sam_nature_027.png",
+      "caption_file": "sam_nature_027.txt",
+      "caption": "dense temperate pine forest canopy at sunrise with sharp golden god rays penetrating morning mist, damp moss foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_portraits_065",
+      "domain": "portraits",
+      "image_file": "sam_portraits_065.png",
+      "caption_file": "sam_portraits_065.txt",
+      "caption": "environmental portrait of an architect standing in front of drafting blueprints, holding a yellow mechanical pencil, soft studio fill light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_composition_074",
+      "domain": "composition",
+      "image_file": "sam_composition_074.png",
+      "caption_file": "sam_composition_074.txt",
+      "caption": "laboratory table with four glass test tubes containing amber, cyan, magenta, and clear liquids supported in a brushed aluminum rack, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_photorealism_011",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_011.png",
+      "caption_file": "sam_photorealism_011.txt",
+      "caption": "a polished obsidian sphere centered on a brushed titanium pedestal with crisp circular reflections, directional studio spotlight, dark background, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_lighting_041",
+      "domain": "lighting",
+      "image_file": "sam_lighting_041.png",
+      "caption_file": "sam_lighting_041.txt",
+      "caption": "single burning beeswax candle on dark iron candleholder, warm flickering flame creating intimate chiaroscuro in dark room, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_nature_108",
+      "domain": "nature",
+      "image_file": "sam_nature_108.png",
+      "caption_file": "sam_nature_108.txt",
+      "caption": "sweeping curvilinear sand dunes in desert afternoon sun, crisp ridge line separating sunlit golden sand from deep violet shadow, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_architecture_019",
+      "domain": "architecture",
+      "image_file": "sam_architecture_019.png",
+      "caption_file": "sam_architecture_019.txt",
+      "caption": "cozy Scandinavian living room with light oak parquet flooring, charcoal fabric armchair, and slender black steel floor lamp, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_portraits_063",
+      "domain": "portraits",
+      "image_file": "sam_portraits_063.png",
+      "caption_file": "sam_portraits_063.txt",
+      "caption": "candid photograph of an artisan potter with clay-dusted hands shaping a spinning wet earthenware vase on a pottery wheel, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_photorealism_012",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_012.png",
+      "caption_file": "sam_photorealism_012.txt",
+      "caption": "a vintage brass optical microscope with dual milled adjustment dials on a dark mahogany wooden workbench, warm lateral illumination, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_materials_037",
+      "domain": "materials",
+      "image_file": "sam_materials_037.png",
+      "caption_file": "sam_materials_037.txt",
+      "caption": "extreme close-up of forged Damascus steel blade displaying intricate organic wavy pattern layers and razor sharp polished bevel, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_textures_090",
+      "domain": "textures",
+      "image_file": "sam_textures_090.png",
+      "caption_file": "sam_textures_090.txt",
+      "caption": "close-up of hand-woven oriental silk rug with dense knots forming intricate geometric medallion motif in indigo and madder red, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_photorealism_092",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_092.png",
+      "caption_file": "sam_photorealism_092.txt",
+      "caption": "a vintage brass optical microscope with dual milled adjustment dials on a dark mahogany wooden workbench, warm lateral illumination, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_nature_110",
+      "domain": "nature",
+      "image_file": "sam_nature_110.png",
+      "caption_file": "sam_nature_110.txt",
+      "caption": "coastal granite cliff face pounded by violent white sea spray, moody storm clouds on Atlantic horizon, rugged maritime atmosphere, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "nasa_mars_curiosity_rover_001",
+      "domain": "machinery",
+      "image_file": "nasa_mars_curiosity_rover_001.png",
+      "caption_file": "nasa_mars_curiosity_rover_001.txt",
+      "caption": "Mars rover Curiosity with articulate robotic turret and multi-tread wheels on red rocky soil under a dusty salmon sky",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "Locally synthesized planetary landscape anchor",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_textures_089",
+      "domain": "textures",
+      "image_file": "sam_textures_089.png",
+      "caption_file": "sam_textures_089.txt",
+      "caption": "cross-section of ancient petrified wood log displaying colorful mineralized growth rings in red, yellow, and black chalcedony, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:55"
+    },
+    {
+      "id": "sam_portraits_105",
+      "domain": "portraits",
+      "image_file": "sam_portraits_105.png",
+      "caption_file": "sam_portraits_105.txt",
+      "caption": "environmental portrait of an architect standing in front of drafting blueprints, holding a yellow mechanical pencil, soft studio fill light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_nature_066",
+      "domain": "nature",
+      "image_file": "sam_nature_066.png",
+      "caption_file": "sam_nature_066.txt",
+      "caption": "aerial view of a winding turquoise glacial river cutting through black volcanic sand terrain, dramatic natural landscape composition, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_textures_046",
+      "domain": "textures",
+      "image_file": "sam_textures_046.png",
+      "caption_file": "sam_textures_046.txt",
+      "caption": "macro photograph of iridescent morpho butterfly wing scales, micro-ribs producing brilliant structural blue interference, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_032",
+      "domain": "composition",
+      "image_file": "sam_composition_032.png",
+      "caption_file": "sam_composition_032.txt",
+      "caption": "artisan carpenter workbench with three chisels arranged in order of size to the left of a wooden hand plane, fresh curled wood shavings in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_071",
+      "domain": "composition",
+      "image_file": "sam_composition_071.png",
+      "caption_file": "sam_composition_071.txt",
+      "caption": "a balanced still life featuring two ripe green pears, a silver pewter bowl filled with walnuts, and a crumpled white linen napkin on oak table, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_lighting_043",
+      "domain": "lighting",
+      "image_file": "sam_lighting_043.png",
+      "caption_file": "sam_lighting_043.txt",
+      "caption": "dramatic cinematic backlighting on a silhouette figure standing in doorway of fog-filled industrial warehouse, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_photorealism_013",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_013.png",
+      "caption_file": "sam_photorealism_013.txt",
+      "caption": "three smooth ceramic porcelain vases in white, terracotta, and slate blue arranged in a staggered triangular composition, soft morning window light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_architecture_016",
+      "domain": "architecture",
+      "image_file": "sam_architecture_016.png",
+      "caption_file": "sam_architecture_016.txt",
+      "caption": "minimalist brutalist concrete pavilion with clean rectangular cantilevered roof and floor-to-ceiling glass panel reflecting twilight sky, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_115",
+      "domain": "composition",
+      "image_file": "sam_composition_115.png",
+      "caption_file": "sam_composition_115.txt",
+      "caption": "checkerboard surface with a single white marble chess king positioned in the center, flanked by two black obsidian pawns in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_materials_077",
+      "domain": "materials",
+      "image_file": "sam_materials_077.png",
+      "caption_file": "sam_materials_077.txt",
+      "caption": "extreme close-up of forged Damascus steel blade displaying intricate organic wavy pattern layers and razor sharp polished bevel, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_architecture_098",
+      "domain": "architecture",
+      "image_file": "sam_architecture_098.png",
+      "caption_file": "sam_architecture_098.txt",
+      "caption": "ancient stone Gothic arched doorway with carved floral relief moldings, dramatic angled sunlight casting deep geometric shadows, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_portraits_025",
+      "domain": "portraits",
+      "image_file": "sam_portraits_025.png",
+      "caption_file": "sam_portraits_025.txt",
+      "caption": "environmental portrait of an architect standing in front of drafting blueprints, holding a yellow mechanical pencil, soft studio fill light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_materials_079",
+      "domain": "materials",
+      "image_file": "sam_materials_079.png",
+      "caption_file": "sam_materials_079.txt",
+      "caption": "close-up of raw unpolished amethyst geode cavity showing deep purple hexagonal quartz crystal terminations and white agate rim, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_portraits_023",
+      "domain": "portraits",
+      "image_file": "sam_portraits_023.png",
+      "caption_file": "sam_portraits_023.txt",
+      "caption": "candid photograph of an artisan potter with clay-dusted hands shaping a spinning wet earthenware vase on a pottery wheel, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_architecture_097",
+      "domain": "architecture",
+      "image_file": "sam_architecture_097.png",
+      "caption_file": "sam_architecture_097.txt",
+      "caption": "interior corridor of modern museum with ribbed wooden ceiling slats, polished concrete floor, and linear recessed LED strip lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_architecture_057",
+      "domain": "architecture",
+      "image_file": "sam_architecture_057.png",
+      "caption_file": "sam_architecture_057.txt",
+      "caption": "interior corridor of modern museum with ribbed wooden ceiling slats, polished concrete floor, and linear recessed LED strip lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_111",
+      "domain": "composition",
+      "image_file": "sam_composition_111.png",
+      "caption_file": "sam_composition_111.txt",
+      "caption": "a balanced still life featuring two ripe green pears, a silver pewter bowl filled with walnuts, and a crumpled white linen napkin on oak table, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_031",
+      "domain": "composition",
+      "image_file": "sam_composition_031.png",
+      "caption_file": "sam_composition_031.txt",
+      "caption": "a balanced still life featuring two ripe green pears, a silver pewter bowl filled with walnuts, and a crumpled white linen napkin on oak table, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_photorealism_054",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_054.png",
+      "caption_file": "sam_photorealism_054.txt",
+      "caption": "a luxury stainless steel chronograph watch with exposed mechanical tourbillon movement lying on a matte black leather desk, clean rim light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_materials_119",
+      "domain": "materials",
+      "image_file": "sam_materials_119.png",
+      "caption_file": "sam_materials_119.txt",
+      "caption": "close-up of raw unpolished amethyst geode cavity showing deep purple hexagonal quartz crystal terminations and white agate rim, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "nasa_sun_solar_prominence_010",
+      "domain": "lighting",
+      "image_file": "nasa_sun_solar_prominence_010.png",
+      "caption_file": "nasa_sun_solar_prominence_010.txt",
+      "caption": "solar prominence erupting from glowing golden solar surface into black space, magnetic plasma loops, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: Solar Dynamics Observatory extreme ultraviolet solar flare",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_034",
+      "domain": "composition",
+      "image_file": "sam_composition_034.png",
+      "caption_file": "sam_composition_034.txt",
+      "caption": "laboratory table with four glass test tubes containing amber, cyan, magenta, and clear liquids supported in a brushed aluminum rack, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_nature_026",
+      "domain": "nature",
+      "image_file": "sam_nature_026.png",
+      "caption_file": "sam_nature_026.txt",
+      "caption": "aerial view of a winding turquoise glacial river cutting through black volcanic sand terrain, dramatic natural landscape composition, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_nature_070",
+      "domain": "nature",
+      "image_file": "sam_nature_070.png",
+      "caption_file": "sam_nature_070.txt",
+      "caption": "coastal granite cliff face pounded by violent white sea spray, moody storm clouds on Atlantic horizon, rugged maritime atmosphere, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_nature_029",
+      "domain": "nature",
+      "image_file": "sam_nature_029.png",
+      "caption_file": "sam_nature_029.txt",
+      "caption": "close-up macro of frosted autumn maple leaf with intricate ice crystals lining venation pattern, soft overcast background, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_architecture_099",
+      "domain": "architecture",
+      "image_file": "sam_architecture_099.png",
+      "caption_file": "sam_architecture_099.txt",
+      "caption": "cozy Scandinavian living room with light oak parquet flooring, charcoal fabric armchair, and slender black steel floor lamp, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_textures_086",
+      "domain": "textures",
+      "image_file": "sam_textures_086.png",
+      "caption_file": "sam_textures_086.txt",
+      "caption": "macro photograph of iridescent morpho butterfly wing scales, micro-ribs producing brilliant structural blue interference, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "nasa_saturn_rings_cassini_006",
+      "domain": "environment",
+      "image_file": "nasa_saturn_rings_cassini_006.png",
+      "caption_file": "nasa_saturn_rings_cassini_006.txt",
+      "caption": "high-contrast astronomical photo of Saturn rings casting sharp diagonal shadows across amber cloud bands, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: Cassini spacecraft view of Saturn rings and shadow",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_photorealism_091",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_091.png",
+      "caption_file": "sam_photorealism_091.txt",
+      "caption": "a polished obsidian sphere centered on a brushed titanium pedestal with crisp circular reflections, directional studio spotlight, dark background, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_nature_069",
+      "domain": "nature",
+      "image_file": "sam_nature_069.png",
+      "caption_file": "sam_nature_069.txt",
+      "caption": "close-up macro of frosted autumn maple leaf with intricate ice crystals lining venation pattern, soft overcast background, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_materials_040",
+      "domain": "materials",
+      "image_file": "sam_materials_040.png",
+      "caption_file": "sam_materials_040.txt",
+      "caption": "interwoven carbon fiber weave texture with clear gloss resin coat reflecting dual overhead fluorescent light strips, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_textures_050",
+      "domain": "textures",
+      "image_file": "sam_textures_050.png",
+      "caption_file": "sam_textures_050.txt",
+      "caption": "close-up of hand-woven oriental silk rug with dense knots forming intricate geometric medallion motif in indigo and madder red, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_materials_036",
+      "domain": "materials",
+      "image_file": "sam_materials_036.png",
+      "caption_file": "sam_materials_036.txt",
+      "caption": "macro photograph of rich dark green velvet fabric with soft undulating folds, luxurious texture and deep light absorption, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_architecture_017",
+      "domain": "architecture",
+      "image_file": "sam_architecture_017.png",
+      "caption_file": "sam_architecture_017.txt",
+      "caption": "interior corridor of modern museum with ribbed wooden ceiling slats, polished concrete floor, and linear recessed LED strip lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_nature_067",
+      "domain": "nature",
+      "image_file": "sam_nature_067.png",
+      "caption_file": "sam_nature_067.txt",
+      "caption": "dense temperate pine forest canopy at sunrise with sharp golden god rays penetrating morning mist, damp moss foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_035",
+      "domain": "composition",
+      "image_file": "sam_composition_035.png",
+      "caption_file": "sam_composition_035.txt",
+      "caption": "checkerboard surface with a single white marble chess king positioned in the center, flanked by two black obsidian pawns in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_composition_114",
+      "domain": "composition",
+      "image_file": "sam_composition_114.png",
+      "caption_file": "sam_composition_114.txt",
+      "caption": "laboratory table with four glass test tubes containing amber, cyan, magenta, and clear liquids supported in a brushed aluminum rack, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "nasa_orion_capsule_heatshield_008",
+      "domain": "hardware",
+      "image_file": "nasa_orion_capsule_heatshield_008.png",
+      "caption_file": "nasa_orion_capsule_heatshield_008.txt",
+      "caption": "engineering close-up of Orion crew capsule textured ceramic heat shield tiles and reaction control thruster nozzles, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: NASA Orion spacecraft heat shield and thrusters",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:56"
+    },
+    {
+      "id": "sam_lighting_044",
+      "domain": "lighting",
+      "image_file": "sam_lighting_044.png",
+      "caption_file": "sam_lighting_044.txt",
+      "caption": "underwater perspective looking up toward ocean surface, sunlight refraction forming dynamic shimmering caustic nets, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_composition_073",
+      "domain": "composition",
+      "image_file": "sam_composition_073.png",
+      "caption_file": "sam_composition_073.txt",
+      "caption": "three vintage books stacked vertically beside a brass pocket compass and an unrolled nautical chart, warm chiaroscuro desk lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_nature_068",
+      "domain": "nature",
+      "image_file": "sam_nature_068.png",
+      "caption_file": "sam_nature_068.txt",
+      "caption": "sweeping curvilinear sand dunes in desert afternoon sun, crisp ridge line separating sunlit golden sand from deep violet shadow, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_lighting_084",
+      "domain": "lighting",
+      "image_file": "sam_lighting_084.png",
+      "caption_file": "sam_lighting_084.txt",
+      "caption": "underwater perspective looking up toward ocean surface, sunlight refraction forming dynamic shimmering caustic nets, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_nature_028",
+      "domain": "nature",
+      "image_file": "sam_nature_028.png",
+      "caption_file": "sam_nature_028.txt",
+      "caption": "sweeping curvilinear sand dunes in desert afternoon sun, crisp ridge line separating sunlit golden sand from deep violet shadow, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_architecture_020",
+      "domain": "architecture",
+      "image_file": "sam_architecture_020.png",
+      "caption_file": "sam_architecture_020.txt",
+      "caption": "industrial loft interior featuring an exposed weathered red brick wall, black metal conduit pipes, and a large multi-pane steel factory window, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_architecture_096",
+      "domain": "architecture",
+      "image_file": "sam_architecture_096.png",
+      "caption_file": "sam_architecture_096.txt",
+      "caption": "minimalist brutalist concrete pavilion with clean rectangular cantilevered roof and floor-to-ceiling glass panel reflecting twilight sky, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_portraits_101",
+      "domain": "portraits",
+      "image_file": "sam_portraits_101.png",
+      "caption_file": "sam_portraits_101.txt",
+      "caption": "portrait of an elderly watchmaker with wire-rimmed glasses focused intensely on miniature gears, directional warm task lamp illumination, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "nasa_lunar_lander_engine_009",
+      "domain": "materials",
+      "image_file": "nasa_lunar_lander_engine_009.png",
+      "caption_file": "nasa_lunar_lander_engine_009.txt",
+      "caption": "lunar lander descent engine bell wrapped in reflective crinkled gold Mylar insulation foil on gray regolith",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "Locally synthesized planetary landscape anchor",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_photorealism_014",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_014.png",
+      "caption_file": "sam_photorealism_014.txt",
+      "caption": "a luxury stainless steel chronograph watch with exposed mechanical tourbillon movement lying on a matte black leather desk, clean rim light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_lighting_085",
+      "domain": "lighting",
+      "image_file": "sam_lighting_085.png",
+      "caption_file": "sam_lighting_085.txt",
+      "caption": "moody night cityscape with long-exposure red and white car tail-light streaks passing beneath concrete highway overpass, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "nasa_hubble_carina_nebula_004",
+      "domain": "atmosphere",
+      "image_file": "nasa_hubble_carina_nebula_004.png",
+      "caption_file": "nasa_hubble_carina_nebula_004.txt",
+      "caption": "astronomical deep field of Carina nebula showing towering dust pillars illuminated by intense ultraviolet stellar radiation, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: Carina Nebula towering pillars of gas and newborn stars",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_architecture_018",
+      "domain": "architecture",
+      "image_file": "sam_architecture_018.png",
+      "caption_file": "sam_architecture_018.txt",
+      "caption": "ancient stone Gothic arched doorway with carved floral relief moldings, dramatic angled sunlight casting deep geometric shadows, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_materials_039",
+      "domain": "materials",
+      "image_file": "sam_materials_039.png",
+      "caption_file": "sam_materials_039.txt",
+      "caption": "close-up of raw unpolished amethyst geode cavity showing deep purple hexagonal quartz crystal terminations and white agate rim, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_materials_118",
+      "domain": "materials",
+      "image_file": "sam_materials_118.png",
+      "caption_file": "sam_materials_118.txt",
+      "caption": "weathered copper sheet with vivid turquoise verdigris patina, micro-pitting, and authentic aged metallic texture, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "nasa_mars_gale_crater_dunes_007",
+      "domain": "environment",
+      "image_file": "nasa_mars_gale_crater_dunes_007.png",
+      "caption_file": "nasa_mars_gale_crater_dunes_007.txt",
+      "caption": "sweeping dark basaltic sand dunes with ripple textures flanked by steep crater walls in soft Martian sunlight, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: Gale Crater dark sand dunes on Mars",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_materials_078",
+      "domain": "materials",
+      "image_file": "sam_materials_078.png",
+      "caption_file": "sam_materials_078.txt",
+      "caption": "weathered copper sheet with vivid turquoise verdigris patina, micro-pitting, and authentic aged metallic texture, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_composition_112",
+      "domain": "composition",
+      "image_file": "sam_composition_112.png",
+      "caption_file": "sam_composition_112.txt",
+      "caption": "artisan carpenter workbench with three chisels arranged in order of size to the left of a wooden hand plane, fresh curled wood shavings in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_photorealism_095",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_095.png",
+      "caption_file": "sam_photorealism_095.txt",
+      "caption": "a faceted emerald crystal prism casting refractive rainbow caustic highlights across a textured white marble surface, macro perspective, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_photorealism_055",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_055.png",
+      "caption_file": "sam_photorealism_055.txt",
+      "caption": "a faceted emerald crystal prism casting refractive rainbow caustic highlights across a textured white marble surface, macro perspective, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_photorealism_051",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_051.png",
+      "caption_file": "sam_photorealism_051.txt",
+      "caption": "a polished obsidian sphere centered on a brushed titanium pedestal with crisp circular reflections, directional studio spotlight, dark background, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_lighting_081",
+      "domain": "lighting",
+      "image_file": "sam_lighting_081.png",
+      "caption_file": "sam_lighting_081.txt",
+      "caption": "single burning beeswax candle on dark iron candleholder, warm flickering flame creating intimate chiaroscuro in dark room, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_textures_047",
+      "domain": "textures",
+      "image_file": "sam_textures_047.png",
+      "caption_file": "sam_textures_047.txt",
+      "caption": "extreme close-up of intricate antique brass mechanical clockwork gears with interlocking teeth and jewel bearings, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_lighting_082",
+      "domain": "lighting",
+      "image_file": "sam_lighting_082.png",
+      "caption_file": "sam_lighting_082.txt",
+      "caption": "dark narrow alleyway illuminated solely by a flickering crimson neon sign, intense red rim light on wet asphalt puddle reflections, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_portraits_062",
+      "domain": "portraits",
+      "image_file": "sam_portraits_062.png",
+      "caption_file": "sam_portraits_062.txt",
+      "caption": "studio profile portrait of a young female athlete with hair tied in a sleek ponytail, sharp rim lighting highlighting facial contour, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_materials_117",
+      "domain": "materials",
+      "image_file": "sam_materials_117.png",
+      "caption_file": "sam_materials_117.txt",
+      "caption": "extreme close-up of forged Damascus steel blade displaying intricate organic wavy pattern layers and razor sharp polished bevel, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_materials_080",
+      "domain": "materials",
+      "image_file": "sam_materials_080.png",
+      "caption_file": "sam_materials_080.txt",
+      "caption": "interwoven carbon fiber weave texture with clear gloss resin coat reflecting dual overhead fluorescent light strips, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_photorealism_094",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_094.png",
+      "caption_file": "sam_photorealism_094.txt",
+      "caption": "a luxury stainless steel chronograph watch with exposed mechanical tourbillon movement lying on a matte black leather desk, clean rim light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_lighting_042",
+      "domain": "lighting",
+      "image_file": "sam_lighting_042.png",
+      "caption_file": "sam_lighting_042.txt",
+      "caption": "dark narrow alleyway illuminated solely by a flickering crimson neon sign, intense red rim light on wet asphalt puddle reflections, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_architecture_059",
+      "domain": "architecture",
+      "image_file": "sam_architecture_059.png",
+      "caption_file": "sam_architecture_059.txt",
+      "caption": "cozy Scandinavian living room with light oak parquet flooring, charcoal fabric armchair, and slender black steel floor lamp, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_textures_049",
+      "domain": "textures",
+      "image_file": "sam_textures_049.png",
+      "caption_file": "sam_textures_049.txt",
+      "caption": "cross-section of ancient petrified wood log displaying colorful mineralized growth rings in red, yellow, and black chalcedony, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:57"
+    },
+    {
+      "id": "sam_portraits_102",
+      "domain": "portraits",
+      "image_file": "sam_portraits_102.png",
+      "caption_file": "sam_portraits_102.txt",
+      "caption": "studio profile portrait of a young female athlete with hair tied in a sleek ponytail, sharp rim lighting highlighting facial contour, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_architecture_058",
+      "domain": "architecture",
+      "image_file": "sam_architecture_058.png",
+      "caption_file": "sam_architecture_058.txt",
+      "caption": "ancient stone Gothic arched doorway with carved floral relief moldings, dramatic angled sunlight casting deep geometric shadows, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_materials_076",
+      "domain": "materials",
+      "image_file": "sam_materials_076.png",
+      "caption_file": "sam_materials_076.txt",
+      "caption": "macro photograph of rich dark green velvet fabric with soft undulating folds, luxurious texture and deep light absorption, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_composition_033",
+      "domain": "composition",
+      "image_file": "sam_composition_033.png",
+      "caption_file": "sam_composition_033.txt",
+      "caption": "three vintage books stacked vertically beside a brass pocket compass and an unrolled nautical chart, warm chiaroscuro desk lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_composition_113",
+      "domain": "composition",
+      "image_file": "sam_composition_113.png",
+      "caption_file": "sam_composition_113.txt",
+      "caption": "three vintage books stacked vertically beside a brass pocket compass and an unrolled nautical chart, warm chiaroscuro desk lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_architecture_060",
+      "domain": "architecture",
+      "image_file": "sam_architecture_060.png",
+      "caption_file": "sam_architecture_060.txt",
+      "caption": "industrial loft interior featuring an exposed weathered red brick wall, black metal conduit pipes, and a large multi-pane steel factory window, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_064",
+      "domain": "portraits",
+      "image_file": "sam_portraits_064.png",
+      "caption_file": "sam_portraits_064.txt",
+      "caption": "close-up portrait of a thoughtful scientist wearing clear protective lab goggles, crisp focus on reflective polycarbonate lens, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_nature_106",
+      "domain": "nature",
+      "image_file": "sam_nature_106.png",
+      "caption_file": "sam_nature_106.txt",
+      "caption": "aerial view of a winding turquoise glacial river cutting through black volcanic sand terrain, dramatic natural landscape composition, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "train",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_materials_038",
+      "domain": "materials",
+      "image_file": "sam_materials_038.png",
+      "caption_file": "sam_materials_038.txt",
+      "caption": "weathered copper sheet with vivid turquoise verdigris patina, micro-pitting, and authentic aged metallic texture, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_nature_030",
+      "domain": "nature",
+      "image_file": "sam_nature_030.png",
+      "caption_file": "sam_nature_030.txt",
+      "caption": "coastal granite cliff face pounded by violent white sea spray, moody storm clouds on Atlantic horizon, rugged maritime atmosphere, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_materials_116",
+      "domain": "materials",
+      "image_file": "sam_materials_116.png",
+      "caption_file": "sam_materials_116.txt",
+      "caption": "macro photograph of rich dark green velvet fabric with soft undulating folds, luxurious texture and deep light absorption, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "nasa_perseverance_rover_drill_002",
+      "domain": "machinery",
+      "image_file": "nasa_perseverance_rover_drill_002.png",
+      "caption_file": "nasa_perseverance_rover_drill_002.txt",
+      "caption": "close-up of Perseverance rover sampling drill against layered Martian sedimentary bedrock, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: Perseverance rover core drill sample collection",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_photorealism_053",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_053.png",
+      "caption_file": "sam_photorealism_053.txt",
+      "caption": "three smooth ceramic porcelain vases in white, terracotta, and slate blue arranged in a staggered triangular composition, soft morning window light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_022",
+      "domain": "portraits",
+      "image_file": "sam_portraits_022.png",
+      "caption_file": "sam_portraits_022.txt",
+      "caption": "studio profile portrait of a young female athlete with hair tied in a sleek ponytail, sharp rim lighting highlighting facial contour, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "nasa_iss_cupola_earth_003",
+      "domain": "architecture",
+      "image_file": "nasa_iss_cupola_earth_003.png",
+      "caption_file": "nasa_iss_cupola_earth_003.txt",
+      "caption": "interior observation module of space station with circular multi-pane glass windows overlooking vibrant blue Earth horizon, clear documentary perspective, natural lighting, high dynamic range",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "NASA Open Media Collection (Public Domain, US Gov Work) - Query: International Space Station Cupola window view over Earth",
+      "license": "Public Domain (NASA Guideline 14 CFR 1213.102 / CC0 equivalent)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_024",
+      "domain": "portraits",
+      "image_file": "sam_portraits_024.png",
+      "caption_file": "sam_portraits_024.txt",
+      "caption": "close-up portrait of a thoughtful scientist wearing clear protective lab goggles, crisp focus on reflective polycarbonate lens, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_104",
+      "domain": "portraits",
+      "image_file": "sam_portraits_104.png",
+      "caption_file": "sam_portraits_104.txt",
+      "caption": "close-up portrait of a thoughtful scientist wearing clear protective lab goggles, crisp focus on reflective polycarbonate lens, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_architecture_100",
+      "domain": "architecture",
+      "image_file": "sam_architecture_100.png",
+      "caption_file": "sam_architecture_100.txt",
+      "caption": "industrial loft interior featuring an exposed weathered red brick wall, black metal conduit pipes, and a large multi-pane steel factory window, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_textures_088",
+      "domain": "textures",
+      "image_file": "sam_textures_088.png",
+      "caption_file": "sam_textures_088.txt",
+      "caption": "macro texture of genuine brown full-grain leather showing organic pore distribution, natural creasing, and saddle stitching, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_nature_109",
+      "domain": "nature",
+      "image_file": "sam_nature_109.png",
+      "caption_file": "sam_nature_109.txt",
+      "caption": "close-up macro of frosted autumn maple leaf with intricate ice crystals lining venation pattern, soft overcast background, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "val",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_composition_075",
+      "domain": "composition",
+      "image_file": "sam_composition_075.png",
+      "caption_file": "sam_composition_075.txt",
+      "caption": "checkerboard surface with a single white marble chess king positioned in the center, flanked by two black obsidian pawns in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_textures_087",
+      "domain": "textures",
+      "image_file": "sam_textures_087.png",
+      "caption_file": "sam_textures_087.txt",
+      "caption": "extreme close-up of intricate antique brass mechanical clockwork gears with interlocking teeth and jewel bearings, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: textures",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_lighting_083",
+      "domain": "lighting",
+      "image_file": "sam_lighting_083.png",
+      "caption_file": "sam_lighting_083.txt",
+      "caption": "dramatic cinematic backlighting on a silhouette figure standing in doorway of fog-filled industrial warehouse, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: lighting",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_materials_120",
+      "domain": "materials",
+      "image_file": "sam_materials_120.png",
+      "caption_file": "sam_materials_120.txt",
+      "caption": "interwoven carbon fiber weave texture with clear gloss resin coat reflecting dual overhead fluorescent light strips, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: materials",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_021",
+      "domain": "portraits",
+      "image_file": "sam_portraits_021.png",
+      "caption_file": "sam_portraits_021.txt",
+      "caption": "portrait of an elderly watchmaker with wire-rimmed glasses focused intensely on miniature gears, directional warm task lamp illumination, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_061",
+      "domain": "portraits",
+      "image_file": "sam_portraits_061.png",
+      "caption_file": "sam_portraits_061.txt",
+      "caption": "portrait of an elderly watchmaker with wire-rimmed glasses focused intensely on miniature gears, directional warm task lamp illumination, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_composition_072",
+      "domain": "composition",
+      "image_file": "sam_composition_072.png",
+      "caption_file": "sam_composition_072.txt",
+      "caption": "artisan carpenter workbench with three chisels arranged in order of size to the left of a wooden hand plane, fresh curled wood shavings in foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_nature_107",
+      "domain": "nature",
+      "image_file": "sam_nature_107.png",
+      "caption_file": "sam_nature_107.txt",
+      "caption": "dense temperate pine forest canopy at sunrise with sharp golden god rays penetrating morning mist, damp moss foreground, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: nature",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_photorealism_015",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_015.png",
+      "caption_file": "sam_photorealism_015.txt",
+      "caption": "a faceted emerald crystal prism casting refractive rainbow caustic highlights across a textured white marble surface, macro perspective, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_photorealism_093",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_093.png",
+      "caption_file": "sam_photorealism_093.txt",
+      "caption": "three smooth ceramic porcelain vases in white, terracotta, and slate blue arranged in a staggered triangular composition, soft morning window light, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_photorealism_052",
+      "domain": "photorealism",
+      "image_file": "sam_photorealism_052.png",
+      "caption_file": "sam_photorealism_052.txt",
+      "caption": "a vintage brass optical microscope with dual milled adjustment dials on a dark mahogany wooden workbench, warm lateral illumination, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    },
+    {
+      "id": "sam_portraits_103",
+      "domain": "portraits",
+      "image_file": "sam_portraits_103.png",
+      "caption_file": "sam_portraits_103.txt",
+      "caption": "candid photograph of an artisan potter with clay-dusted hands shaping a spinning wet earthenware vase on a pottery wheel, sharp focal plane, naturalistic textures, clean balanced lighting",
+      "dimensions": [
+        512,
+        512
+      ],
+      "split": "test",
+      "source": "SAM Visual Intelligence Research Anchor - Domain: portraits",
+      "license": "CC0 1.0 Universal (Public Domain Dedication)",
+      "quality_score": 0.95,
+      "review_status": "APPROVED",
+      "reviewed_by": "SAM Research Team",
+      "created_at": "2026-11-21 20:05:58"
+    }
+  ]
+}

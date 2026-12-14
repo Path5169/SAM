@@ -1,0 +1,18 @@
+{
+  "id": "nasa_lunar_lander_engine_009",
+  "domain": "materials",
+  "image_file": "nasa_lunar_lander_engine_009.png",
+  "caption_file": "nasa_lunar_lander_engine_009.txt",
+  "caption": "lunar lander descent engine bell wrapped in reflective crinkled gold Mylar insulation foil on gray regolith",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "Locally synthesized planetary landscape anchor",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:57"
+}

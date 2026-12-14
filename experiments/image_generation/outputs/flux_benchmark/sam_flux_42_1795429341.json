@@ -1,0 +1,14 @@
+{
+  "model": "FLUX.1-schnell (12B Flow Transformer)",
+  "quantization": "GGUF (flux1-schnell-Q3_K_S.gguf) + FP8 T5-XXL",
+  "prompt": "an intricate brass clockwork heart with glowing cyan crystal core on dark velvet, photorealistic, 8k, cinematic lighting",
+  "final_prompt": "an intricate brass clockwork heart with glowing cyan crystal core on dark velvet, photorealistic, 8k, cinematic lighting",
+  "seed": 42,
+  "steps": 4,
+  "guidance_scale": 0.0,
+  "dimensions": "768x768",
+  "duration_seconds": 184.4,
+  "peak_vram_allocated_mb": 5574.2,
+  "peak_vram_reserved_mb": 5992.0,
+  "director": null
+}

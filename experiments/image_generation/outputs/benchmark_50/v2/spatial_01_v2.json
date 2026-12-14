@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 20:54:18",
+  "prompt": "studio product shot of exactly three ceramic coffee mugs in a neat horizontal row on a slate surface: a matte yellow mug on the left, a matte blue mug in the center, and a matte red mug on the right",
+  "negative_prompt": "four mugs, two mugs, one mug, glossy, dirty, overlapping, messy",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 1.0,
+  "generation_time_seconds": 16.81,
+  "peak_vram_mb": 2684.4,
+  "resident_vram_mb": 2073.9,
+  "system_ram_mb": 1749.7,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-v2"
+}

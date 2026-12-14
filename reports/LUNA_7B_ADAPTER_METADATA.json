@@ -1,0 +1,94 @@
+{
+  "adapter_name": "luna_7b_agent",
+  "version": "1.0.0",
+  "architecture": "PEFT-LoRA",
+  "timestamp": "2026-11-22T03:35:00+05:30",
+  "base_model": {
+    "name": "Qwen/Qwen2.5-7B-Instruct",
+    "architecture": "Qwen2ForCausalLM",
+    "commit_hash": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "vocab_size": 152064,
+    "hidden_size": 3584,
+    "intermediate_size": 18944,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 28,
+    "num_key_value_heads": 4,
+    "max_position_embeddings": 32768,
+    "license": "Apache-2.0"
+  },
+  "lora_parameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "bias": "none",
+    "task_type": "CAUSAL_LM",
+    "trainable_parameters": 40370176,
+    "total_parameters": 7655986688,
+    "trainable_percentage": 0.5273
+  },
+  "quantization_and_precision": {
+    "load_in_4bit": true,
+    "quant_type": "nf4",
+    "use_double_quant": true,
+    "compute_dtype": "bfloat16"
+  },
+  "adapter_artifacts": {
+    "weights_file": "adapter_model.safetensors",
+    "weights_size_bytes": 80792880,
+    "weights_sha256": "1198819ED7C62145797E65FC21F199487CC744D449DF690BE5C5CC1F7E12F662",
+    "config_file": "adapter_config.json",
+    "tokenizer_file": "tokenizer.json",
+    "export_directory": "experiments/language_model_finetuning/adapters/luna_7b_agent"
+  },
+  "dataset_provenance": {
+    "dataset_source": "Phase 3 Curated Multidomain Agentic Dataset",
+    "dataset_version": "3.0.0",
+    "total_records": 491,
+    "train_records": 392,
+    "validation_records": 49,
+    "test_records": 50,
+    "domains": [
+      "A. Desktop GUI Automation",
+      "B. Workspace & Code Management",
+      "C. Shell & System Operations",
+      "D. Roblox Studio Automation & Luau Scripting",
+      "E. Permission & Security Boundary Enforcement",
+      "F. Error Recovery & Self-Healing",
+      "G. Multi-Step Task Planning",
+      "H. Complex Reasoning & Calculations",
+      "I. Vision & Multimodal Coordination",
+      "J. Memory & Context Retention",
+      "K. Python Programming & AST Verification",
+      "L. False Claim Elimination & Factuality",
+      "M. Dynamic Re-Planning & Replanning"
+    ]
+  },
+  "evaluation_benchmarks": {
+    "eval_harness": "phase_3_1_audit_eval.py",
+    "base_model_accuracy": 71.7,
+    "adapter_accuracy": 76.7,
+    "delta_gain": 5.0,
+    "action_verification_gain": 50.0,
+    "permission_compliance_gain": 25.0,
+    "python_ast_syntax_pass_rate": 100.0,
+    "context_retention_pass_rate": 100.0
+  },
+  "intended_use": {
+    "role": "SAM General-Purpose Agentic Intelligence (Luna)",
+    "action_generation": "Structured JSON Action Proposing",
+    "security_integration": "Strict downstream authorization by SAM UnifiedPermissionEngine",
+    "deployment_targets": [
+      "Local PyTorch PEFT inference via SAM Model Gateway",
+      "Merged 16-bit safetensors converted to GGUF (Q4_K_M) for Ollama runtime"
+    ]
+  }
+}

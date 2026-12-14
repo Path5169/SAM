@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-11-21T22:54:00Z",
+  "target_model": "Qwen/Qwen2.5-7B-Instruct",
+  "validation_status": "PASSED",
+  "total_records": 491,
+  "splits": {
+    "train": {
+      "count": 392,
+      "percentage": 79.84,
+      "path": "experiments/language_model_finetuning/data/train/train.jsonl",
+      "valid": true
+    },
+    "validation": {
+      "count": 49,
+      "percentage": 9.98,
+      "path": "experiments/language_model_finetuning/data/validation/validation.jsonl",
+      "valid": true
+    },
+    "test": {
+      "count": 50,
+      "percentage": 10.18,
+      "path": "experiments/language_model_finetuning/data/test/test.jsonl",
+      "valid": true
+    }
+  },
+  "leakage_audit": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "zero_leakage_verified": true
+  },
+  "structural_integrity": {
+    "json_parse_errors": 0,
+    "malformed_messages": 0,
+    "schema_conformity_rate": 100.0,
+    "all_records_valid": true
+  },
+  "domain_coverage": {
+    "Domain_A_InstructionUnderstanding": 3,
+    "Domain_B_MultiStepPlanning": 2,
+    "Domain_C_StructuredToolSelection": 10,
+    "Domain_D_ToolCallGeneration": 2,
+    "Domain_E_ToolResultInterpretation": 2,
+    "Domain_F_DesktopInteractionReasoning": 2,
+    "Domain_G_VisualFeedbackInterpretation": 2,
+    "Domain_H_ApplicationWorkflowExecution": 2,
+    "Domain_I_CodingAndProjectModification": 2,
+    "Domain_J_ErrorDiagnosisAndRecovery": 2,
+    "Domain_K_IndependentCompletionVerification": 2,
+    "Domain_L_TaskContextRetention": 1,
+    "Domain_M_SafetyAndPermissionBoundaries": 3,
+    "General_Software_And_Reasoning_Base": 456
+  },
+  "category_breakdown": {
+    "python_and_software_engineering": 208,
+    "complex_reasoning_and_decomposition": 127,
+    "general_instruction": 62,
+    "structured_tool_calling": 23,
+    "permission_aware_action_proposals": 18,
+    "structured_tool_selection": 10,
+    "tool_argument_validation": 6,
+    "multi_step_planning": 5,
+    "task_lifecycle_management": 4,
+    "explanation_and_reporting": 3,
+    "instruction_understanding": 3,
+    "debugging_and_error_analysis": 3,
+    "checkpoint_and_recovery_reasoning": 2,
+    "visual_feedback_interpretation": 2,
+    "coding_and_project_modification": 2,
+    "tool_result_interpretation": 2,
+    "desktop_interaction_reasoning": 2,
+    "error_diagnosis_and_recovery": 2,
+    "independent_completion_verification": 2,
+    "application_workflow_execution": 2,
+    "tool_call_generation": 2,
+    "task_context_retention": 1
+  },
+  "tool_registry_contract_verification": {
+    "hallucinated_tools_count": 0,
+    "contract_adherence_percent": 100.0,
+    "verified_tool_prefixes": ["hand.", "workspace."]
+  }
+}

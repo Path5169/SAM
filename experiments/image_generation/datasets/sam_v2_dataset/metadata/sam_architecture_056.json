@@ -1,0 +1,18 @@
+{
+  "id": "sam_architecture_056",
+  "domain": "architecture",
+  "image_file": "sam_architecture_056.png",
+  "caption_file": "sam_architecture_056.txt",
+  "caption": "minimalist brutalist concrete pavilion with clean rectangular cantilevered roof and floor-to-ceiling glass panel reflecting twilight sky, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:55"
+}

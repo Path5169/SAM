@@ -1,0 +1,5 @@
+# Runtime: none. The Reward has zero third-party runtime dependencies
+# (standard library only: dataclasses, enum, datetime, json, threading, hashlib, math).
+#
+# Development / testing only:
+pytest>=8.0

@@ -1,0 +1,29 @@
+{
+  "experiment_name": "luna_7b_agent_phase3_2",
+  "timestamp": "2026-11-23 01:37:45",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "quantization": "4-bit NormalFloat4 (NF4) with Double Quantization",
+  "precision": "bfloat16",
+  "trainable_parameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "task_type": "CAUSAL_LM"
+  },
+  "steps_completed": 30,
+  "train_loss": 1.4547724684079488,
+  "duration_seconds": 1944.13,
+  "peak_vram_mb": 9314.3,
+  "dataset_records_trained": 630,
+  "status": "SUCCESS"
+}

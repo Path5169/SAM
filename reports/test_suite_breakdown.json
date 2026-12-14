@@ -1,0 +1,15 @@
+{
+  "total": 510,
+  "directories": {
+    "tests/unit/cognition": 9,
+    "tests/unit/autonomy": 5,
+    "tests/unit/security": 52,
+    "tests/unit/intelligence": 24,
+    "tests/unit/memory": 153,
+    "tests/unit/agent_system": 95,
+    "tests/unit/runtime/io_gateway": 73,
+    "tests/unit/runtime": 90,
+    "tests/security": 5,
+    "tests/integration": 4
+  }
+}

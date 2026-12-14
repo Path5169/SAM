@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-23 00:46:33",
+  "dataset_version": "3.2.0",
+  "total_records": 771,
+  "splits": {
+    "train": {
+      "count": 630,
+      "percentage": 81.71,
+      "error_count": 0
+    },
+    "validation": {
+      "count": 91,
+      "percentage": 11.8,
+      "error_count": 0
+    },
+    "test": {
+      "count": 50,
+      "percentage": 6.49,
+      "error_count": 0
+    }
+  },
+  "data_leakage": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0,
+    "leakage_status": "ZERO_LEAKAGE"
+  },
+  "tool_contracts": {
+    "unregistered_tools_count": 0,
+    "contract_status": "100%_CONFORMANT",
+    "unique_tools_referenced": 27
+  },
+  "token_statistics": {
+    "avg_tokens_per_sample": 233.8,
+    "max_tokens_per_sample": 3379,
+    "min_tokens_per_sample": 107
+  },
+  "overall_status": "PASSED"
+}

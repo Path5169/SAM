@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "extreme macro photograph of a honeybee covered in pollen grains on a purple lavender blossom, razor-sharp compound eyes",
+  "final_prompt": "macro photograph of extreme macro photograph of a honeybee covered in pollen grains on a purple lavender blossom, razor-sharp compound eyes, true physical specular highlights, organic surface irregularities, tactile material depth, 100mm f/2.8 macro lens, shallow natural depth of field",
+  "negative_prompt": "3d render, vector art, smooth plastic, cartoon",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "seed": 1009,
+  "duration_seconds": 20.1,
+  "lease_id": "lease_sd15_lora_9_1795433232",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_sd15_lora_20261123_165712.png",
+  "timestamp": "20261123_165712"
+}

@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "commercial studio product shot of a minimalist matte ceramic coffee mug on textured linen, soft diffused window light",
+  "final_prompt": "macro photograph of commercial studio product shot of a minimalist matte ceramic coffee mug on textured linen, soft diffused window light, true physical specular highlights, organic surface irregularities, tactile material depth, 100mm f/2.8 macro lens, shallow natural depth of field",
+  "negative_prompt": "3d render, vector art, smooth plastic, cartoon",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "seed": 1006,
+  "duration_seconds": 20.36,
+  "lease_id": "lease_sd15_lora_6_1795433171",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_sd15_lora_20261123_165611.png",
+  "timestamp": "20261123_165611"
+}

@@ -1,0 +1,51 @@
+{
+  "timestamp": 1795264715.8532057,
+  "ollama_host": "http://localhost:11434",
+  "tests": {
+    "qwen2.5_7b_planning": {
+      "status": "success",
+      "model_id": "qwen2.5:7b",
+      "duration_seconds": 9.574334499999168,
+      "tokens_in": 43,
+      "tokens_out": 6,
+      "text": "PLANNING_ONLINE",
+      "resident_after": "ollama:qwen2.5:7b"
+    },
+    "deepseek_coder_coding": {
+      "status": "success",
+      "model_id": "deepseek-coder-v2:latest",
+      "duration_seconds": 22.644931599999836,
+      "tokens_in": 29,
+      "tokens_out": 19,
+      "text": "```python\ndef add(a, b):\n    return a + b\n```",
+      "resident_after": "ollama:deepseek-coder-v2:latest"
+    },
+    "qwen2.5_3b_fast": {
+      "status": "success",
+      "model_id": "qwen2.5:3b-instruct",
+      "duration_seconds": 8.231888300000719,
+      "tokens_in": 36,
+      "tokens_out": 4,
+      "text": "FAST_ONLINE",
+      "resident_after": "ollama:qwen2.5:3b-instruct"
+    },
+    "serialization": {
+      "duration_seconds": 2.301307199999428,
+      "all_succeeded": true
+    },
+    "timeout_handling": {
+      "status": "timeout",
+      "error": "Inference timed out after 0.0s"
+    },
+    "recovery": {
+      "status": "success",
+      "text": "RECOVERED"
+    }
+  },
+  "resources": {
+    "vram_total_mb": 6144.0,
+    "vram_free_mb": 5644.0,
+    "ram_total_mb": 24576.0,
+    "ram_free_mb": 14901.80078125
+  }
+}

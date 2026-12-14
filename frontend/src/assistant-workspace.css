@@ -1,0 +1,15 @@
+.home-command-surface { width: min(760px, calc(100vw - 280px)); left: calc(50% + 96px); bottom: 22px; }
+.home-command-surface .cs-sheet { max-height: min(44vh, 430px); padding: 14px 16px 10px; border-radius: 18px; background: rgba(13,15,20,.95); }
+.cs-thread-title { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.cs-thread-avatar, .cs-welcome-mark { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 11px; font-weight: 700; }
+.home-command-surface .cs-messages { min-height: 115px; padding: 14px 3px 8px; }
+.home-command-surface .cs-msg { max-width: 88%; padding: 10px 12px; border-radius: 12px; }
+.home-command-surface .cs-msg.role-user { align-self: flex-end; background: rgba(125,211,252,.1); }
+.home-command-surface .cs-msg.role-assistant { align-self: flex-start; background: rgba(255,255,255,.045); }
+.cs-welcome { display: flex; align-items: flex-start; gap: 10px; max-width: 430px; margin: auto; padding: 12px 4px 17px; }
+.cs-welcome > div { display: flex; flex-direction: column; gap: 4px; }
+.cs-welcome strong { font-size: 15px; font-weight: 600; }
+.cs-welcome span:not(.cs-welcome-mark) { color: var(--subtle); font-size: 12px; line-height: 1.45; }
+.home-command-surface .cs-bar { border-radius: 16px; padding: 8px 11px; }
+.home-command-surface .cs-action.send { width: 32px; height: 32px; justify-content: center; border-radius: 10px; }
+@media (max-width: 820px) { .home-command-surface { left: 50%; width: calc(100vw - 32px); bottom: 12px; } }

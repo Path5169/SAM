@@ -1,0 +1,18 @@
+{
+  "id": "sam_photorealism_055",
+  "domain": "photorealism",
+  "image_file": "sam_photorealism_055.png",
+  "caption_file": "sam_photorealism_055.txt",
+  "caption": "a faceted emerald crystal prism casting refractive rainbow caustic highlights across a textured white marble surface, macro perspective, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:57"
+}

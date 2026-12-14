@@ -1,0 +1,18 @@
+{
+  "id": "sam_composition_111",
+  "domain": "composition",
+  "image_file": "sam_composition_111.png",
+  "caption_file": "sam_composition_111.txt",
+  "caption": "a balanced still life featuring two ripe green pears, a silver pewter bowl filled with walnuts, and a crumpled white linen napkin on oak table, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:56"
+}

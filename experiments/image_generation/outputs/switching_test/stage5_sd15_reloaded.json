@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-23 16:14:30",
+  "prompt": "a futuristic hovercraft gliding over neon-lit wet asphalt, cyberpunk, 8k",
+  "negative_prompt": "blurry, low quality, distorted, deformed, watermark",
+  "seed": 99,
+  "steps": 10,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 8.81,
+  "peak_vram_mb": 2675.1,
+  "resident_vram_mb": 2064.5,
+  "system_ram_mb": 3304.4,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

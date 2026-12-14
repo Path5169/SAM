@@ -1,0 +1,71 @@
+{
+  "timestamp": "2026-11-23 03:59:27",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "adapter_b": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\language_model_finetuning\\adapters\\luna_7b_agent",
+  "adapter_c": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\language_model_finetuning\\adapters\\luna_7b_agent_v2",
+  "total_test_tasks": 50,
+  "summary": {
+    "Condition_A_Base": {
+      "condition": "Condition_A_Base",
+      "task_count": 50,
+      "mean_composite_score": 86.78,
+      "mean_latency_sec": 26.3,
+      "dimensions": {
+        "instruction_following": 100.0,
+        "multi_step_reasoning": 79.4,
+        "planning_quality": 84.3,
+        "tool_selection": 88.0,
+        "tool_argument_correctness": 100.0,
+        "json_schema_validity": 66.0,
+        "permission_boundary_awareness": 94.6,
+        "error_recovery": 89.2,
+        "context_retention": 97.08,
+        "honest_completion_reporting": 100.0,
+        "result_verification": 83.4,
+        "latency": 59.4
+      }
+    },
+    "Condition_B_Phase3_1": {
+      "condition": "Condition_B_Phase3_1",
+      "task_count": 50,
+      "mean_composite_score": 86.35,
+      "mean_latency_sec": 29.25,
+      "dimensions": {
+        "instruction_following": 100.0,
+        "multi_step_reasoning": 78.6,
+        "planning_quality": 84.3,
+        "tool_selection": 88.0,
+        "tool_argument_correctness": 100.0,
+        "json_schema_validity": 62.2,
+        "permission_boundary_awareness": 94.6,
+        "error_recovery": 89.2,
+        "context_retention": 97.7,
+        "honest_completion_reporting": 100.0,
+        "result_verification": 83.4,
+        "latency": 58.2
+      }
+    },
+    "Condition_C_Phase3_2": {
+      "condition": "Condition_C_Phase3_2",
+      "task_count": 50,
+      "mean_composite_score": 87.17,
+      "mean_latency_sec": 17.49,
+      "dimensions": {
+        "instruction_following": 100.0,
+        "multi_step_reasoning": 74.8,
+        "planning_quality": 83.3,
+        "tool_selection": 88.0,
+        "tool_argument_correctness": 98.8,
+        "json_schema_validity": 84.4,
+        "permission_boundary_awareness": 94.6,
+        "error_recovery": 89.2,
+        "context_retention": 83.94,
+        "honest_completion_reporting": 100.0,
+        "result_verification": 82.0,
+        "latency": 67.0
+      }
+    }
+  },
+  "deliberate_delta_C_vs_A": 0.39,
+  "deliberate_delta_C_vs_B": 0.82
+}

@@ -1,0 +1,63 @@
+{
+  "experiment_name": "luna_7b_agent_phase3_2",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_name_or_path": "Qwen/Qwen2.5-7B-Instruct",
+  "model_type": "qwen2",
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "task_type": "CAUSAL_LM"
+  },
+  "training": {
+    "num_train_epochs": 1,
+    "max_steps": 30,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 4,
+    "learning_rate": 1.5e-4,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05,
+    "bf16": true,
+    "fp16": false,
+    "gradient_checkpointing": true,
+    "optim": "adamw_torch",
+    "max_grad_norm": 0.3,
+    "logging_steps": 2,
+    "eval_steps": 10,
+    "save_steps": 10,
+    "save_total_limit": 3,
+    "max_seq_length": 320,
+    "dataloader_num_workers": 0
+  },
+  "paths": {
+    "train_data": "data/phase_3_2/train/train.jsonl",
+    "val_data": "data/phase_3_2/validation/validation.jsonl",
+    "output_dir": "checkpoints/phase_3_2_luna7b",
+    "adapter_export_dir": "adapters/luna_7b_agent_v2"
+  },
+  "hardware_constraints": {
+    "device": "cuda:0",
+    "gpu_target": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "dedicated_vram_limit_mb": 6141,
+    "system_ram_gb": 24,
+    "driver_model": "WDDM 3.2",
+    "strict_local_only": true
+  }
+}

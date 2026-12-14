@@ -1,0 +1,166 @@
+{
+  "dataset_path": "experiments\\image_generation\\datasets\\processed\\sam_pilot_v1",
+  "manifest_checked": true,
+  "total_images": 10,
+  "valid_images": 10,
+  "corrupted_images": [],
+  "resolution_issues": [],
+  "caption_issues": [],
+  "exact_duplicates": [],
+  "near_duplicates": [],
+  "train_count": 8,
+  "val_count": 2,
+  "passed": true,
+  "items": [
+    {
+      "file": "train\\sam_pilot_v1_003.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "0bbe73d54d162da1e129e8825a854c4c24c08aa5a91a956cf8cc50307b6ac75c",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x3032323232303008",
+      "caption": "a towering dark metallic alien monolith with etched glowing red hieroglyphs against a stormy horizon, epic science fiction composition",
+      "word_count": 19
+    },
+    {
+      "file": "train\\sam_pilot_v1_004.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "1d2e7e9707305fce64bfcc0e356ab9f747f382e2c98509c5d3a2892d3df4d881",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x70d4e0f0f0f0d470",
+      "caption": "a golden solar flare lens with radiating sunburst beams and circular optical rings, bright cinematic lighting, atmospheric wallpaper",
+      "word_count": 18
+    },
+    {
+      "file": "train\\sam_pilot_v1_005.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "1b0f2b7833a55fa6d8bea5762227dc28bbe3afe01571a86020ac319a49872d0d",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x4c33f06969f0334c",
+      "caption": "a massive planetary orbital ring structure encircling a midnight blue planet, realistic earthshine lighting, photorealistic hard surface sci-fi",
+      "word_count": 18
+    },
+    {
+      "file": "train\\sam_pilot_v1_006.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "0de55cd7218d70acf5fed96701d9d0000a1d241b7c8d320b134bfc09de109421",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x71d0e87171e8d071",
+      "caption": "a defensive plasma energy shield with shimmering blue forcefield arcs on a dark starfield, game asset concept art, highly rendered",
+      "word_count": 20
+    },
+    {
+      "file": "train\\sam_pilot_v1_007.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "44039fe437ccd8626c4ebdf402a3e52d15211952130ace5e7b169509195a667a",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x39e4ce93d1ca3619",
+      "caption": "a luminescent violet and magenta spiral cosmic nebula in deep space with distant glowing stars, fantasy astronomy artwork, highly detailed",
+      "word_count": 20
+    },
+    {
+      "file": "train\\sam_pilot_v1_008.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "481a76376f6426f5a98bb3dac935e7a3fc9105b4af695e7cc8061775874db179",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x71f0ccb2b2ccf071",
+      "caption": "a glowing cyan holographic spherical core suspended in dark space with glowing concentric rings, cybernetic interface, high contrast, 8k",
+      "word_count": 19
+    },
+    {
+      "file": "train\\sam_pilot_v1_009.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "4d31aa6a59ba54b24797687ebe9c2a42b8b6b776aa05d7a5e034d0210b6b78cf",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x61e0ccb2b2cce069",
+      "caption": "an amber glowing fusion reactor lattice with hexagonal power conduits, dark metallic background, warm volumetric lighting, photorealistic",
+      "word_count": 17
+    },
+    {
+      "file": "train\\sam_pilot_v1_010.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "28818a82aabfd579d47cf09dc84f42fbe8b48f4722283fc7047187a225ce3626",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x71d08eb2b28ed071",
+      "caption": "a deep crimson circular hyperspace portal surrounded by red solar flares and dark cosmic dust, dramatic cinematic lighting, concept art",
+      "word_count": 20
+    },
+    {
+      "file": "val\\sam_pilot_v1_001.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "708c43efc0b2e4235d655d0c87aeef170885057f0f01f27d5ba81740a070a33c",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x33d4ccb2b2ccd433",
+      "caption": "a blue quantum crystalline lattice structure with glowing interconnected nodal points, clean sci-fi laboratory render, 8k resolution",
+      "word_count": 17
+    },
+    {
+      "file": "val\\sam_pilot_v1_002.png",
+      "valid": true,
+      "issues": [],
+      "sha256": "cc0148d2edc8eb5ce90a7bc0f0a252af740fb314f94a15dfcdbffc9d566ce6af",
+      "dimensions": [
+        512,
+        512
+      ],
+      "format": "PNG",
+      "mode": "RGB",
+      "dhash": "0x1468b071681420",
+      "caption": "a vivid emerald green cybernetic matrix cube floating over dark reflections, glowing data grid, neon green lighting, futuristic digital asset",
+      "word_count": 20
+    }
+  ]
+}

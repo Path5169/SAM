@@ -1,0 +1,16 @@
+{
+  "prompt": "a bustling cyberpunk street market in rain at night with neon signs, street vendors, crowds, and steaming ramen stalls, 8k",
+  "negative_prompt": "blurry, low quality, distorted, deformed, watermark",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "generation_time_seconds": 16.12,
+  "peak_vram_mb": 2675.3,
+  "resident_vram_mb": 2064.7,
+  "system_ram_mb": 2624.6,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

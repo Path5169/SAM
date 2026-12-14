@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:33:59",
+  "prompt": "extreme close-up macro of iridescent reptilian scales, micro-grooves, emerald and sapphire sheen, glistening moisture, tactile organic texture, razor sharp focus",
+  "negative_prompt": "blurry, flat texture, low resolution, plastic, noisy, watermark",
+  "seed": 9512,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 98.26,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 102.5,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

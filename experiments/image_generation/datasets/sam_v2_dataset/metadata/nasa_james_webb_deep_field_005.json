@@ -1,0 +1,18 @@
+{
+  "id": "nasa_james_webb_deep_field_005",
+  "domain": "atmosphere",
+  "image_file": "nasa_james_webb_deep_field_005.png",
+  "caption_file": "nasa_james_webb_deep_field_005.txt",
+  "caption": "deep space cosmic cluster containing gravitationally lensed luminous orange and blue spiral galaxies on pitch black void",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "Locally synthesized planetary landscape anchor",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:55"
+}

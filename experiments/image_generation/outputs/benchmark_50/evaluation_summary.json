@@ -1,0 +1,121 @@
+{
+  "timestamp": "2026-11-21 20:54:18",
+  "total_cases": 5,
+  "cases": [
+    {
+      "id": "photo_01",
+      "category": "Photorealism",
+      "prompt": "hyperrealistic documentary photography of an elderly craftsman carving an intricate wooden clock in an authentic Swiss alpine workshop, natural daylight through dust motes, 50mm f/1.8 lens",
+      "tokens": 38,
+      "truncated": false,
+      "base_metrics": {
+        "brightness": 91.07,
+        "contrast_std": 64.35,
+        "sharpness_grad": 10.48
+      },
+      "pilot_metrics": {
+        "brightness": 90.84,
+        "contrast_std": 65.83,
+        "sharpness_grad": 10.18
+      },
+      "v2_metrics": {
+        "brightness": 92.07,
+        "contrast_std": 63.84,
+        "sharpness_grad": 10.04
+      },
+      "comparison_path": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\outputs\\benchmark_50\\comparisons\\photo_01_comparison.png"
+    },
+    {
+      "id": "photo_02",
+      "category": "Photorealism",
+      "prompt": "candid street photograph of a bustling Tokyo ramen bar counter at night, steaming bowls of tonkotsu ramen, chef plating noodles, reflective wet wooden bar, shallow depth of field",
+      "tokens": 37,
+      "truncated": false,
+      "base_metrics": {
+        "brightness": 67.43,
+        "contrast_std": 62.85,
+        "sharpness_grad": 10.98
+      },
+      "pilot_metrics": {
+        "brightness": 66.61,
+        "contrast_std": 62.03,
+        "sharpness_grad": 11.19
+      },
+      "v2_metrics": {
+        "brightness": 68.63,
+        "contrast_std": 63.73,
+        "sharpness_grad": 11.73
+      },
+      "comparison_path": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\outputs\\benchmark_50\\comparisons\\photo_02_comparison.png"
+    },
+    {
+      "id": "portrait_01",
+      "category": "Portraits & Anatomy",
+      "prompt": "intimate portrait of a retired naval captain, weathered facial wrinkles, gray beard, piercing blue eyes, wool turtleneck, warm Rembrandt studio lighting, 85mm lens",
+      "tokens": 36,
+      "truncated": false,
+      "base_metrics": {
+        "brightness": 82.41,
+        "contrast_std": 57.65,
+        "sharpness_grad": 9.09
+      },
+      "pilot_metrics": {
+        "brightness": 79.24,
+        "contrast_std": 60.03,
+        "sharpness_grad": 9.99
+      },
+      "v2_metrics": {
+        "brightness": 79.0,
+        "contrast_std": 59.19,
+        "sharpness_grad": 9.66
+      },
+      "comparison_path": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\outputs\\benchmark_50\\comparisons\\portrait_01_comparison.png"
+    },
+    {
+      "id": "scifi_01",
+      "category": "Sci-Fi & Space",
+      "prompt": "detailed photograph of a heavy robotic exploration rover on the rust-red surface of Mars, articulated sensor mast, textured tank treads kicking up fine red dust, distant jagged caldera",
+      "tokens": 39,
+      "truncated": false,
+      "base_metrics": {
+        "brightness": 82.27,
+        "contrast_std": 30.89,
+        "sharpness_grad": 9.06
+      },
+      "pilot_metrics": {
+        "brightness": 80.08,
+        "contrast_std": 30.16,
+        "sharpness_grad": 9.61
+      },
+      "v2_metrics": {
+        "brightness": 82.27,
+        "contrast_std": 30.89,
+        "sharpness_grad": 9.06
+      },
+      "comparison_path": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\outputs\\benchmark_50\\comparisons\\scifi_01_comparison.png"
+    },
+    {
+      "id": "spatial_01",
+      "category": "Spatial & Counts",
+      "prompt": "studio product shot of exactly three ceramic coffee mugs in a neat horizontal row on a slate surface: a matte yellow mug on the left, a matte blue mug in the center, and a matte red mug on the right",
+      "tokens": 45,
+      "truncated": false,
+      "base_metrics": {
+        "brightness": 107.47,
+        "contrast_std": 44.23,
+        "sharpness_grad": 6.04
+      },
+      "pilot_metrics": {
+        "brightness": 106.89,
+        "contrast_std": 45.64,
+        "sharpness_grad": 5.58
+      },
+      "v2_metrics": {
+        "brightness": 107.47,
+        "contrast_std": 44.23,
+        "sharpness_grad": 6.04
+      },
+      "comparison_path": "C:\\Users\\PARTH\\Desktop\\SAM\\experiments\\image_generation\\outputs\\benchmark_50\\comparisons\\spatial_01_comparison.png"
+    }
+  ]
+}

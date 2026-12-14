@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "id": "entity_user",
+      "type": "entity",
+      "label": "user",
+      "attrs": {
+        "source": "user_taught"
+      },
+      "created_at": 1797191958.0278258
+    },
+    {
+      "id": "entity_rust",
+      "type": "entity",
+      "label": "Rust",
+      "attrs": {
+        "source": "user_taught"
+      },
+      "created_at": 1797191958.0278258
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "entity_user",
+      "relation": "favorite_programming_language",
+      "target_id": "entity_rust",
+      "confidence": 0.95,
+      "created_at": 1797191958.0278258
+    }
+  ]
+}

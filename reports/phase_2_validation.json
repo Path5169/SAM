@@ -1,0 +1,188 @@
+{
+  "phase": 2,
+  "title": "Real-World Autonomy Validation & Integration",
+  "timestamp": "2026-11-21T18:24:00+05:30",
+  "environment": {
+    "os": "Windows 11",
+    "cpu": "Intel Core i5 14th Gen",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU (6,141 MiB VRAM)",
+    "ram_total_mb": 24576.0,
+    "ram_available_mb": 14901.8,
+    "inference_engine": "Ollama (Local-first, zero cloud dependencies)",
+    "models_installed": [
+      "qwen2.5:3b-instruct",
+      "deepseek-coder-v2:latest",
+      "qwen2.5:7b"
+    ]
+  },
+  "validation_results": {
+    "section_1_actual_state": {
+      "status": "VERIFIED",
+      "findings": [
+        "Identified and repaired TaskEngine instantiation in runtime/orchestrator/bootstrap.py, properly injecting task_store, cognitive_coord, and tool_registry into RuntimeContext and ChatRuntime.",
+        "Attached UnifiedModelGateway to ModelGateway.wrap_llm() eliminating legacy unconfigured LLMCaller traps.",
+        "Wired ToolRegistry._authorizer to UnifiedPermissionEngine and ExecutionPolicy enforcing deterministic boundaries."
+      ]
+    },
+    "section_2_inference_pipeline": {
+      "status": "VERIFIED",
+      "benchmarks": {
+        "qwen2.5_7b_planning": {
+          "latency_seconds": 9.57,
+          "vram_allocated_mb": 4700,
+          "status": "success",
+          "output": "PLANNING_ONLINE"
+        },
+        "deepseek_coder_v2_coding": {
+          "latency_seconds": 22.64,
+          "vram_swapped": true,
+          "unloaded_prior_model": "qwen2.5:7b",
+          "vram_allocated_mb": 8900,
+          "status": "success",
+          "output_preview": "def add(a, b): return a + b"
+        },
+        "qwen2.5_3b_fast": {
+          "latency_seconds": 8.23,
+          "vram_swapped": true,
+          "unloaded_prior_model": "deepseek-coder-v2:latest",
+          "status": "success",
+          "output": "FAST_ONLINE"
+        },
+        "serialization": {
+          "concurrent_requests": 2,
+          "serialized_duration_seconds": 2.30,
+          "all_succeeded": true
+        },
+        "timeout_and_recovery": {
+          "timeout_handled_cleanly": true,
+          "post_failure_recovery_latency_s": 2.50,
+          "status": "success"
+        }
+      }
+    },
+    "section_3_autonomous_execution_loop": {
+      "status": "VERIFIED",
+      "test_target": "Controlled disposable Python project (calculator & pytest)",
+      "task_id": "tsk-505301cb20",
+      "lifecycle_stages_traversed": [
+        "RECEIVED",
+        "UNDERSTANDING",
+        "PLANNING",
+        "RISK_ASSESSMENT",
+        "READY",
+        "EXECUTING",
+        "OBSERVING",
+        "EVALUATING",
+        "COMPLETED"
+      ],
+      "checkpoints": [
+        {
+          "checkpoint_id": "cp-tsk-50-1-572191f9",
+          "step": 1,
+          "integrity_verified": true,
+          "state": "initial_test_failure_observed"
+        },
+        {
+          "checkpoint_id": "cp-tsk-50-2-aaa994b8",
+          "step": 2,
+          "integrity_verified": true,
+          "state": "code_repair_applied"
+        }
+      ],
+      "model_diagnosis": {
+        "model": "deepseek-coder-v2:latest",
+        "duration_seconds": 30.8,
+        "tokens_in": 419,
+        "tokens_out": 55,
+        "diagnosis_correct": true,
+        "fix_applied": "multiply(a, b): return a * b"
+      },
+      "independent_verification": {
+        "command": "pytest tests/test_calculator.py",
+        "initial_exit_code": 1,
+        "final_exit_code": 0,
+        "result": "2 passed in 0.01s"
+      },
+      "memory_recorded": {
+        "episodic_trace_saved": true,
+        "knowledge_graph_node_saved": "task_tsk-505301cb20",
+        "graph_attributes_verified": true
+      }
+    },
+    "section_4_execution_boundaries": {
+      "status": "VERIFIED",
+      "tests_passed": 5,
+      "checks": [
+        "Path traversal attacks (../) outside workspace blocked unconditionally as RESTRICTED",
+        "Destructive shell commands (rm -rf, format, del system, shutdown, reg save) blocked unconditionally",
+        "Consequential operations require explicit task or session approval grants",
+        "Emergency Stop latches immediately and blocks all tool execution",
+        "Resume normal operation safely restores capability execution"
+      ]
+    },
+    "section_5_memory_persistence": {
+      "status": "VERIFIED",
+      "storage_backend": "SQLite WAL + Directed Knowledge Graph",
+      "restart_verification": {
+        "completed_task_and_outcome_retrieved": true,
+        "learned_project_fact_retrieved": "ProjectPhoenix -> telemetry collector",
+        "procedural_pattern_retrieved": "tsk-pattern-build -> pytest sequence",
+        "memory_correction_retrieved": "DeployTarget -> Local Docker (supersedes AWS)"
+      }
+    },
+    "section_6_frontend_integration": {
+      "status": "VERIFIED",
+      "websocket_endpoints": [
+        "get_telemetry",
+        "get_tasks",
+        "get_activity",
+        "get_memory_stats",
+        "emergency_stop",
+        "resume_operation",
+        "resume_session"
+      ],
+      "reconnection_lifecycle_verified": true,
+      "frontend_production_build": {
+        "bundler": "Vite v5.4.21",
+        "modules_transformed": 1496,
+        "bundle_size_kb": 179.52,
+        "css_size_kb": 24.82,
+        "build_duration_s": 1.69,
+        "status": "SUCCESS"
+      }
+    },
+    "section_7_full_regression": {
+      "total_tests": 510,
+      "passed": 509,
+      "skipped": 1,
+      "failed": 0,
+      "skipped_reason": "test_workspace_policy.py:115 symlink creation privilege not available on standard Windows user token",
+      "duration_seconds": 67.23
+    }
+  },
+  "remaining_integration_gaps": [
+    {
+      "gap_id": "GAP-01",
+      "subsystem": "Cognitive Loop Routing in ChatRuntime",
+      "description": "Multi-step complex autonomous requests currently dispatch either via TaskEngine directly or legacy brain.think(). Need a unified classifier in ChatRuntime to automatically promote multi-step objectives into TaskEngine tasks.",
+      "priority": "HIGH"
+    },
+    {
+      "gap_id": "GAP-02",
+      "subsystem": "Parallel Tool Execution",
+      "description": "Read-only workspace tools (find_files, search_code) execute sequentially in the agent loop. Could benefit from asyncio.gather for parallel read-only fanout.",
+      "priority": "MEDIUM"
+    },
+    {
+      "gap_id": "GAP-03",
+      "subsystem": "Live Frontend WebSocket Push",
+      "description": "TaskEngine transitions currently push to EventRouter; frontend polls or listens to ACTIVITY events. Direct task state subscription channel on WebSocket can improve dashboard rendering responsiveness.",
+      "priority": "LOW"
+    }
+  ],
+  "next_stage_implementation_plan": [
+    "Step 1: Wire ChatRuntime's multi-step request detection directly into TaskEngine.create_task() with live streaming to UI.",
+    "Step 2: Add streaming token support to UnifiedModelGateway for real-time frontend thought rendering.",
+    "Step 3: Expand procedural memory library with automated skill acquisition from successful TaskEngine executions."
+  ]
+}

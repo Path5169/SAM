@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:13:36",
+  "prompt": "minimalist brutalist concrete villa perched over an ocean cliff, floor-to-ceiling glass windows, cantilevered balcony, warm interior lighting contrasting cool dusk twilight, architectural digest photography",
+  "negative_prompt": "crooked walls, blurry, distorted perspective, oversaturated, low quality, watermark",
+  "seed": 3015,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 20.0,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1633.1,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

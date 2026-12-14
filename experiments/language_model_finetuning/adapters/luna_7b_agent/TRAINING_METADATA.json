@@ -1,0 +1,29 @@
+{
+  "experiment_name": "sam_qlora_7b_v1",
+  "timestamp": "2026-11-21 22:14:12",
+  "base_model": "Qwen/Qwen2.5-7B-Instruct",
+  "quantization": "4-bit NormalFloat4 (NF4) with Double Quantization",
+  "precision": "bfloat16",
+  "trainable_parameters": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "task_type": "CAUSAL_LM"
+  },
+  "steps_completed": 2,
+  "train_loss": 3.371096134185791,
+  "duration_seconds": 1080.81,
+  "peak_vram_mb": 9528.7,
+  "dataset_records_trained": 484,
+  "status": "SUCCESS"
+}

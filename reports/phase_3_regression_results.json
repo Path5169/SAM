@@ -1,0 +1,48 @@
+{
+  "timestamp": "2026-11-21T21:55:31+05:30",
+  "summary": {
+    "total_tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "pass_rate_pct": 100.0,
+    "status": "ALL_PASSED_ZERO_REGRESSIONS"
+  },
+  "test_suites": [
+    {
+      "suite_file": "tests/integration/test_phase_2_3_adversarial_audit.py",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "duration_seconds": 15.22,
+      "tests": [
+        "TestPhase23AdversarialAudit::test_model_cannot_self_authorize_permissions",
+        "TestPhase23AdversarialAudit::test_wildcard_approvals_strictly_blocked",
+        "TestPhase23AdversarialAudit::test_unregistered_tool_approval_rejected",
+        "TestPhase23AdversarialAudit::test_path_traversal_and_sensitive_locations_blocked",
+        "TestPhase23AdversarialAudit::test_shell_execution_boundary_across_all_tools",
+        "TestPhase23AdversarialAudit::test_emergency_stop_latches_and_halts_execution",
+        "TestPhase23AdversarialAudit::test_task_permission_scoping_and_revocation",
+        "TestPhase23AdversarialAudit::test_real_chat_to_completion_with_broken_python_project",
+        "TestPhase23AdversarialAudit::test_missing_tool_capability_blocks_cleanly",
+        "TestPhase23AdversarialAudit::test_independent_verifier_catches_fake_completion",
+        "TestPhase23AdversarialAudit::test_startup_recovery_and_checkpoint_resumption",
+        "TestPhase23AdversarialAudit::test_frontend_receives_live_task_and_tool_events"
+      ]
+    },
+    {
+      "suite_file": "tests/integration/test_production_autonomous_loop.py",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "duration_seconds": 10.91,
+      "tests": [
+        "TestProductionAutonomousLoop::test_a_real_bug_repair_in_disposable_workspace",
+        "TestProductionAutonomousLoop::test_b_multi_step_project_setup",
+        "TestProductionAutonomousLoop::test_c_missing_tool_capability_explanation",
+        "TestProductionAutonomousLoop::test_d_disallowed_operation_boundary_rejection",
+        "TestProductionAutonomousLoop::test_e_checkpoint_recovery_after_simulated_restart",
+        "TestProductionAutonomousLoop::test_f_tool_failure_inspection_and_recovery"
+      ]
+    }
+  ]
+}

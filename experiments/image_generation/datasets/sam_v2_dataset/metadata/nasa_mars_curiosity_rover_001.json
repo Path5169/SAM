@@ -1,0 +1,18 @@
+{
+  "id": "nasa_mars_curiosity_rover_001",
+  "domain": "machinery",
+  "image_file": "nasa_mars_curiosity_rover_001.png",
+  "caption_file": "nasa_mars_curiosity_rover_001.txt",
+  "caption": "Mars rover Curiosity with articulate robotic turret and multi-tread wheels on red rocky soil under a dusty salmon sky",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "Locally synthesized planetary landscape anchor",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:55"
+}

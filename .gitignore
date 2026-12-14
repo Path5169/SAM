@@ -1,0 +1,47 @@
+# Python
+.venv/
+venv/
+__pycache__/
+
+# Node
+node_modules/
+
+# Models
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Training checkpoints
+checkpoints/
+
+# Caches
+.cache/
+
+# Rust
+native/target/
+*.pdb
+sam_native.pyd
+
+# Build outputs
+build/
+dist/
+
+# Logs and runtime data
+data/logs/
+*.log
+
+# Image generation
+experiments/image_generation/.venv/
+experiments/image_generation/checkpoints/
+
+# Language model training
+experiments/language_model_finetuning/checkpoints/
+
+# Python caches
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db

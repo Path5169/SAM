@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 20:53:10",
+  "prompt": "detailed photograph of a heavy robotic exploration rover on the rust-red surface of Mars, articulated sensor mast, textured tank treads kicking up fine red dust, distant jagged caldera",
+  "negative_prompt": "cartoon, alien monsters, flying cars, low quality, smooth plastic",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 1.0,
+  "generation_time_seconds": 17.02,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 2809.1,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

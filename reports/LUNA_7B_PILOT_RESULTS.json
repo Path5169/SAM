@@ -1,0 +1,118 @@
+{
+  "experiment_name": "luna_7b_agent_qlora_pilot",
+  "status": "COMPLETED",
+  "timestamp": "2026-11-21T23:45:00+05:30",
+  "model_audit": {
+    "target_model": "Qwen/Qwen2.5-7B-Instruct",
+    "architecture": "Qwen2ForCausalLM",
+    "total_parameters": 7615616512,
+    "quantization": "4-bit NormalFloat4 (NF4) with Double Quantization",
+    "compute_dtype": "bfloat16",
+    "base_weight_vram_mb": 5303.0
+  },
+  "hardware_environment": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "dedicated_vram_total_mb": 6141.0,
+    "system_ram_gb": 24.0,
+    "os": "Windows 11 (WDDM 3.2)",
+    "cuda_version": "13.4",
+    "native_bf16_support": true,
+    "driver_model": "WDDM"
+  },
+  "training_hyperparameters": {
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_parameters": 40370176,
+    "trainable_percentage": 0.5301,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 4,
+    "effective_batch_size": 4,
+    "max_seq_length": 320,
+    "learning_rate": 1.5e-4,
+    "lr_scheduler": "cosine",
+    "optimizer": "adamw_torch",
+    "max_grad_norm": 0.3,
+    "gradient_checkpointing": true,
+    "use_reentrant": false
+  },
+  "dataset_split": {
+    "train_examples": 392,
+    "validation_examples": 49,
+    "test_examples": 50,
+    "total_examples": 491
+  },
+  "telemetry_metrics": {
+    "step_duration_avg_sec": 22.3,
+    "active_vram_allocated_mb": 7632.0,
+    "peak_vram_allocated_mb": 8579.0,
+    "dedicated_gpu_vram_resident_mb": 5874.0,
+    "wddm_paged_system_ram_mb": 1758.0,
+    "loss_trajectory": [
+      {
+        "step": 2,
+        "loss": 3.4884,
+        "learning_rate": 1.5e-4,
+        "grad_norm": 3.938,
+        "mean_token_accuracy": 0.5580,
+        "entropy": 1.085,
+        "vram_mb": 7632
+      },
+      {
+        "step": 4,
+        "loss": 2.6500,
+        "learning_rate": 1.482e-4,
+        "grad_norm": 1.484,
+        "mean_token_accuracy": 0.5924,
+        "entropy": 1.337,
+        "vram_mb": 7632
+      },
+      {
+        "step": 6,
+        "loss": 2.7272,
+        "learning_rate": 1.431e-4,
+        "grad_norm": 1.766,
+        "mean_token_accuracy": 0.5595,
+        "entropy": 1.896,
+        "vram_mb": 7632
+      },
+      {
+        "step": 8,
+        "loss": 1.7156,
+        "learning_rate": 1.347e-4,
+        "grad_norm": 2.391,
+        "mean_token_accuracy": 0.6556,
+        "entropy": 1.944,
+        "vram_mb": 7632
+      },
+      {
+        "step": 10,
+        "loss": 1.1650,
+        "learning_rate": 1.236e-4,
+        "grad_norm": 2.266,
+        "mean_token_accuracy": 0.7920,
+        "entropy": 1.409,
+        "vram_mb": 7632
+      }
+    ],
+    "loss_reduction_pct": 66.6,
+    "token_accuracy_gain_pct": 41.9,
+    "gradient_stability": "EXCELLENT",
+    "nan_inf_detected": false
+  },
+  "verification_findings": {
+    "7b_feasibility_confirmed": true,
+    "optimizer_selection": "Native PyTorch adamw_torch succeeds reliably on Windows WDDM paging where bitsandbytes paged_adamw_8bit segfaulted",
+    "gradient_accumulation_stability": "Gradient accumulation of 4 with microbatch 1 prevents CUDA OOM on 6GB VRAM while preserving full 7B transformer backpropagation",
+    "agentic_action_learning": "Token accuracy reached 79.2% by step 10 on structured JSON thought-action agentic outputs"
+  }
+}

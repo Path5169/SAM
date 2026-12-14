@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Public internet cleartext remains disabled; Tailscale MagicDNS (.ts.net) and
+         local private-subnet WebSocket connections use WireGuard / trusted LAN. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

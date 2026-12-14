@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:14:58",
+  "prompt": "dramatic landscape of a cascading alpine waterfall into a turquoise glacial pool, surrounded by rugged pine forest and snow-capped granite peaks, crisp mountain air, golden hour lighting",
+  "negative_prompt": "blurry, oversaturated, muddy textures, artifacts, watermark",
+  "seed": 4022,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 20.1,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1633.2,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

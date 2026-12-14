@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 20:34:19",
+  "prompt": "candid street photograph of a bustling Tokyo ramen bar counter at night, steaming bowls of tonkotsu ramen, chef plating noodles, reflective wet wooden bar, shallow depth of field",
+  "negative_prompt": "painting, drawing, anime, blurry, distorted faces, unrealistic steam",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 79.46,
+  "peak_vram_mb": 2675.3,
+  "resident_vram_mb": 2064.7,
+  "system_ram_mb": 95.9,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

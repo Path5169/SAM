@@ -1,0 +1,18 @@
+{
+  "id": "sam_photorealism_093",
+  "domain": "photorealism",
+  "image_file": "sam_photorealism_093.png",
+  "caption_file": "sam_photorealism_093.txt",
+  "caption": "three smooth ceramic porcelain vases in white, terracotta, and slate blue arranged in a staggered triangular composition, soft morning window light, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "test",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: photorealism",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:58"
+}

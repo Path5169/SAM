@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 20:29:17",
+  "prompt": "astronomical photograph of the Carina nebula showing towering dust pillars and newborn stars",
+  "negative_prompt": "blurry, distorted, low quality, artifacts",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 1.0,
+  "generation_time_seconds": 17.54,
+  "peak_vram_mb": 2681.4,
+  "resident_vram_mb": 2070.8,
+  "system_ram_mb": 2857.3,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-v2"
+}

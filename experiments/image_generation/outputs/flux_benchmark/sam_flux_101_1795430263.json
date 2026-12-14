@@ -1,0 +1,19 @@
+{
+  "model": "FLUX.1-schnell (12B Flow Transformer)",
+  "quantization": "GGUF (flux1-schnell-Q3_K_S.gguf) + FP8 T5-XXL",
+  "prompt": "portrait of an elderly cybernetic watchmaker in a dusty workshop repairing a mechanical eye, macro lens, dramatic golden rim light, 8k",
+  "final_prompt": "intimate studio portrait of an elderly cybernetic watchmaker in a dusty workshop repairing a mechanical eye, macro lens, dramatic golden rim light, 8k, warm Rembrandt studio lighting, soft key light with subtle fill, 85mm f/1.4 portrait lens, razor-sharp eye focus",
+  "seed": 101,
+  "steps": 4,
+  "guidance_scale": 0.0,
+  "dimensions": "768x768",
+  "duration_seconds": 183.74,
+  "peak_vram_allocated_mb": 5574.2,
+  "peak_vram_reserved_mb": 5992.0,
+  "director": {
+    "original_prompt": "portrait of an elderly cybernetic watchmaker in a dusty workshop repairing a mechanical eye, macro lens, dramatic golden rim light, 8k",
+    "expanded_prompt": "intimate studio portrait of an elderly cybernetic watchmaker in a dusty workshop repairing a mechanical eye, macro lens, dramatic golden rim light, 8k, warm Rembrandt studio lighting, soft key light with subtle fill, 85mm f/1.4 portrait lens, razor-sharp eye focus",
+    "strategy": "heuristic",
+    "optical_notes": "portrait"
+  }
+}

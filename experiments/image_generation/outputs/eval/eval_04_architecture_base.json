@@ -1,0 +1,16 @@
+{
+  "prompt": "brutalist concrete scientific research facility in an arid desert with massive solar arrays and geometric buttresses, architectural render",
+  "negative_prompt": "blurry, low quality, distorted, deformed, watermark",
+  "seed": 42,
+  "steps": 20,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "generation_time_seconds": 16.16,
+  "peak_vram_mb": 2675.3,
+  "resident_vram_mb": 2064.7,
+  "system_ram_mb": 3235.7,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

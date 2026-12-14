@@ -1,0 +1,18 @@
+{
+  "id": "sam_architecture_019",
+  "domain": "architecture",
+  "image_file": "sam_architecture_019.png",
+  "caption_file": "sam_architecture_019.txt",
+  "caption": "cozy Scandinavian living room with light oak parquet flooring, charcoal fabric armchair, and slender black steel floor lamp, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: architecture",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:55"
+}

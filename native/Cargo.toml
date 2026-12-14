@@ -1,0 +1,6 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sam_native_core",
+    "crates/sam_native_py",
+]

@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:16:01",
+  "prompt": "vast sand dunes in the Sahara desert at late afternoon, sharp curvilinear ridges casting long deep shadows, rippled sand texture, warm orange and amber gradient sky, breathtaking scale",
+  "negative_prompt": "blurry, noisy, low resolution, banding, artifacts, watermark",
+  "seed": 4099,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 20.68,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1637.8,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

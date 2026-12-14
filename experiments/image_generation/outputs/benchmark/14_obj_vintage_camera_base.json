@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:24:08",
+  "prompt": "macro product photo of a vintage 1970s analog rangefinder camera, textured black leatherette body, polished silver dials, glass lens element reflection, clean high-end advertisement lighting",
+  "negative_prompt": "blurry, bent metal, illegible warped dials, low quality, noisy, watermark",
+  "seed": 7082,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 51.41,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 76.9,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}

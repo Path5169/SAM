@@ -1,0 +1,18 @@
+{
+  "id": "sam_composition_033",
+  "domain": "composition",
+  "image_file": "sam_composition_033.png",
+  "caption_file": "sam_composition_033.txt",
+  "caption": "three vintage books stacked vertically beside a brass pocket compass and an unrolled nautical chart, warm chiaroscuro desk lighting, sharp focal plane, naturalistic textures, clean balanced lighting",
+  "dimensions": [
+    512,
+    512
+  ],
+  "split": "train",
+  "source": "SAM Visual Intelligence Research Anchor - Domain: composition",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "quality_score": 0.95,
+  "review_status": "APPROVED",
+  "reviewed_by": "SAM Research Team",
+  "created_at": "2026-11-21 20:05:58"
+}

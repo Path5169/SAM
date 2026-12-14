@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:13:15",
+  "prompt": "studio portrait of a focused young female bio-engineer wearing safety glasses and a lab coat, subtle reflective glare, crisp focus on facial features, confident expression, neutral gray studio backdrop",
+  "negative_prompt": "deformed eyes, unnatural hands, bad anatomy, blurry, cartoon, low quality, watermark",
+  "seed": 2049,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": true,
+  "adapter_scale": 0.8,
+  "generation_time_seconds": 20.61,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 1637.2,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": "experiments\\image_generation\\adapters\\SAM-Image-LoRA-Pilot-001"
+}

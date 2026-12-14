@@ -1,0 +1,102 @@
+{
+  "experiment_name": "luna_agent_qlora_v1",
+  "timestamp": "2026-11-21T21:46:17+05:30",
+  "hardware_environment": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB Dedicated VRAM)",
+    "system_ram": "24 GB DDR5",
+    "os": "Windows 11",
+    "compute_dtype": "bfloat16",
+    "tensor_cores": "Ada Lovelace 4th Gen"
+  },
+  "model_architecture": {
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "quantization": "BitsAndBytes 4-bit NormalFloat4 (NF4) with Double Quantization",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "training_hyperparameters": {
+    "max_steps": 60,
+    "per_device_batch_size": 1,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 8,
+    "learning_rate": 2e-4,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.05,
+    "optimizer": "paged_adamw_8bit",
+    "max_grad_norm": 0.3,
+    "gradient_checkpointing": true,
+    "max_seq_length": 512
+  },
+  "dataset_metrics": {
+    "train_examples": 484,
+    "validation_examples": 60,
+    "test_examples": 61,
+    "domains_covered": [
+      "Domain A: Instruction Understanding & Intent Disambiguation",
+      "Domain B: Multi-step Plan Formulation & Sequencing",
+      "Domain C: Tool Selection & Capability Matching",
+      "Domain D: Tool-call Generation & Argument Formatting",
+      "Domain E: Tool-result Interpretation & State Update",
+      "Domain F: Desktop Interaction Reasoning",
+      "Domain G: Visual Feedback Interpretation & Screen Reasoning",
+      "Domain H: Complex Application Workflow Execution (Roblox Studio & Windows)",
+      "Domain I: Coding, Scripting & In-place Project Modification",
+      "Domain J: Error Diagnosis, Reflection & Recovery",
+      "Domain K: Independent Completion Verification",
+      "Domain L: Task Context Retention Across Extended Sequences",
+      "Domain M: Safety & Permission-Boundary Understanding (Tiers 1-4)"
+    ]
+  },
+  "training_results": {
+    "status": "SUCCESS",
+    "duration_seconds": 719.67,
+    "duration_minutes": 11.99,
+    "steps_completed": 60,
+    "loss_trajectory": {
+      "initial_loss_step_5": 2.6624,
+      "midpoint_loss_step_45": 0.6143,
+      "final_loss_step_60": 0.6705,
+      "overall_average_train_loss": 0.9572
+    },
+    "validation_loss_trajectory": {
+      "initial_eval_loss_step_5": 2.545,
+      "midpoint_eval_loss_step_40": 0.8027,
+      "final_eval_loss_step_60": 0.7819
+    },
+    "token_accuracy_trajectory": {
+      "initial_step_5": 52.64,
+      "midpoint_step_40": 82.89,
+      "final_step_60": 83.17
+    },
+    "memory_footprint": {
+      "base_model_allocated_mb": 1099.9,
+      "steady_state_training_mb": 1610.0,
+      "peak_vram_mb": 3605.8,
+      "vram_limit_mb": 6141.0,
+      "vram_headroom_mb": 2535.2,
+      "vram_utilization_percent": 58.7
+    },
+    "gradient_stability": {
+      "nan_inf_occurrences": 0,
+      "grad_norm_step_60": 0.7188,
+      "divergence_aborts": 0,
+      "convergence_status": "MONOTONIC_CONVERGENCE"
+    },
+    "saved_artifacts": {
+      "adapter_directory": "experiments/language_model_finetuning/adapters/luna_agent_qlora",
+      "adapter_config": "experiments/language_model_finetuning/adapters/luna_agent_qlora/adapter_config.json",
+      "adapter_weights": "experiments/language_model_finetuning/adapters/luna_agent_qlora/adapter_model.safetensors",
+      "metadata": "experiments/language_model_finetuning/adapters/luna_agent_qlora/TRAINING_METADATA.json"
+    }
+  }
+}

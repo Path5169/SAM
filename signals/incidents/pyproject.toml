@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pain-system"
+version = "1.0.0"
+description = "The Incident Signals component of SAM (Singular Autonomous Module): damage and risk awareness, severity assessment, persistence tracking, recovery monitoring, and escalation."
+requires-python = ">=3.12"
+readme = "README.md"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["pain_system*"]
+
+[tool.setuptools.package-data]
+pain_system = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

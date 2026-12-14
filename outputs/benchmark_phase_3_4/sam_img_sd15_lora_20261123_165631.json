@@ -1,0 +1,20 @@
+{
+  "service": "SAM Image Intelligence",
+  "engine": "sd15_lora",
+  "original_prompt": "cut crystal glass filled with ice water casting intricate caustics and refractions onto a rustic wooden tabletop",
+  "final_prompt": "photograph of cut crystal glass filled with ice water casting intricate caustics and refractions onto a rustic wooden tabletop, authentic real-world materials, subtle environmental wear and realistic lighting, natural dynamic range, unedited documentary style",
+  "negative_prompt": "3d render, cartoon, digital art, plastic texture, synthetic look, airbrushed",
+  "photorealism_mode": true,
+  "dimensions": [
+    512,
+    512
+  ],
+  "format": "PNG",
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "seed": 1007,
+  "duration_seconds": 20.3,
+  "lease_id": "lease_sd15_lora_7_1795433191",
+  "output_image": "C:\\Users\\PARTH\\Desktop\\SAM\\outputs\\benchmark_phase_3_4\\sam_img_sd15_lora_20261123_165631.png",
+  "timestamp": "20261123_165631"
+}

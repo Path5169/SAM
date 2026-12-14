@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-11-21 19:18:54",
+  "prompt": "a crowded medieval market square filled with merchant stalls, wicker baskets of fresh fruit, iron blacksmith tools, hanging banners, colorful crowd of townspeople in foreground and background, rich layered depth",
+  "negative_prompt": "chaotic mess, mutated limbs, blurry faces, low quality, distorted perspective, watermark",
+  "seed": 6014,
+  "steps": 25,
+  "guidance_scale": 7.5,
+  "width": 512,
+  "height": 512,
+  "adapter_enabled": false,
+  "adapter_scale": 0.0,
+  "generation_time_seconds": 56.52,
+  "peak_vram_mb": 2678.4,
+  "resident_vram_mb": 2067.8,
+  "system_ram_mb": 70.9,
+  "device": "cuda",
+  "base_model": "runwayml/stable-diffusion-v1-5",
+  "adapter": null
+}
