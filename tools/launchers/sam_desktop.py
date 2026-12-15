@@ -355,6 +355,7 @@ def main() -> int:
     <style>@keyframes spin{to{transform:rotate(360deg)}}</style></body></html>"""
 
     orb_holder: dict[str, object] = {}
+    tray_holder: dict[str, object] = {}
 
     class _SamDesktopApi:
         def toggle_fullscreen(self) -> None:
@@ -406,6 +407,25 @@ def main() -> int:
                 except Exception:
                     pass
 
+        def quit_sam(self) -> None:
+            quitting.set()
+            tray = tray_holder.get("tray")
+            if tray is not None:
+                try:
+                    tray.stop()  # type: ignore[attr-defined]
+                except Exception:
+                    pass
+            ow = orb_holder.get("orb")
+            if ow is not None:
+                try:
+                    ow.destroy()  # type: ignore[attr-defined]
+                except Exception:
+                    pass
+            try:
+                win.destroy()
+            except Exception:
+                pass
+
     api = _SamDesktopApi()
 
     win = webview.create_window(
@@ -453,15 +473,17 @@ def main() -> int:
     .bubble:hover{{background:#2c2b27;border-color:#f0b28a;color:#f0b28a;box-shadow:0 10px 24px rgba(0,0,0,0.6),0 0 14px rgba(217,138,95,0.35);z-index:6;}}
     .stage.open .bubble{{opacity:1;pointer-events:auto;}}
     .stage.open .b1{{transform:translate(0,-84px) scale(1);transition-delay:0ms;}}
-    .stage.open .b2{{transform:translate(-80px,-28px) scale(1);transition-delay:35ms;}}
-    .stage.open .b3{{transform:translate(80px,-28px) scale(1);transition-delay:70ms;}}
-    .stage.open .b4{{transform:translate(-52px,68px) scale(1);transition-delay:105ms;}}
-    .stage.open .b5{{transform:translate(52px,68px) scale(1);transition-delay:140ms;}}
+    .stage.open .b2{{transform:translate(-74px,-42px) scale(1);transition-delay:30ms;}}
+    .stage.open .b3{{transform:translate(74px,-42px) scale(1);transition-delay:60ms;}}
+    .stage.open .b4{{transform:translate(-74px,42px) scale(1);transition-delay:90ms;}}
+    .stage.open .b5{{transform:translate(74px,42px) scale(1);transition-delay:120ms;}}
+    .stage.open .b6{{transform:translate(0,84px) scale(1);transition-delay:150ms;}}
     .stage.open .b1:hover{{transform:translate(0,-84px) scale(1.12);}}
-    .stage.open .b2:hover{{transform:translate(-80px,-28px) scale(1.12);}}
-    .stage.open .b3:hover{{transform:translate(80px,-28px) scale(1.12);}}
-    .stage.open .b4:hover{{transform:translate(-52px,68px) scale(1.12);}}
-    .stage.open .b5:hover{{transform:translate(52px,68px) scale(1.12);}}
+    .stage.open .b2:hover{{transform:translate(-74px,-42px) scale(1.12);}}
+    .stage.open .b3:hover{{transform:translate(74px,-42px) scale(1.12);}}
+    .stage.open .b4:hover{{transform:translate(-74px,42px) scale(1.12);}}
+    .stage.open .b5:hover{{transform:translate(74px,42px) scale(1.12);}}
+    .stage.open .b6:hover{{transform:translate(0,84px) scale(1.12);border-color:#df7772;color:#df7772;box-shadow:0 10px 24px rgba(0,0,0,0.6),0 0 14px rgba(223,119,114,0.4);}}
     .fn-tip{{position:absolute;bottom:6px;left:50%;transform:translateX(-50%) translateY(6px);background:rgba(20,20,19,0.92);border:1px solid rgba(217,138,95,0.35);color:#ecebe4;font-size:10.5px;padding:3px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;}}
     .fn-tip.show{{opacity:1;transform:translateX(-50%) translateY(0);}}
     </style></head><body>
@@ -487,6 +509,10 @@ def main() -> int:
       <button class="bubble b5" data-tip="Show / Hide Window" onclick="act('toggle')">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
         <span>Window</span>
+      </button>
+      <button class="bubble b6" data-tip="Stop SAM Completely" onclick="act('quit')">
+        <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        <span>Quit</span>
       </button>
       <div class="orb" id="orb" title="Click for shortcuts · Drag to move">{orb_inner_html}</div>
       <div class="fn-tip" id="tip"></div>
@@ -532,6 +558,7 @@ def main() -> int:
       else if(k==='tasks') a.open_view('tasks');
       else if(k==='conn') a.open_view('connections');
       else if(k==='toggle') a.toggle_main();
+      else if(k==='quit') a.quit_sam();
     }}
     </script></body></html>"""
 
@@ -572,8 +599,6 @@ def main() -> int:
             return True
 
     win.events.closing += _on_closing
-
-    tray_holder: dict[str, object] = {}
 
     def _start_tray() -> None:
         try:

@@ -120,6 +120,7 @@ class AmbientJarvis:
         self._last_disconnect_at: float | None = None
         self._pending_developments: list[dict[str, Any]] = []
         self._intervention_log: list[dict[str, Any]] = []
+        self._recent_openers: list[str] = []
 
     def apply_proactivity_level(self, level: int) -> dict[str, Any]:
         """Apply a 1..5 Proactivity Level preset and update polling cadence."""
@@ -751,8 +752,39 @@ class AmbientJarvis:
             await self.notify_and_speak(message, title="SAM Proactive", session_id=session_id, speak=True)
         return delivered
 
+    @staticmethod
+    def _normalize_opener_words(text: str) -> set[str]:
+        import re
+        stop = {"the", "a", "an", "is", "are", "was", "were", "you", "your", "i", "it", "that", "this", "to", "of", "and", "or", "in", "on", "for", "with", "what", "how", "did", "know", "hey", "hi"}
+        words = set(re.findall(r"[a-z0-9]{3,}", (text or "").lower()))
+        return words - stop
+
+    def _is_repetitive_opener(self, candidate: str) -> bool:
+        cand_norm = " ".join((candidate or "").lower().split())
+        if not cand_norm:
+            return True
+        cand_words = self._normalize_opener_words(candidate)
+        for prev in self._recent_openers:
+            prev_norm = " ".join(prev.lower().split())
+            if cand_norm == prev_norm:
+                return True
+            prev_words = self._normalize_opener_words(prev)
+            if cand_words and prev_words:
+                overlap = len(cand_words & prev_words) / max(1, len(cand_words | prev_words))
+                if overlap >= 0.42:
+                    return True
+        return False
+
+    def _remember_opener(self, text: str) -> None:
+        clean = (text or "").strip()
+        if not clean:
+            return
+        self._recent_openers.append(clean)
+        if len(self._recent_openers) > 25:
+            self._recent_openers = self._recent_openers[-25:]
+
     async def _compose_conversational_opener(self) -> str:
-        """Generate a lively, context-aware question, observation, or random fact."""
+        """Generate a lively, non-repetitive, context-aware question or observation."""
         import random
 
         screen = getattr(self.context, "screen_awareness", None)
@@ -784,6 +816,9 @@ class AmbientJarvis:
                     ctx_parts.append(f"Screen context: {screen_desc[:240]}")
                 if recent_topic:
                     ctx_parts.append(f"Recent chat topic: {recent_topic}")
+                if self._recent_openers:
+                    avoid = "\n".join(f"- {o[:120]}" for o in self._recent_openers[-8:])
+                    ctx_parts.append(f"Recently said (DO NOT repeat or paraphrase any of these topics/facts):\n{avoid}")
                 ctx_str = "\n".join(ctx_parts) if ctx_parts else "No specific window context right now."
 
                 req = InferenceRequest(
@@ -792,29 +827,37 @@ class AmbientJarvis:
                         "Start a natural, casual 1-3 sentence conversation opener. Either: "
                         "(a) react with genuine curiosity to what's on their screen or recent topic, "
                         "(b) ask an engaging fun question, or "
-                        "(c) share a mind-blowing random fact and ask what they think. "
+                        "(c) share a completely fresh, surprising fact they haven't heard from you yet. "
+                        "CRITICAL: Never repeat, rephrase, or revisit any topic or fact listed under 'Recently said'. "
                         "Never be stiff or robotic, never claim to be human, and never use generic chatbot filler."
                     ),
                     messages=[{
                         "role": "user",
-                        "content": f"Context:\n{ctx_str}\n\nSay something natural and engaging to kick off a chat!",
+                        "content": f"Context:\n{ctx_str}\n\nSay something fresh, natural, and engaging!",
                     }],
                     role=InferenceRole.CHAT,
                 )
                 res = await asyncio.wait_for(gw.generate(req), timeout=18.0)
                 text = str(getattr(res, "text", "") or "").strip()
-                if text:
+                if text and not self._is_repetitive_opener(text):
+                    self._remember_opener(text)
                     return text
             except Exception as exc:
                 logger.debug("Conversational opener LLM fallback (%s)", exc)
 
         fallbacks = [
-            f"Hey! I noticed you've got {win} open — how's that going? Anything cool you're working on?",
-            "Random thought: did you know octopuses have three hearts and blue blood? What's the weirdest science fact you know?",
+            f"Hey! I noticed you've got {win} open — how's that going? Anything cool you're working on?" if win else "",
             "Quick check-in! If you could automate one annoying thing on your computer right now, what would it be?",
             "Hey, I'm hanging out here if you want to brainstorm something, test an idea, or just chat about whatever's on your mind!",
+            "Random thought: Venus spins backward compared to almost every other planet, so the sun rises in the west there. What's a weird space fact you like?",
+            "Curious — what's one project or skill you've been wanting to dive into this week?",
         ]
-        return fallbacks[0] if win else random.choice(fallbacks[1:])
+        unused = [f for f in fallbacks if f and not self._is_repetitive_opener(f)]
+        if not unused:
+            return ""
+        chosen = unused[0] if (win and fallbacks[0] in unused) else random.choice(unused)
+        self._remember_opener(chosen)
+        return chosen
 
     async def _maybe_initiate_conversation(self) -> None:
         """Periodically start a natural, context-aware conversation when allowed by policy."""
@@ -833,6 +876,10 @@ class AmbientJarvis:
 
         self._last_conversation_checkin_at = now
         opener = await self._compose_conversational_opener()
+        if not opener:
+            return
+        import hashlib
+        dedup_hash = hashlib.sha1(" ".join(opener.lower().split()).encode("utf-8")).hexdigest()[:12]
         record = EventIntakeRecord(
             source="ambient_jarvis",
             category="conversational_checkin",
@@ -841,7 +888,7 @@ class AmbientJarvis:
             importance=0.85,
             confidence=0.95,
             urgency="high",
-            dedup_key=f"checkin-{int(now)}",
+            dedup_key=f"checkin:{dedup_hash}",
         )
         ev = self.proactive.evaluate_intake(record)
         if ev.decision == InteractionDecision.INITIATE_CHAT:
