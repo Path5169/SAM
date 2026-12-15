@@ -459,7 +459,7 @@ def main() -> int:
     .stage{{position:relative;width:260px;height:260px;display:flex;align-items:center;justify-content:center;}}
     @keyframes orbSpin{{from{{transform:rotate(0deg);}}to{{transform:rotate(360deg);}}}}
     @keyframes ringCounterSpin{{from{{transform:rotate(360deg);}}to{{transform:rotate(0deg);}}}}
-    @keyframes orbBreathe{{0%,100%{{box-shadow:0 8px 24px rgba(0,0,0,0.55),0 0 18px rgba(217,138,95,0.38);}}50%{{box-shadow:0 10px 28px rgba(0,0,0,0.6),0 0 30px rgba(217,138,95,0.68);}}}}
+    @keyframes orbBreathe{{0%,100%{{box-shadow:0 0 14px rgba(217,138,95,0.42);}}50%{{box-shadow:0 0 24px rgba(217,138,95,0.72);}}}}
     @keyframes rippleOut{{0%{{transform:scale(0.85);opacity:0.75;}}100%{{transform:scale(1.9);opacity:0;}}}}
     .ring-outer{{position:absolute;width:72px;height:72px;border-radius:50%;border:1.5px dashed rgba(217,138,95,0.45);pointer-events:none;animation:ringCounterSpin 18s linear infinite;transition:transform .28s ease,border-color .28s ease;}}
     .stage.open .ring-outer{{transform:scale(1.16);border-color:rgba(217,138,95,0.85);animation-duration:8s;}}
@@ -592,71 +592,97 @@ def main() -> int:
             import ctypes
             from ctypes import wintypes
 
-            user32 = ctypes.windll.user32
-            gdi32 = ctypes.windll.gdi32
-            hwnd = None
-            try:
-                native = getattr(ow, "native", None)
-                if native is not None and getattr(native, "Handle", None) is not None:
-                    hwnd = int(native.Handle.ToInt64())
-            except Exception:
-                hwnd = None
-            if not hwnd:
-                hwnd = int(user32.FindWindowW(None, "SAM Orb") or 0)
-            if not hwnd:
-                return
+            form = getattr(ow, "native", None)
 
-            rect = wintypes.RECT()
-            if not user32.GetClientRect(hwnd, ctypes.byref(rect)) or rect.right <= 0:
-                return
-            scale = float(rect.right) / 260.0
+            def _apply_on_ui() -> None:
+                try:
+                    if form is not None:
+                        try:
+                            import clr  # type: ignore
+                            clr.AddReference("System.Drawing")
+                            import System.Drawing as Drawing  # type: ignore
 
-            def _elliptic(cx: float, cy: float, r: float):
-                return gdi32.CreateEllipticRgn(
-                    int(round((cx - r) * scale)),
-                    int(round((cy - r) * scale)),
-                    int(round((cx + r) * scale)),
-                    int(round((cy + r) * scale)),
-                )
+                            key = Drawing.Color.FromArgb(1, 2, 3)
+                            if form.BackColor != key:
+                                form.BackColor = key
+                            if form.TransparencyKey != key:
+                                form.TransparencyKey = key
+                        except Exception:
+                            pass
 
-            if not opened:
-                rgn = _elliptic(130.0, 130.0, 39.0)
-                if rgn:
-                    if not user32.SetWindowRgn(hwnd, rgn, True):
-                        gdi32.DeleteObject(rgn)
-                return
+                    user32 = ctypes.windll.user32
+                    gdi32 = ctypes.windll.gdi32
+                    hwnd = None
+                    try:
+                        if form is not None and getattr(form, "Handle", None) is not None:
+                            hwnd = int(form.Handle.ToInt64())
+                    except Exception:
+                        hwnd = None
+                    if not hwnd:
+                        hwnd = int(user32.FindWindowW(None, "SAM Orb") or 0)
+                    if not hwnd:
+                        return
 
-            RGN_OR = 2
-            combined = _elliptic(130.0, 130.0, 41.0)
-            if not combined:
-                return
-            bubbles = [
-                (130.0, 46.0, 27.0),
-                (56.0, 88.0, 27.0),
-                (204.0, 88.0, 27.0),
-                (56.0, 172.0, 27.0),
-                (204.0, 172.0, 27.0),
-                (130.0, 214.0, 27.0),
-            ]
-            for bx, by, br in bubbles:
-                part = _elliptic(bx, by, br)
-                if part:
-                    gdi32.CombineRgn(combined, combined, part, RGN_OR)
-                    gdi32.DeleteObject(part)
-            if show_tip:
-                tip_rgn = gdi32.CreateRoundRectRgn(
-                    int(round(30 * scale)),
-                    int(round(232 * scale)),
-                    int(round(230 * scale)),
-                    int(round(258 * scale)),
-                    int(round(14 * scale)),
-                    int(round(14 * scale)),
-                )
-                if tip_rgn:
-                    gdi32.CombineRgn(combined, combined, tip_rgn, RGN_OR)
-                    gdi32.DeleteObject(tip_rgn)
-            if not user32.SetWindowRgn(hwnd, combined, True):
-                gdi32.DeleteObject(combined)
+                    rect = wintypes.RECT()
+                    if not user32.GetClientRect(hwnd, ctypes.byref(rect)) or rect.right <= 0:
+                        return
+                    scale = float(rect.right) / 260.0
+
+                    def _elliptic(cx: float, cy: float, r: float):
+                        return gdi32.CreateEllipticRgn(
+                            int(round((cx - r) * scale)),
+                            int(round((cy - r) * scale)),
+                            int(round((cx + r) * scale)),
+                            int(round((cy + r) * scale)),
+                        )
+
+                    if not opened:
+                        rgn = _elliptic(130.0, 130.0, 39.0)
+                        if rgn:
+                            if not user32.SetWindowRgn(hwnd, rgn, True):
+                                gdi32.DeleteObject(rgn)
+                        return
+
+                    RGN_OR = 2
+                    combined = _elliptic(130.0, 130.0, 41.0)
+                    if not combined:
+                        return
+                    bubbles = [
+                        (130.0, 46.0, 27.0),
+                        (56.0, 88.0, 27.0),
+                        (204.0, 88.0, 27.0),
+                        (56.0, 172.0, 27.0),
+                        (204.0, 172.0, 27.0),
+                        (130.0, 214.0, 27.0),
+                    ]
+                    for bx, by, br in bubbles:
+                        part = _elliptic(bx, by, br)
+                        if part:
+                            gdi32.CombineRgn(combined, combined, part, RGN_OR)
+                            gdi32.DeleteObject(part)
+                    if show_tip:
+                        tip_rgn = gdi32.CreateRoundRectRgn(
+                            int(round(30 * scale)),
+                            int(round(232 * scale)),
+                            int(round(230 * scale)),
+                            int(round(258 * scale)),
+                            int(round(14 * scale)),
+                            int(round(14 * scale)),
+                        )
+                        if tip_rgn:
+                            gdi32.CombineRgn(combined, combined, tip_rgn, RGN_OR)
+                            gdi32.DeleteObject(tip_rgn)
+                    if not user32.SetWindowRgn(hwnd, combined, True):
+                        gdi32.DeleteObject(combined)
+                except Exception:
+                    pass
+
+            if form is not None and getattr(form, "InvokeRequired", False):
+                from System import Action  # type: ignore
+
+                form.BeginInvoke(Action(_apply_on_ui))
+            else:
+                _apply_on_ui()
         except Exception:
             pass
 
