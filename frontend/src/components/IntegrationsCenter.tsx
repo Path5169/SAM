@@ -211,53 +211,51 @@ export const IntegrationsCenter: React.FC<Props> = ({
         </button>
       </div>
 
-      <div className="split-pane">
-        <div className="pane-list">
-          {filteredProviders.length === 0 ? (
-            <div className="empty-state">No services match this filter.</div>
-          ) : filteredProviders.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              className={`task-list-item integration-item ${selected?.id === p.id ? 'active' : ''}`}
-              onClick={() => selectProvider(p)}
-            >
-              <div className="task-item-top">
-                <span className="integration-cat-label">
-                  {providerIcon(p.id, p.category)}
-                  <span>{p.category.toUpperCase()}</span>
-                </span>
-                <span className={`status-pill st-${p.status}`}>{p.status}</span>
+      <div className="conn-cards-grid">
+        {filteredProviders.length === 0 ? (
+          <div className="empty-state">No services match this filter.</div>
+        ) : filteredProviders.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            className={`conn-card ${selected?.id === p.id ? 'active' : ''}`}
+            onClick={() => selectProvider(p)}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '14px' }}>
+                {providerIcon(p.id, p.category)}
+                <span>{p.name}</span>
+              </span>
+              <span className={`status-pill st-${p.status}`}>
+                {p.connected ? 'Connected' : 'Available'}
+              </span>
+            </div>
+            <div style={{ fontSize: '12px', color: 'var(--subtle)', lineHeight: 1.4 }}>
+              {p.description}
+            </div>
+            {p.connected && p.account_label && (
+              <div style={{ fontSize: '11.5px', color: 'var(--ok)' }}>
+                {p.account_label}
               </div>
-              <div className="task-item-obj">{p.name}</div>
-              <div className="mono-dim">{p.connected ? p.account_label || 'Connected' : 'Ready to connect'}</div>
-            </button>
-          ))}
-        </div>
+            )}
+          </button>
+        ))}
+      </div>
 
-        <div className="pane-detail">
-          {!selected ? (
-            <div className="empty-state">Select an integration provider to configure permissions and credentials.</div>
-          ) : (
-            <div className="task-detail-card">
-              <div className="task-detail-head">
-                <div className="integration-head-title">
-                  <span className="act-badge">
-                    {providerIcon(selected.id, selected.category)} {selected.category.toUpperCase()} • {selected.vault_backend}
-                  </span>
-                  <h3>{selected.name}</h3>
-                </div>
-                <span className={`status-pill st-${selected.status}`}>{selected.status.toUpperCase()}</span>
-              </div>
+      {selected && (
+        <div className="task-detail-card">
+          <div className="task-detail-head">
+            <div className="integration-head-title">
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', margin: 0 }}>
+                {providerIcon(selected.id, selected.category)} {selected.name}
+              </h3>
+            </div>
+            <span className={`status-pill st-${selected.status}`}>
+              {selected.connected ? 'Connected' : 'Not connected'}
+            </span>
+          </div>
 
-              <p className="inspector-purpose">{selected.description}</p>
-
-              <div className="inspector-block">
-                <label>
-                  <ShieldCheck size={12} aria-hidden="true" /> Current Access Boundary
-                </label>
-                <div className="inspector-value">{selected.accessible_data_summary}</div>
-              </div>
+          <p className="inspector-purpose">{selected.description}</p>
 
               {selected.last_error && (
                 <div className="inspector-error" role="alert">
@@ -575,8 +573,6 @@ export const IntegrationsCenter: React.FC<Props> = ({
               )}
             </div>
           )}
-        </div>
-      </div>
     </div>
   );
 };

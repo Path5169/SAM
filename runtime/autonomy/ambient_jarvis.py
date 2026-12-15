@@ -82,8 +82,10 @@ class AmbientJarvis:
         self._last_battery_pct: float | None = None
         self._last_battery_plugged: bool | None = None
         self._last_ram_alert = 0.0
+        self._last_disk_alert = 0.0
         self._last_briefing_date: str | None = None
         self._last_conversation_checkin_at: float = 0.0
+        self._seen_calendar_reminders: set[str] = set()
         self._desktop_snapshot: set[str] = set()
         self._action_history: list[dict[str, Any]] = []
         self._observations: list[dict[str, Any]] = []
@@ -384,6 +386,7 @@ class AmbientJarvis:
                     await self.check_persisted_tasks()
                 await self._check_telemetry()
                 await self._check_workspace()
+                await self._check_calendar_and_inbox()
                 await self._maybe_initiate_conversation()
                 self._operational_state = "idle"
             except asyncio.CancelledError:
@@ -751,104 +754,47 @@ class AmbientJarvis:
             await self.notify_and_speak(message, title="SAM Proactive", session_id=session_id, speak=True)
         return delivered
 
-    async def _compose_conversational_opener(self) -> str:
-        """Generate a lively, context-aware question, observation, or random fact."""
-        import random
-
-        screen = getattr(self.context, "screen_awareness", None)
-        win = (getattr(screen, "current_window", "") or "").strip() if screen else ""
-        screen_desc = (getattr(screen, "last_description", "") or "").strip() if screen else ""
-        recent_topic = ""
-        for sess in self._active_sessions():
-            msgs = getattr(getattr(sess, "conversation", None), "messages", []) or []
-            for m in reversed(msgs):
-                if getattr(getattr(m, "role", None), "value", "") == "user" and (m.content or "").strip():
-                    recent_topic = m.content.strip()[:160]
-                    break
-            if recent_topic:
-                break
-
-        gw = getattr(self.context, "model_gateway", None)
-        if gw is None:
-            app = getattr(self.context, "application", None)
-            gw = getattr(app, "model_gateway", None) if app is not None else None
-
-        if gw is not None and hasattr(gw, "generate"):
-            try:
-                from intelligence.gateway.schemas import InferenceRequest, InferenceRole
-
-                ctx_parts = []
-                if win:
-                    ctx_parts.append(f"Active window: {win}")
-                if screen_desc:
-                    ctx_parts.append(f"Screen context: {screen_desc[:240]}")
-                if recent_topic:
-                    ctx_parts.append(f"Recent chat topic: {recent_topic}")
-                ctx_str = "\n".join(ctx_parts) if ctx_parts else "No specific window context right now."
-
-                req = InferenceRequest(
-                    system_prompt=(
-                        "You are SAM, an enthusiastic, warm, talkative AI companion hanging out with your friend. "
-                        "Start a natural, casual 1-3 sentence conversation opener. Either: "
-                        "(a) react with genuine curiosity to what's on their screen or recent topic, "
-                        "(b) ask an engaging fun question, or "
-                        "(c) share a mind-blowing random fact and ask what they think. "
-                        "Never be stiff or robotic, never claim to be human, and never use generic chatbot filler."
-                    ),
-                    messages=[{
-                        "role": "user",
-                        "content": f"Context:\n{ctx_str}\n\nSay something natural and engaging to kick off a chat!",
-                    }],
-                    role=InferenceRole.CHAT,
-                )
-                res = await asyncio.wait_for(gw.generate(req), timeout=18.0)
-                text = str(getattr(res, "text", "") or "").strip()
-                if text:
-                    return text
-            except Exception as exc:
-                logger.debug("Conversational opener LLM fallback (%s)", exc)
-
-        fallbacks = [
-            f"Hey! I noticed you've got {win} open — how's that going? Anything cool you're working on?",
-            "Random thought: did you know octopuses have three hearts and blue blood? What's the weirdest science fact you know?",
-            "Quick check-in! If you could automate one annoying thing on your computer right now, what would it be?",
-            "Hey, I'm hanging out here if you want to brainstorm something, test an idea, or just chat about whatever's on your mind!",
-        ]
-        return fallbacks[0] if win else random.choice(fallbacks[1:])
-
-    async def _maybe_initiate_conversation(self) -> None:
-        """Periodically start a natural, context-aware conversation when allowed by policy."""
+    async def _check_calendar_and_inbox(self) -> None:
+        """Check connected Google Calendar for imminent meetings (within 15 min)."""
         policy = self.proactive.policy
-        if policy.quiet_mode or policy.do_not_disturb or policy.focus_mode or policy.in_quiet_hours():
+        if policy.quiet_mode or policy.do_not_disturb or policy.in_quiet_hours():
             return
-        if policy.proactivity_level < 3 or not self._greeted_sessions or not self._active_sessions():
+        mgr = getattr(self.context, "integration_manager", None)
+        if mgr is None:
             return
         try:
-            interval_s = max(30.0, float(os.environ.get("SAM_PROACTIVE_CHAT_INTERVAL_S", "120")))
-        except ValueError:
-            interval_s = 120.0
-        now = time.time()
-        if now - self._last_conversation_checkin_at < interval_s:
-            return
+            cal_rec = getattr(mgr, "_records", {}).get("google_calendar")
+            if cal_rec is not None and cal_rec.connected and cal_rec.enabled:
+                events = await mgr.list_calendar_events(max_results=5)
+                now_ts = time.time()
+                for ev in events:
+                    eid = str(ev.get("id") or "")
+                    start_s = str(ev.get("start") or "")
+                    if not eid or not start_s or eid in self._seen_calendar_reminders:
+                        continue
+                    try:
+                        start_dt = datetime.fromisoformat(start_s.replace("Z", "+00:00"))
+                        delta_min = (start_dt.timestamp() - now_ts) / 60.0
+                        if 0 <= delta_min <= 15.0:
+                            self._seen_calendar_reminders.add(eid)
+                            title = str(ev.get("summary") or "Upcoming event")
+                            loc = f" ({ev['location']})" if ev.get("location") else ""
+                            msg = f"Heads up: '{title}' starts in {max(1, round(delta_min))} min{loc}."
+                            self.record_observation("calendar_upcoming", msg, relevance="high", actionable=True)
+                            await self.notify_and_speak(msg, title="Upcoming Meeting", speak=True)
+                    except Exception:
+                        continue
+        except Exception as exc:
+            logger.debug("Proactive calendar check skipped: %s", exc)
 
-        self._last_conversation_checkin_at = now
-        opener = await self._compose_conversational_opener()
-        record = EventIntakeRecord(
-            source="ambient_jarvis",
-            category="conversational_checkin",
-            title="Friendly check-in",
-            observed_fact=opener,
-            importance=0.85,
-            confidence=0.95,
-            urgency="high",
-            dedup_key=f"checkin-{int(now)}",
-        )
-        ev = self.proactive.evaluate_intake(record)
-        if ev.decision == InteractionDecision.INITIATE_CHAT:
-            asyncio.create_task(self.initiate_chat(opener, speak=True))
-            self._last_decision = ev.decision.value
-            self._last_decision_at = time.time()
-            self._last_decision_reason = "conversational_checkin"
+    async def _maybe_initiate_conversation(self) -> None:
+        """JARVIS-grade initiation: never interrupt with small talk or screen-narrating filler.
+
+        Proactive chat messages are only sent by concrete, evidence-backed triggers:
+        imminent calendar events, resource pressure with offending process, stuck/approval
+        tasks, or urgent inbox items.
+        """
+        return
 
     async def check_persisted_tasks(self) -> list[str]:
         """Inspect persisted TaskEngine state for unfinished, approval-waiting, or failed tasks."""
@@ -958,15 +904,42 @@ class AmbientJarvis:
         except Exception:
             pass
 
-        # 2. RAM Pressure Vigilance
+        # 2. RAM Pressure Vigilance (with top-process identification)
         try:
             mem = psutil.virtual_memory()
             if mem.percent >= 92.0:
                 if now - self._last_ram_alert > 900.0:
                     self._last_ram_alert = now
-                    msg = f"Sir, system RAM utilization has reached {int(mem.percent)}%. High memory load detected."
+                    top_proc = ""
+                    try:
+                        procs = sorted(
+                            (
+                                (p.info.get("memory_info").rss if p.info.get("memory_info") else 0, p.info.get("name") or "")
+                                for p in psutil.process_iter(["name", "memory_info"])
+                            ),
+                            reverse=True,
+                        )
+                        if procs and procs[0][1]:
+                            gb = procs[0][0] / (1024 ** 3)
+                            top_proc = f" Top consumer: {procs[0][1]} ({gb:.1f} GB)."
+                    except Exception:
+                        pass
+                    msg = f"System RAM is at {int(mem.percent)}%.{top_proc}"
                     self.record_observation("ram_high", msg, relevance="high", actionable=True)
                     await self.notify_and_speak(msg, title="High Memory Alert", speak=True)
+        except Exception:
+            pass
+
+        # 3. Disk Space Vigilance
+        try:
+            sys_drive = Path(os.environ.get("SystemDrive", "C:") + "\\")
+            usage = psutil.disk_usage(str(sys_drive))
+            if usage.percent >= 92.0 and (now - self._last_disk_alert > 3600.0):
+                self._last_disk_alert = now
+                free_gb = usage.free / (1024 ** 3)
+                msg = f"Drive {sys_drive} is {int(usage.percent)}% full ({free_gb:.1f} GB free). Want me to find large temp files?"
+                self.record_observation("disk_low", msg, relevance="high", actionable=True)
+                await self.notify_and_speak(msg, title="Low Disk Space", speak=True)
         except Exception:
             pass
 
