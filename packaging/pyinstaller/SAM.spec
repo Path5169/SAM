@@ -11,6 +11,7 @@ for src_rel, dst_rel in (
     ("config", "config"),
     ("packaging/sam_icon.png", "packaging"),
     ("packaging/sam_icon.ico", "packaging"),
+    ("packaging/sam_orb.png", "packaging"),
 ):
     src = ROOT / src_rel
     if src.exists():

@@ -98,6 +98,7 @@ else:
 
 ICON_PNG = BUNDLE_ROOT / "packaging" / "sam_icon.png"
 ICON_ICO = BUNDLE_ROOT / "packaging" / "sam_icon.ico"
+ORB_PNG = BUNDLE_ROOT / "packaging" / "sam_orb.png"
 DIST_DIR = BUNDLE_ROOT / "frontend" / "dist"
 
 
@@ -419,19 +420,31 @@ def main() -> int:
     )
     window_holder["win"] = win
 
-    orb_html = """<!doctype html><html><head><meta charset="utf-8"><style>
-    html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;user-select:none;font-family:Segoe UI,sans-serif;}
-    .stage{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;}
-    .orb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a27a,#c97448 58%,#1d1d1b 100%);border:2px solid rgba(236,235,228,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.48),0 0 18px rgba(217,138,95,0.42);color:#ecebe4;font-weight:700;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:5;transition:transform .16s ease;}
-    .orb:active{cursor:grabbing;transform:scale(0.94);}
-    .bubble{position:absolute;width:44px;height:44px;border-radius:50%;background:#1d1d1b;border:1px solid rgba(217,138,95,0.48);color:#ecebe4;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translate(0,0) scale(0.5);transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 6px 16px rgba(0,0,0,0.45);}
-    .bubble:hover{background:#2b2b27;border-color:#d98a5f;color:#d98a5f;}
-    .stage.open .bubble{opacity:1;pointer-events:auto;}
-    .stage.open .b1{transform:translate(0,-74px) scale(1);}
-    .stage.open .b2{transform:translate(-68px,-26px) scale(1);}
-    .stage.open .b3{transform:translate(68px,-26px) scale(1);}
-    .stage.open .b4{transform:translate(-46px,58px) scale(1);}
-    .stage.open .b5{transform:translate(46px,58px) scale(1);}
+    orb_img_uri = ""
+    if ORB_PNG.is_file():
+        import base64
+        orb_b64 = base64.b64encode(ORB_PNG.read_bytes()).decode("ascii")
+        orb_img_uri = f"data:image/png;base64,{orb_b64}"
+
+    orb_inner_html = (
+        f'<img src="{orb_img_uri}" alt="SAM" style="width:100%;height:100%;border-radius:50%;display:block;pointer-events:none;" />'
+        if orb_img_uri else "SAM"
+    )
+
+    orb_html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+    html,body{{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;user-select:none;font-family:Segoe UI,sans-serif;}}
+    .stage{{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;}}
+    .orb{{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a27a,#c97448 58%,#1d1d1b 100%);border:1.5px solid rgba(217,138,95,0.55);box-shadow:0 8px 24px rgba(0,0,0,0.55),0 0 20px rgba(217,138,95,0.42);color:#ecebe4;font-weight:700;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:5;transition:transform .16s ease, box-shadow .16s ease;overflow:hidden;}}
+    .orb:hover{{box-shadow:0 10px 28px rgba(0,0,0,0.6),0 0 26px rgba(217,138,95,0.65);}}
+    .orb:active{{cursor:grabbing;transform:scale(0.94);}}
+    .bubble{{position:absolute;width:46px;height:46px;border-radius:50%;background:#1d1d1b;border:1px solid rgba(217,138,95,0.48);color:#ecebe4;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translate(0,0) scale(0.5);transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 6px 16px rgba(0,0,0,0.45);}}
+    .bubble:hover{{background:#2b2b27;border-color:#d98a5f;color:#d98a5f;}}
+    .stage.open .bubble{{opacity:1;pointer-events:auto;}}
+    .stage.open .b1{{transform:translate(0,-76px) scale(1);}}
+    .stage.open .b2{{transform:translate(-70px,-26px) scale(1);}}
+    .stage.open .b3{{transform:translate(70px,-26px) scale(1);}}
+    .stage.open .b4{{transform:translate(-48px,60px) scale(1);}}
+    .stage.open .b5{{transform:translate(48px,60px) scale(1);}}
     </style></head><body>
     <div class="stage" id="stage">
       <button class="bubble b1" onclick="act('chat')" title="Toggle Chat (Alt+C)">Chat</button>
@@ -439,30 +452,30 @@ def main() -> int:
       <button class="bubble b3" onclick="act('tasks')" title="Tasks">Tasks</button>
       <button class="bubble b4" onclick="act('conn')" title="Connections">Links</button>
       <button class="bubble b5" onclick="act('toggle')" title="Show/Hide SAM">Show</button>
-      <div class="orb" id="orb" title="Click for shortcuts · Drag to move">SAM</div>
+      <div class="orb" id="orb" title="Click for shortcuts · Drag to move">{orb_inner_html}</div>
     </div>
     <script>
     const orb=document.getElementById('orb'), stage=document.getElementById('stage');
     let down=false, moved=false, sx=0, sy=0, wx=0, wy=0;
-    orb.addEventListener('pointerdown', (e)=>{
+    orb.addEventListener('pointerdown', (e)=>{{
       down=true; moved=false; sx=e.screenX; sy=e.screenY;
       wx=window.screenX; wy=window.screenY;
       orb.setPointerCapture(e.pointerId);
-    });
-    orb.addEventListener('pointermove', (e)=>{
+    }});
+    orb.addEventListener('pointermove', (e)=>{{
       if(!down) return;
       const dx=e.screenX-sx, dy=e.screenY-sy;
       if(Math.abs(dx)>4 || Math.abs(dy)>4) moved=true;
-      if(moved && window.pywebview?.api?.move_orb){
+      if(moved && window.pywebview?.api?.move_orb){{
         window.pywebview.api.move_orb(wx+dx, wy+dy);
-      }
-    });
-    orb.addEventListener('pointerup', (e)=>{
+      }}
+    }});
+    orb.addEventListener('pointerup', (e)=>{{
       if(!down) return;
       down=false;
       if(!moved) stage.classList.toggle('open');
-    });
-    function act(k){
+    }});
+    function act(k){{
       stage.classList.remove('open');
       const a=window.pywebview?.api;
       if(!a) return;
@@ -471,7 +484,7 @@ def main() -> int:
       else if(k==='tasks') a.open_view('tasks');
       else if(k==='conn') a.open_view('connections');
       else if(k==='toggle') a.toggle_main();
-    }
+    }}
     </script></body></html>"""
 
     try:
