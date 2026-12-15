@@ -7,6 +7,7 @@ import {
   Database,
   HardDrive,
   ListChecks,
+  MessageSquare,
   Plug,
   Settings,
   ShieldAlert,
@@ -510,9 +511,21 @@ function SamOS() {
   const [connectionsSubTab, setConnectionsSubTab] = useState<'integrations' | 'devices'>('integrations');
   const [diagnosticsSubTab, setDiagnosticsSubTab] = useState<'mind' | 'models' | 'activity' | 'evolution'>('mind');
   const [showNotifPopover, setShowNotifPopover] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'c') {
+        e.preventDefault();
+        setChatOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const primaryNavItems: { id: CommandTab; label: string; icon: React.ReactNode; count?: number }[] = [
-    { id: 'overview', label: 'Chat', icon: <Cpu size={16} /> },
+    { id: 'overview', label: 'Neural Core', icon: <Cpu size={16} /> },
     { id: 'tasks', label: 'Tasks', icon: <ListChecks size={16} />, count: awaitingApprovalTasks.length || undefined },
     { id: 'connections', label: 'Connections', icon: <Plug size={16} /> },
     { id: 'memory', label: 'Memory', icon: <Database size={16} /> },
@@ -578,6 +591,17 @@ function SamOS() {
               Reconnect
             </button>
           )}
+          <button
+            type="button"
+            className={`cmd-btn ${chatOpen ? 'primary' : ''}`}
+            onClick={() => setChatOpen((v) => !v)}
+            title="Toggle Chat (Alt+C)"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+          >
+            <MessageSquare size={14} />
+            <span>Chat</span>
+            <kbd style={{ fontSize: '10px', opacity: 0.75, fontFamily: 'var(--mono)' }}>Alt+C</kbd>
+          </button>
           <button
             type="button"
             className="icon-ghost"
@@ -687,32 +711,22 @@ function SamOS() {
 
         <main className="os-stage">
           {tab === 'overview' && (
-            <div className="chat-page-shell">
-              {awaitingApprovalTasks.length > 0 && (
-                <div className="inspector-warn" style={{ justifyContent: 'space-between', marginTop: '12px' }}>
-                  <span>
-                    <strong>Approval needed:</strong> {awaitingApprovalTasks[0].objective}
+            <div className={`os-overview-layout neural-workspace ${chatOpen ? 'has-chat' : 'full-canvas'}`}>
+              <section className="os-core-pane" aria-label="Live neural pipeline">
+                <div className="neural-caption">
+                  <div><span className="neural-caption-kicker">SAM / NEURAL CORE</span><strong>Live Cognitive Network</strong></div>
+                  <span className="neural-caption-meta">
+                    {topology.health?.healthy_count ?? 0}/{topology.health?.total_count ?? 0} systems online · Press Alt+C for Chat
                   </span>
-                  <div style={{ display: 'flex', gap: '6px' }}>
-                    <button type="button" className="cmd-btn primary" onClick={() => sendWs('approve_task', { task_id: awaitingApprovalTasks[0].task_id })}>Approve</button>
-                    <button type="button" className="cmd-btn danger" onClick={() => sendWs('deny_task', { task_id: awaitingApprovalTasks[0].task_id })}>Deny</button>
-                  </div>
                 </div>
-              )}
-              <CommandSurface
-                messages={messages}
-                isGenerating={isGenerating}
-                thinkingDetail={thinkingDetail}
-                micEnabled={micEnabled}
-                voicePhase={voicePhase}
-                onSend={handleCommandSend}
-                onStop={() => sendWs('cancel_generation')}
-                onToggleMic={() => sendWs('microphone_set_enabled', { enabled: !micEnabled })}
-                onPttStart={() => sendWs('voice_ptt_start')}
-                onPttStop={(audio) => sendWs('voice_ptt_stop', { audio })}
-                onRateMessage={(messageId, rating) => sendWs('rate_response', { message_id: messageId, rating })}
-                fullPage={true}
-              />
+                <SpatialNeuralCore
+                  nodes={topology.nodes}
+                  edges={topology.edges}
+                  pulses={topology.pulses}
+                  selectedNodeId={selectedNodeId}
+                  onSelectNode={setSelectedNodeId}
+                />
+              </section>
             </div>
           )}
 
@@ -1101,8 +1115,8 @@ function SamOS() {
         </main>
       </div>
 
-      {/* Floating Command Surface on secondary tabs */}
-      {tab !== 'overview' && (
+      {/* Toggleable Chat Drawer (Alt+C or hotbar button) */}
+      {chatOpen && (
         <CommandSurface
           messages={messages}
           isGenerating={isGenerating}
@@ -1115,7 +1129,7 @@ function SamOS() {
           onPttStart={() => sendWs('voice_ptt_start')}
           onPttStop={(audio) => sendWs('voice_ptt_stop', { audio })}
           onRateMessage={(messageId, rating) => sendWs('rate_response', { message_id: messageId, rating })}
-          sideMode={false}
+          sideMode={true}
         />
       )}
     </div>

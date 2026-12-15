@@ -1085,7 +1085,8 @@ html, body, #root {
 
 /* Neural workspace: the pipeline stays primary; conversation lives beside it. */
 .neural-workspace { display: block; height: 100%; min-height: 0; }
-.neural-workspace .os-core-pane { height: 100%; min-height: 0; width: calc(100% - 388px); }
+.neural-workspace .os-core-pane { height: 100%; min-height: 0; width: calc(100% - 388px); transition: width 0.18s ease; }
+.neural-workspace.full-canvas .os-core-pane { width: 100%; }
 .neural-caption { position: absolute; top: 20px; left: 24px; right: 24px; z-index: 5; display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none; }
 .neural-caption > div { display: flex; flex-direction: column; gap: 4px; }
 .neural-caption-kicker { color: var(--ice); font-family: var(--mono); font-size: 10px; letter-spacing: .1em; }
