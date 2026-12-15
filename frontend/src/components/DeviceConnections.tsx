@@ -94,7 +94,7 @@ export const DeviceConnections: React.FC<Props> = ({
             <RefreshCw size={14} /> Refresh
           </button>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '12px' }}>
           <div>
             <div style={{ opacity: 0.7, fontSize: '12px' }}>Tailscale Private Network</div>
             <div style={{ fontWeight: 600 }}>

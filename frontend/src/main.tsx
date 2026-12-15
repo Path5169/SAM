@@ -9,12 +9,15 @@ import {
   ListChecks,
   Maximize2,
   MessageSquare,
+  Mic,
   Plug,
+  Radio,
   Settings,
   ShieldAlert,
   Smartphone,
   Sparkles,
   Volume2,
+  VolumeX,
   Zap,
 } from 'lucide-react';
 import './styles.css';
@@ -962,7 +965,7 @@ function SamOS() {
                       <p className="mono-meta">Production: {evolution.production_model?.id || 'No governed production candidate'}</p>
                       <h3>Experiments</h3>
                       <div className="model-grid">{evolution.experiments.map((e) => <div className="model-card" key={e.id}><strong>{e.name}</strong><div className="mono-meta">{e.state} · {e.base_model_id}</div>{e.failure_reason && <p>{e.failure_reason}</p>}</div>)}</div>
-                      {!evolution.experiments.length && <p className="mono-meta">No experiments have been created.</p>}
+                      {!evolution.experiments.length && <div className="empty-state" style={{ marginTop: 12 }}>No experiments have been created yet.</div>}
                       <h3>Recent governance events</h3>
                       {evolution.audit_events.length === 0 ? (
                         <p className="mono-meta">No governance events recorded.</p>
@@ -1127,10 +1130,10 @@ function SamOS() {
                   <label>Voice Mode</label>
                   <div className="task-controls">
                     {([
-                      { id: 'off', label: 'Off' },
-                      { id: 'push_to_talk', label: 'Push to Talk' },
-                      { id: 'continuous', label: 'Continuous' },
-                      { id: 'wake_word', label: 'Wake Word' },
+                      { id: 'off', label: 'Off', icon: <VolumeX size={13} /> },
+                      { id: 'push_to_talk', label: 'Push to Talk', icon: <Mic size={13} /> },
+                      { id: 'continuous', label: 'Continuous', icon: <Radio size={13} /> },
+                      { id: 'wake_word', label: 'Wake Word', icon: <Volume2 size={13} /> },
                     ] as const).map((vm) => (
                       <button
                         key={vm.id}
@@ -1138,7 +1141,7 @@ function SamOS() {
                         className={`cmd-btn ${voiceMode === vm.id ? 'primary' : ''}`}
                         onClick={() => sendWs('voice_set_mode', { mode: vm.id })}
                       >
-                        <Volume2 size={13} /> {vm.label}
+                        {vm.icon} {vm.label}
                       </button>
                     ))}
                   </div>

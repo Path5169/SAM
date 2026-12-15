@@ -163,25 +163,9 @@ export const IntegrationsCenter: React.FC<Props> = ({
   const connectedCount = providers.filter((p) => p.connected).length;
 
   return (
-    <div className="panel-shell">
-      <div className="panel-header">
-        <div>
-          <h2>Integration &amp; Permission Center</h2>
-          <p>
-            Authorize external services with 1-click presets, OAuth2 PKCE, or read-only local connectors encrypted via Windows DPAPI.
-          </p>
-        </div>
-        <div className="panel-header-actions">
-          <span className="os-badge st-connected">
-            <ShieldCheck size={12} aria-hidden="true" /> {connectedCount}/{providers.length} Active
-          </span>
-          <button type="button" className="cmd-btn" onClick={onRefresh}>
-            <RefreshCw size={13} aria-hidden="true" /> Refresh
-          </button>
-        </div>
-      </div>
-
-      <div className="filter-tabs" role="tablist" aria-label="Filter integrations">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+        <div className="filter-tabs" role="tablist" aria-label="Filter integrations" style={{ marginBottom: 0 }}>
         <button
           type="button"
           role="tab"
@@ -208,6 +192,10 @@ export const IntegrationsCenter: React.FC<Props> = ({
           onClick={() => setFilterMode('available')}
         >
           Available ({providers.length - connectedCount})
+        </button>
+        </div>
+        <button type="button" className="cmd-btn" onClick={onRefresh}>
+          <RefreshCw size={13} aria-hidden="true" /> Refresh
         </button>
       </div>
 

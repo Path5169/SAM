@@ -149,7 +149,7 @@ export const TaskInspector: React.FC<Props> = ({
                     <Pause size={14} /> Pause
                   </button>
                 )}
-                {!['COMPLETED', 'FAILED', 'CANCELLED'].includes(selected.status) && (
+                {!['COMPLETED', 'PARTIALLY_COMPLETED', 'FAILED', 'CANCELLED'].includes(selected.status.toUpperCase()) && (
                   <button type="button" className="cmd-btn danger" onClick={() => onCancel(selected.task_id)}>
                     <XCircle size={14} /> Cancel Task
                   </button>
