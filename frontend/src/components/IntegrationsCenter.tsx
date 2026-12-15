@@ -173,8 +173,8 @@ export const IntegrationsCenter: React.FC<Props> = ({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       <div className="detail-card" style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-          <div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'nowrap' }}>
+          <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 600, fontSize: '14px' }}>
               1-Click Google Account ({googleConnectedCount}/4 services connected)
             </div>
@@ -182,15 +182,16 @@ export const IntegrationsCenter: React.FC<Props> = ({
               Connect Gmail, Google Calendar, Drive, and Contacts together in one sign-in.
             </div>
           </div>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexShrink: 0, flexWrap: 'nowrap' }}>
             {savedGoogleClientId && (
-              <button type="button" className="cmd-btn" onClick={() => setShowGoogleSetup((v) => !v)}>
+              <button type="button" className="cmd-btn" style={{ whiteSpace: 'nowrap' }} onClick={() => setShowGoogleSetup((v) => !v)}>
                 {showGoogleSetup ? 'Hide Setup' : 'OAuth App'}
               </button>
             )}
             <button
               type="button"
               className="cmd-btn primary"
+              style={{ whiteSpace: 'nowrap' }}
               onClick={() => {
                 if (!savedGoogleClientId) {
                   setShowGoogleSetup(true);
@@ -266,7 +267,8 @@ export const IntegrationsCenter: React.FC<Props> = ({
         </button>
       </div>
 
-      <div className="conn-cards-grid">
+      <div className="integrations-split">
+        <div className="conn-cards-grid">
         {filteredProviders.length === 0 ? (
           <div className="empty-state">No services match this filter.</div>
         ) : filteredProviders.map((p) => (
@@ -305,7 +307,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
                 {providerIcon(selected.id, selected.category)} {selected.name}
               </h3>
             </div>
-            <span className={`status-pill st-${selected.status}`}>
+            <span className={`status-pill st-${selected.status}`} style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
               {selected.connected ? 'Connected' : 'Not connected'}
             </span>
           </div>
@@ -349,7 +351,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
                         className={`filter-tab ${authMode === 'oauth' ? 'active' : ''}`}
                         onClick={() => setAuthMode('oauth')}
                       >
-                        OAuth2 Browser Flow (PKCE)
+                        Browser Sign-In
                       </button>
                       <button
                         type="button"
@@ -372,7 +374,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
                       <div className="auth-note">
                         <Lock size={13} aria-hidden="true" />
                         <span>
-                          Uses OAuth2 PKCE on <code>http://127.0.0.1:8765/oauth/callback</code>. Tokens are encrypted via Windows DPAPI.
+                          Sign in securely via your browser. Credentials and tokens are encrypted locally on your PC.
                           {selected.id === 'gmail' && ' Tip: Want instant setup without Google Cloud Console? Use "Email Intelligence (IMAP)" with a Gmail App Password.'}
                         </span>
                       </div>
@@ -628,6 +630,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
               )}
             </div>
           )}
+      </div>
     </div>
   );
 };

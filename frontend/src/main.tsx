@@ -173,6 +173,7 @@ function SamOS() {
     sendWs('get_integrations');
     sendWs('get_intelligence_feed');
     sendWs('get_notifications');
+    sendWs('get_cognitive_topology');
     sendWs('get_memory_stats');
     sendWs('get_models');
     sendWs('get_evolution_status');
@@ -724,7 +725,7 @@ function SamOS() {
             <button
               key={n.id}
               type="button"
-              className={`rail-item ${tab === n.id ? 'active' : ''}`}
+              className={`rail-item ${!chatOpen && tab === n.id ? 'active' : ''}`}
               onClick={() => { setShowNotifPopover(false); setChatOpen(false); setTab(n.id); }}
             >
               {n.icon}
@@ -737,7 +738,7 @@ function SamOS() {
             <button
               key={n.id}
               type="button"
-              className={`rail-item ${tab === n.id ? 'active' : ''}`}
+              className={`rail-item ${!chatOpen && tab === n.id ? 'active' : ''}`}
               onClick={() => { setShowNotifPopover(false); setChatOpen(false); setTab(n.id); }}
             >
               {n.icon}
@@ -894,9 +895,9 @@ function SamOS() {
             <div className="os-page">
               <div className="panel-shell">
                 <div className="panel-header">
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <h2>System Diagnostics</h2>
-                    <p>
+                    <p style={{ whiteSpace: 'nowrap' }}>
                       Model: <strong>{telemetry.resident_model}</strong> · CPU {telemetry.cpu_percent}% · VRAM {(telemetry.vram_used / 1024).toFixed(1)}/{(telemetry.vram_total / 1024).toFixed(1)} GB
                     </p>
                   </div>
@@ -1010,15 +1011,15 @@ function SamOS() {
                 </div>
                 <div className="panel-body">
                   {memoryNote && <div className="fi-surface" style={{ marginBottom: 14 }}>{memoryNote}</div>}
-                  <div className="stat-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
-                    <div className="stat-box"><label>Scratchpad</label><strong>{memoryStats.scratchpad_slots}</strong></div>
-                    <div className="stat-box"><label>Episodic Traces</label><strong>{memoryStats.episodic_traces}</strong></div>
-                    <div className="stat-box"><label>Semantic Facts</label><strong>{memoryStats.semantic_facts}</strong></div>
-                    <div className="stat-box"><label>Knowledge Nodes</label><strong>{memoryStats.kg_nodes}</strong></div>
+                  <div className="stat-grid" style={{ gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' }}>
+                    <div className="stat-box"><label>Working Context</label><strong>{memoryStats.scratchpad_slots}</strong></div>
+                    <div className="stat-box"><label>Saved Episodes</label><strong>{memoryStats.episodic_traces}</strong></div>
+                    <div className="stat-box"><label>Learned Facts</label><strong>{memoryStats.semantic_facts}</strong></div>
+                    <div className="stat-box"><label>Topics</label><strong>{memoryStats.kg_nodes}</strong></div>
                     <div className="stat-box"><label>Knowledge Links</label><strong>{memoryStats.kg_edges}</strong></div>
                   </div>
                   <div className="fi-surface" style={{ marginTop: 16 }}>
-                    SAM stores your conversations, learned facts, and project context locally on your computer. You can teach SAM facts directly in chat (e.g. <code>/learn that ...</code>) or consolidate recent sessions above.
+                    SAM stores your conversations, learned facts, and project context locally on your computer. Teach SAM in chat anytime or consolidate recent sessions above.
                   </div>
                 </div>
               </div>
@@ -1037,30 +1038,32 @@ function SamOS() {
                 <div className="panel-body">
                 <div className="fi-section">
                   <label>Execution Autonomy</label>
-                  <div className="task-controls">
-                    {([
-                      { id: 'review', label: 'Review', hint: 'Ask before most actions' },
-                      { id: 'auto', label: 'Auto', hint: 'Safe actions run automatically; sensitive ones ask' },
-                      { id: 'turbo', label: 'Turbo', hint: 'Run all allowed actions automatically' },
-                    ] as const).map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        title={m.hint}
-                        className={`cmd-btn ${telemetry.autonomy_mode === m.id ? 'primary' : ''}`}
-                        onClick={() => sendWs('set_autonomy_mode', { mode: m.id })}
-                      >
-                        {m.label}
-                      </button>
-                    ))}
+                  <div className="fi-surface" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <div className="task-controls">
+                      {([
+                        { id: 'review', label: 'Review', hint: 'Ask before most actions' },
+                        { id: 'auto', label: 'Auto', hint: 'Safe actions run automatically; sensitive ones ask' },
+                        { id: 'turbo', label: 'Turbo', hint: 'Run all allowed actions automatically' },
+                      ] as const).map((m) => (
+                        <button
+                          key={m.id}
+                          type="button"
+                          title={m.hint}
+                          className={`cmd-btn ${telemetry.autonomy_mode === m.id ? 'primary' : ''}`}
+                          onClick={() => sendWs('set_autonomy_mode', { mode: m.id })}
+                        >
+                          {m.label}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="sam-slider-desc">
+                      {telemetry.autonomy_mode === 'review'
+                        ? 'Ask before most actions.'
+                        : telemetry.autonomy_mode === 'turbo'
+                        ? 'Run all allowed actions without asking.'
+                        : 'Safe actions run automatically; emails, calendar writes, and system changes ask first.'}
+                    </p>
                   </div>
-                  <p className="sam-slider-desc" style={{ marginTop: 6 }}>
-                    {telemetry.autonomy_mode === 'review'
-                      ? 'Ask before most actions.'
-                      : telemetry.autonomy_mode === 'turbo'
-                      ? 'Run all allowed actions without asking.'
-                      : 'Safe actions run automatically; emails, calendar writes, and system changes ask first.'}
-                  </p>
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
                   <div className="sam-slider-header">
@@ -1086,9 +1089,17 @@ function SamOS() {
                     />
                     <div className="sam-slider-ticks">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <span key={n} className={proactivityLevel === n ? 'active' : ''}>
+                        <button
+                          key={n}
+                          type="button"
+                          className={`sam-tick-btn ${proactivityLevel === n ? 'active' : ''}`}
+                          onClick={() => {
+                            setProactivityLevel(n);
+                            sendWs('set_proactive_policy', { proactivity_level: n });
+                          }}
+                        >
                           {PROACTIVITY_LEVELS[n].label}
-                        </span>
+                        </button>
                       ))}
                     </div>
                     <p className="sam-slider-desc">{PROACTIVITY_LEVELS[proactivityLevel]?.desc}</p>
@@ -1118,9 +1129,17 @@ function SamOS() {
                     />
                     <div className="sam-slider-ticks">
                       {[1, 2, 3, 4, 5].map((n) => (
-                        <span key={n} className={effortLevel === n ? 'active' : ''}>
+                        <button
+                          key={n}
+                          type="button"
+                          className={`sam-tick-btn ${effortLevel === n ? 'active' : ''}`}
+                          onClick={() => {
+                            setEffortLevel(n);
+                            sendWs('set_effort_level', { level: n });
+                          }}
+                        >
                           {EFFORT_LEVELS[n].label}
-                        </span>
+                        </button>
                       ))}
                     </div>
                     <p className="sam-slider-desc">{EFFORT_LEVELS[effortLevel]?.desc}</p>
@@ -1128,22 +1147,24 @@ function SamOS() {
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
                   <label>Voice Mode</label>
-                  <div className="task-controls">
-                    {([
-                      { id: 'off', label: 'Off', icon: <VolumeX size={13} /> },
-                      { id: 'push_to_talk', label: 'Push to Talk', icon: <Mic size={13} /> },
-                      { id: 'continuous', label: 'Continuous', icon: <Radio size={13} /> },
-                      { id: 'wake_word', label: 'Wake Word', icon: <Volume2 size={13} /> },
-                    ] as const).map((vm) => (
-                      <button
-                        key={vm.id}
-                        type="button"
-                        className={`cmd-btn ${voiceMode === vm.id ? 'primary' : ''}`}
-                        onClick={() => sendWs('voice_set_mode', { mode: vm.id })}
-                      >
-                        {vm.icon} {vm.label}
-                      </button>
-                    ))}
+                  <div className="fi-surface">
+                    <div className="task-controls">
+                      {([
+                        { id: 'off', label: 'Off', icon: <VolumeX size={13} /> },
+                        { id: 'push_to_talk', label: 'Push to Talk', icon: <Mic size={13} /> },
+                        { id: 'continuous', label: 'Continuous', icon: <Radio size={13} /> },
+                        { id: 'wake_word', label: 'Wake Word', icon: <Volume2 size={13} /> },
+                      ] as const).map((vm) => (
+                        <button
+                          key={vm.id}
+                          type="button"
+                          className={`cmd-btn ${voiceMode === vm.id ? 'primary' : ''}`}
+                          onClick={() => sendWs('voice_set_mode', { mode: vm.id })}
+                        >
+                          {vm.icon} {vm.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
@@ -1167,9 +1188,9 @@ function SamOS() {
                   )}
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
-                  <label><HardDrive size={12} /> Local-First Architecture</label>
+                  <label><HardDrive size={12} /> Local Privacy</label>
                   <div className="fi-surface">
-                    Inference runs locally via Ollama ({telemetry.resident_model}). External services require explicit authorization and encrypt tokens using Windows DPAPI.
+                    Running locally on your PC using {telemetry.resident_model}. Connected account tokens are encrypted on this device.
                   </div>
                 </div>
                 </div>

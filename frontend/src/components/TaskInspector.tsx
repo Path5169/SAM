@@ -81,11 +81,11 @@ export const TaskInspector: React.FC<Props> = ({
                   className={`task-list-item ${selected?.task_id === t.task_id ? 'active' : ''}`}
                   onClick={() => setSelectedId(t.task_id)}
                 >
-                  <div className="task-item-top">
-                    <span className="mono-dim">{t.task_id}</span>
+                  <div className="task-item-obj">{t.objective}</div>
+                  <div className="task-item-top" style={{ marginTop: 4 }}>
+                    <span className="mono-dim" style={{ fontSize: '10.5px', opacity: 0.65 }}>{t.task_id}</span>
                     <span className={`status-pill st-${t.status.toLowerCase()}`}>{t.status}</span>
                   </div>
-                  <div className="task-item-obj">{t.objective}</div>
                   {steps.length > 0 && (
                     <div className="mono-dim">Steps: {doneSteps}/{steps.length}</div>
                   )}
@@ -111,10 +111,11 @@ export const TaskInspector: React.FC<Props> = ({
               <div className="lifecycle-bar">
                 {LIFECYCLE_STAGES.map((stage, idx) => {
                   const cur = stageIndex(selected.status);
+                  const upperStatus = selected.status.toUpperCase();
                   const cls =
-                    selected.status === 'FAILED' && idx === cur
+                    upperStatus === 'FAILED' && idx === cur
                       ? 'failed'
-                      : idx < cur || selected.status === 'COMPLETED'
+                      : idx < cur || upperStatus === 'COMPLETED'
                       ? 'done'
                       : idx === cur
                       ? 'active'

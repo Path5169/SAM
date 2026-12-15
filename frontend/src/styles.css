@@ -17,9 +17,11 @@
 }
 
 /* Custom dark scrollbars (prevents jarring white Windows default scrollbars in WebView2) */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
 }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-button,
@@ -127,17 +129,18 @@ html, body, #root {
 
 .os-notif-dot {
   position: absolute;
-  top: 1px;
-  right: 1px;
-  min-width: 14px;
-  height: 14px;
-  padding: 0 3px;
+  top: -1px;
+  right: -2px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
   border-radius: 999px;
   background: var(--ice);
-  color: #090a0d;
+  color: #17110a;
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 700;
+  border: 1.5px solid #141413;
   display: grid;
   place-items: center;
 }
@@ -552,10 +555,10 @@ html, body, #root {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: 14px;
-  padding: 20px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 0 0;
   overflow: hidden;
 }
 .panel-header {
@@ -611,13 +614,17 @@ html, body, #root {
   padding: 0;
 }
 .fullpage-command-surface .cs-messages {
-  padding: 24px 4px 12px;
-  gap: 16px;
+  padding: 28px 10px 16px;
+  gap: 18px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 22px, black calc(100% - 10px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, black 22px, black calc(100% - 10px), transparent 100%);
 }
 .fullpage-command-surface .cs-msg.role-assistant {
   background: transparent;
   padding: 6px 2px;
   border: none;
+  font-size: 14.5px;
+  line-height: 1.62;
 }
 .fullpage-command-surface .cs-msg.role-user {
   background: var(--surface-2);
@@ -1112,7 +1119,8 @@ html, body, #root {
 .ctx-link { color: var(--ice); }
 .ctx-fill { background: linear-gradient(90deg, #a97942, var(--ice)); }
 .ctx-fill.muted { background: linear-gradient(90deg, #667382, var(--violet)); }
-.panel-shell { background: var(--surface); border-color: var(--hairline); box-shadow: 0 12px 32px rgba(0,0,0,.22); }
+.panel-shell { background: transparent; border-color: transparent; box-shadow: none; }
+.cmd-btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
 .cmd-btn.primary { background: var(--ice); border-color: var(--ice); color: #17110a; font-weight: 600; }
 .cmd-btn.primary:hover { background: #e59d74; border-color: #e59d74; }
 .cs-bar { background: var(--surface); border-color: var(--hairline-strong); }
@@ -1398,14 +1406,47 @@ html, body, #root {
   cursor: pointer;
 }
 .sam-slider-ticks {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
   font-size: 11px;
-  opacity: 0.55;
 }
-.sam-slider-ticks span.active {
+.sam-tick-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  color: var(--subtle);
+  font-family: var(--sans);
+  font-size: 11px;
+  opacity: 0.65;
+  cursor: pointer;
+  text-align: center;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+.sam-tick-btn:first-child { text-align: left; }
+.sam-tick-btn:last-child { text-align: right; }
+.sam-tick-btn:hover { opacity: 0.95; color: var(--text); }
+.sam-tick-btn.active {
   opacity: 1;
+  color: var(--ice);
   font-weight: 600;
+}
+.integrations-split {
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.integrations-split .conn-cards-grid {
+  grid-template-columns: 1fr;
+}
+.integrations-split .task-detail-card {
+  position: sticky;
+  top: 4px;
+}
+@media (max-width: 720px) {
+  .integrations-split { grid-template-columns: 1fr; }
+  .integrations-split .task-detail-card { position: static; }
 }
 .sam-slider-desc {
   margin: 0;
