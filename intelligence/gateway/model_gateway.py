@@ -118,7 +118,8 @@ class ResourceBudget:
                 import subprocess
                 result = subprocess.run(
                     ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
-                    capture_output=True, text=True, timeout=2
+                    capture_output=True, text=True, timeout=2,
+                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
                 )
                 if result.returncode == 0:
                     live_free = float(result.stdout.strip().splitlines()[0])
@@ -165,6 +166,7 @@ class ResourceBudget:
             result = subprocess.run(
                 ["nvidia-smi", "--query-gpu=utilization.gpu", "--format=csv,noheader,nounits"],
                 capture_output=True, text=True, timeout=2,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             if result.returncode == 0:
                 util = float(result.stdout.strip().splitlines()[0])
@@ -367,20 +369,21 @@ class UnifiedModelGateway:
         self._adapter_daemon_adapter: str | None = None
         self._adapter_daemon_lock: asyncio.Lock | None = None
     
+    @staticmethod
+    def _estimate_vram(name: str) -> float:
+        low = (name or "").lower()
+        if "14b" in low or "16b" in low or "coder-v2" in low:
+            return 8900.0
+        if "7b" in low or "8b" in low:
+            return 4700.0
+        return 1900.0
+
     def _register_ollama_slots(self, installed: list[str]) -> None:
         """Register available Ollama model slots from a discovered model list."""
-        def _estimate_vram(name: str) -> float:
-            low = (name or "").lower()
-            if "14b" in low or "16b" in low or "coder-v2" in low:
-                return 8900.0
-            if "7b" in low or "8b" in low:
-                return 4700.0
-            return 1900.0
-
         model_configs = [
-            (self._default_model, {InferenceRole.CHAT, InferenceRole.PLANNING, InferenceRole.ANALYSIS}, _estimate_vram(self._default_model), 10),
-            (self._coding_model, {InferenceRole.CODING}, _estimate_vram(self._coding_model), 5),
-            (self._fallback_model, {InferenceRole.CHAT, InferenceRole.PLANNING}, _estimate_vram(self._fallback_model), 1),
+            (self._default_model, {InferenceRole.CHAT, InferenceRole.PLANNING, InferenceRole.ANALYSIS}, self._estimate_vram(self._default_model), 10),
+            (self._coding_model, {InferenceRole.CODING}, self._estimate_vram(self._coding_model), 5),
+            (self._fallback_model, {InferenceRole.CHAT, InferenceRole.PLANNING}, self._estimate_vram(self._fallback_model), 1),
         ]
         if self._default_model != "qwen2.5:7b" and self._fallback_model != "qwen2.5:7b":
             model_configs.append(
@@ -921,6 +924,7 @@ class UnifiedModelGateway:
                 stderr=subprocess.DEVNULL,
                 text=True,
                 bufsize=1,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             loop = asyncio.get_event_loop()
             try:
@@ -1030,7 +1034,10 @@ class UnifiedModelGateway:
                 "--system", request.system_prompt or "You are SAM, a focused AI assistant running locally.",
                 "--prompt", user_prompt,
             ]
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=request.timeout_seconds)
+            res = subprocess.run(
+                cmd, capture_output=True, text=True, timeout=request.timeout_seconds,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
             if res.returncode != 0:
                 raise RuntimeError(f"Adapter inference error (code {res.returncode}): {res.stderr}")
             return res.stdout
@@ -1221,9 +1228,9 @@ class UnifiedModelGateway:
             rows.append({
                 "id": mid,
                 "name": mid,
-                "backend": slot.backend,
+                "backend": getattr(slot, "provider", "ollama"),
                 "roles": [r.value for r in slot.roles],
-                "installed": mid in installed or slot.backend != "ollama",
+                "installed": mid in installed or getattr(slot, "provider", "ollama") != "ollama",
                 "active": mid == self._default_model,
                 "is_resident": slot.is_resident,
                 "size_gb": size_gb,

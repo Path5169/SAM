@@ -34,7 +34,7 @@ interface Props {
   onReadGmailThread: (threadId: string) => void;
 }
 
-const OAUTH_CAPABLE = new Set(['google_calendar', 'gmail', 'social_mastodon_rss']);
+const OAUTH_CAPABLE = new Set(['google_calendar', 'gmail', 'google_drive', 'google_contacts', 'social_mastodon_rss']);
 
 function providerIcon(id: string, category: string) {
   if (id === 'gmail' || category === 'email') return <Mail size={15} aria-hidden="true" />;
@@ -213,7 +213,9 @@ export const IntegrationsCenter: React.FC<Props> = ({
 
       <div className="split-pane">
         <div className="pane-list">
-          {filteredProviders.map((p) => (
+          {filteredProviders.length === 0 ? (
+            <div className="empty-state">No services match this filter.</div>
+          ) : filteredProviders.map((p) => (
             <button
               key={p.id}
               type="button"

@@ -17,6 +17,7 @@ interface Props {
   onRateMessage?: (messageId: string, rating: number) => void;
   showRating?: boolean;
   sideMode?: boolean;
+  fullPage?: boolean;
 }
 
 export const CommandSurface: React.FC<Props> = ({
@@ -33,6 +34,7 @@ export const CommandSurface: React.FC<Props> = ({
   onRateMessage,
   showRating = false,
   sideMode = false,
+  fullPage = false,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [showAllMessages, setShowAllMessages] = useState(false);
@@ -51,7 +53,7 @@ export const CommandSurface: React.FC<Props> = ({
 
   const lastMsgContent = messages.length > 0 ? messages[messages.length - 1].content : '';
   useEffect(() => {
-    if (expanded || sideMode) {
+    if (expanded || sideMode || fullPage) {
       const box = messagesBoxRef.current;
       if (box) {
         box.scrollTop = box.scrollHeight;
@@ -59,7 +61,7 @@ export const CommandSurface: React.FC<Props> = ({
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
       }
     }
-  }, [expanded, sideMode, messages.length, lastMsgContent, thinkingDetail]);
+  }, [expanded, sideMode, fullPage, messages.length, lastMsgContent, thinkingDetail]);
 
   useEffect(() => {
     const el = textareaRef.current;
@@ -158,7 +160,7 @@ export const CommandSurface: React.FC<Props> = ({
 
   return (
     <div
-      className={`command-surface ${expanded ? 'expanded' : 'collapsed'} ${sideMode ? 'side-command-surface' : ''} ${dragging ? 'drag-over' : ''}`}
+      className={`command-surface ${expanded ? 'expanded' : 'collapsed'} ${sideMode ? 'side-command-surface' : ''} ${fullPage ? 'fullpage-command-surface' : ''} ${dragging ? 'drag-over' : ''}`}
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
@@ -171,17 +173,19 @@ export const CommandSurface: React.FC<Props> = ({
         if (file) attachFile(file);
       }}
     >
-      {(expanded || sideMode) && (
+      {(expanded || sideMode || fullPage) && (
         <div className="cs-sheet">
-          <div className="cs-sheet-head">
-            <span>Command Thread</span>
-            <div className="cs-sheet-meta">
-              {voicePhase !== 'idle' && <span className="os-badge st-processing">Voice: {voicePhase}</span>}
-              {!sideMode && <button type="button" className="icon-ghost" onClick={() => setExpanded(false)} title="Minimize" aria-label="Minimize conversation">
-                <ChevronDown size={15} />
-              </button>}
+          {!fullPage && (
+            <div className="cs-sheet-head">
+              <span>Command Thread</span>
+              <div className="cs-sheet-meta">
+                {voicePhase !== 'idle' && <span className="os-badge st-processing">Voice: {voicePhase}</span>}
+                {!sideMode && <button type="button" className="icon-ghost" onClick={() => setExpanded(false)} title="Minimize" aria-label="Minimize conversation">
+                  <ChevronDown size={15} />
+                </button>}
+              </div>
             </div>
-          </div>
+          )}
           <div className="cs-messages" ref={messagesBoxRef}>
             {hiddenCount > 0 && (
               <button
@@ -194,7 +198,31 @@ export const CommandSurface: React.FC<Props> = ({
               </button>
             )}
             {recent.length === 0 ? (
-              <div className="cs-empty">Ask SAM anything, check your schedule or inbox, or request a task.</div>
+              fullPage ? (
+                <div className="chat-welcome">
+                  <h1>How can I help today?</h1>
+                  <p>SAM runs locally on your Windows PC and keeps your data private.</p>
+                  <div className="chat-prompt-chips">
+                    {[
+                      'Check my upcoming schedule',
+                      'Search my recent emails',
+                      'What apps are running right now?',
+                      'Find a file on my computer',
+                    ].map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        className="chat-prompt-chip"
+                        onClick={() => onSend(prompt, null)}
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="cs-empty">Ask SAM anything, check your schedule or inbox, or request a task.</div>
+              )
             ) : (
               recent.map((m) => (
                 <div key={m.id} className={`cs-msg role-${m.role}`}>
@@ -354,7 +382,7 @@ export const CommandSurface: React.FC<Props> = ({
           }}
           placeholder={attachment ? `Attached ${attachment.name} — enter instruction…` : 'Ask SAM or type / for commands…'}
         />
-        {messages.length > 0 && !sideMode && (
+        {messages.length > 0 && !sideMode && !fullPage && (
           <button
             type="button"
             className="icon-ghost"

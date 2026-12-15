@@ -509,12 +509,15 @@ function SamOS() {
 
   const [connectionsSubTab, setConnectionsSubTab] = useState<'integrations' | 'devices'>('integrations');
   const [diagnosticsSubTab, setDiagnosticsSubTab] = useState<'mind' | 'models' | 'activity' | 'evolution'>('mind');
+  const [showNotifPopover, setShowNotifPopover] = useState(false);
 
-  const navItems: { id: CommandTab; label: string; icon: React.ReactNode; count?: number }[] = [
-    { id: 'overview', label: 'Home', icon: <Cpu size={16} />, count: unreadNotifs || undefined },
-    { id: 'tasks', label: 'Tasks', icon: <ListChecks size={16} />, count: activeTasks.length || undefined },
+  const primaryNavItems: { id: CommandTab; label: string; icon: React.ReactNode; count?: number }[] = [
+    { id: 'overview', label: 'Chat', icon: <Cpu size={16} /> },
+    { id: 'tasks', label: 'Tasks', icon: <ListChecks size={16} />, count: awaitingApprovalTasks.length || undefined },
+    { id: 'connections', label: 'Connections', icon: <Plug size={16} /> },
     { id: 'memory', label: 'Memory', icon: <Database size={16} /> },
-    { id: 'connections', label: 'Connections', icon: <Plug size={16} />, count: (connectedProviders.length + pairedDevices.filter((d) => d.connected && !d.revoked).length) || undefined },
+  ];
+  const utilityNavItems: { id: CommandTab; label: string; icon: React.ReactNode }[] = [
     { id: 'settings', label: 'Settings', icon: <Settings size={16} /> },
     { id: 'diagnostics', label: 'Diagnostics', icon: <Activity size={16} /> },
   ];
@@ -537,12 +540,10 @@ function SamOS() {
     : isGenerating
     ? 'Thinking…'
     : executingTasks.length > 0
-    ? `Working on ${executingTasks.length} task${executingTasks.length === 1 ? '' : 's'}`
-    : errorNodes.length > 0
-    ? `Attention (${errorNodes[0].label})`
+    ? `Working (${executingTasks.length})`
     : 'Ready';
 
-  const operationalStateTone = telemetry.emergency_stopped || errorNodes.length > 0
+  const operationalStateTone = telemetry.emergency_stopped
     ? 'error'
     : awaitingApprovalTasks.length > 0
     ? 'waiting'
@@ -577,7 +578,12 @@ function SamOS() {
               Reconnect
             </button>
           )}
-          <button type="button" className="icon-ghost" onClick={() => setTab('overview')} title="Updates & Alerts">
+          <button
+            type="button"
+            className="icon-ghost"
+            onClick={() => setShowNotifPopover((v) => !v)}
+            title="Updates & Alerts"
+          >
             <Bell size={16} />
             {unreadNotifs > 0 && <span className="os-notif-dot">{unreadNotifs}</span>}
           </button>
@@ -629,111 +635,84 @@ function SamOS() {
         </div>
       )}
 
+      {showNotifPopover && (
+        <div className="notif-popover" role="dialog" aria-label="Updates and alerts">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
+            <strong style={{ fontSize: '13.5px' }}>Updates</strong>
+            <button type="button" className="icon-ghost" onClick={() => setShowNotifPopover(false)} aria-label="Close updates">×</button>
+          </div>
+          <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+            <NotificationsCenter
+              notifications={notifications}
+              feed={feed}
+              onMarkAllRead={() => sendWs('mark_notifications_read', {})}
+              onDismiss={(id) => sendWs('dismiss_notification', { notification_id: id })}
+              onRefresh={() => {
+                sendWs('get_notifications');
+                sendWs('get_intelligence_feed');
+              }}
+            />
+          </div>
+        </div>
+      )}
+
       {/* Main Desktop Environment: Left Rail + Content */}
       <div className="os-shell">
         <nav className="os-rail" aria-label="Primary Navigation">
-          {navItems.map((n) => (
+          {primaryNavItems.map((n) => (
             <button
               key={n.id}
               type="button"
               className={`rail-item ${tab === n.id ? 'active' : ''}`}
-              onClick={() => setTab(n.id)}
+              onClick={() => { setShowNotifPopover(false); setTab(n.id); }}
             >
               {n.icon}
               <span>{n.label}</span>
               {n.count !== undefined && <span className="rail-count">{n.count}</span>}
             </button>
           ))}
+          <div className="rail-spacer" />
+          {utilityNavItems.map((n) => (
+            <button
+              key={n.id}
+              type="button"
+              className={`rail-item ${tab === n.id ? 'active' : ''}`}
+              onClick={() => { setShowNotifPopover(false); setTab(n.id); }}
+            >
+              {n.icon}
+              <span>{n.label}</span>
+            </button>
+          ))}
         </nav>
 
         <main className="os-stage">
           {tab === 'overview' && (
-            <div className="home-workspace">
-              <section className="home-companion-pane" aria-label="Companion overview">
-                <div className="panel-shell" style={{ height: 'auto' }}>
-                  <div className="panel-header" style={{ marginBottom: '12px' }}>
-                    <div>
-                      <h2>{operationalStateLabel}</h2>
-                      <p>
-                        {awaitingApprovalTasks.length > 0
-                          ? `${awaitingApprovalTasks.length} action waiting for your approval.`
-                          : executingTasks.length > 0
-                          ? `Working on ${executingTasks[0].objective}.`
-                          : 'SAM is running locally on your computer and ready to help.'}
-                      </p>
-                    </div>
-                    <button type="button" className="cmd-btn" onClick={() => setTab('tasks')}>
-                      View Tasks
-                    </button>
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px' }}>
-                    <div className="stat-box">
-                      <label>Active Tasks</label>
-                      <strong>{activeTasks.length}</strong>
-                    </div>
-                    <div className="stat-box">
-                      <label>Connected Services</label>
-                      <strong>{connectedProviders.length}</strong>
-                    </div>
-                    <div className="stat-box">
-                      <label>Unread Updates</label>
-                      <strong>{unreadNotifs}</strong>
-                    </div>
+            <div className="chat-page-shell">
+              {awaitingApprovalTasks.length > 0 && (
+                <div className="inspector-warn" style={{ justifyContent: 'space-between', marginTop: '12px' }}>
+                  <span>
+                    <strong>Approval needed:</strong> {awaitingApprovalTasks[0].objective}
+                  </span>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <button type="button" className="cmd-btn primary" onClick={() => sendWs('approve_task', { task_id: awaitingApprovalTasks[0].task_id })}>Approve</button>
+                    <button type="button" className="cmd-btn danger" onClick={() => sendWs('deny_task', { task_id: awaitingApprovalTasks[0].task_id })}>Deny</button>
                   </div>
                 </div>
-
-                {awaitingApprovalTasks.length > 0 && (
-                  <div className="panel-shell" style={{ height: 'auto' }}>
-                    <div className="panel-header" style={{ marginBottom: '10px' }}>
-                      <div>
-                        <h2>Needs Your Attention</h2>
-                        <p>Approve or deny pending actions before SAM proceeds.</p>
-                      </div>
-                    </div>
-                    <div style={{ display: 'grid', gap: '8px' }}>
-                      {awaitingApprovalTasks.map((t) => (
-                        <div key={t.task_id} className="inspector-warn" style={{ justifyContent: 'space-between' }}>
-                          <span>{t.objective}</span>
-                          <div style={{ display: 'flex', gap: '6px' }}>
-                            <button type="button" className="cmd-btn primary" onClick={() => sendWs('approve_task', { task_id: t.task_id })}>Approve</button>
-                            <button type="button" className="cmd-btn danger" onClick={() => sendWs('deny_task', { task_id: t.task_id })}>Deny</button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="panel-shell" style={{ flex: 1, minHeight: '220px' }}>
-                  <NotificationsCenter
-                    notifications={notifications}
-                    feed={feed}
-                    onMarkAllRead={() => sendWs('mark_notifications_read', {})}
-                    onDismiss={(id) => sendWs('dismiss_notification', { notification_id: id })}
-                    onRefresh={() => {
-                      sendWs('get_notifications');
-                      sendWs('get_intelligence_feed');
-                    }}
-                  />
-                </div>
-              </section>
-
-              <section className="home-chat-pane" aria-label="Conversation">
-                <CommandSurface
-                  messages={messages}
-                  isGenerating={isGenerating}
-                  thinkingDetail={thinkingDetail}
-                  micEnabled={micEnabled}
-                  voicePhase={voicePhase}
-                  onSend={handleCommandSend}
-                  onStop={() => sendWs('cancel_generation')}
-                  onToggleMic={() => sendWs('microphone_set_enabled', { enabled: !micEnabled })}
-                  onPttStart={() => sendWs('voice_ptt_start')}
-                  onPttStop={(audio) => sendWs('voice_ptt_stop', { audio })}
-                  onRateMessage={(messageId, rating) => sendWs('rate_response', { message_id: messageId, rating })}
-                  sideMode={true}
-                />
-              </section>
+              )}
+              <CommandSurface
+                messages={messages}
+                isGenerating={isGenerating}
+                thinkingDetail={thinkingDetail}
+                micEnabled={micEnabled}
+                voicePhase={voicePhase}
+                onSend={handleCommandSend}
+                onStop={() => sendWs('cancel_generation')}
+                onToggleMic={() => sendWs('microphone_set_enabled', { enabled: !micEnabled })}
+                onPttStart={() => sendWs('voice_ptt_start')}
+                onPttStop={(audio) => sendWs('voice_ptt_stop', { audio })}
+                onRateMessage={(messageId, rating) => sendWs('rate_response', { message_id: messageId, rating })}
+                fullPage={true}
+              />
             </div>
           )}
 
