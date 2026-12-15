@@ -767,6 +767,35 @@ async def start_runtime(
                 fn=lambda query, max_results=15: integration_manager.search_contacts(query, max_results=max_results),
                 origin="builtin", risk_tier="read_only", graduated=True, timeout_seconds=20.0,
             ), replace=True)
+            registry.register(ToolSpec(
+                name="sam_mail.search",
+                description="Search SAM's own dedicated email inbox (sam_mailbox).",
+                parameters={
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string"},
+                        "max_results": {"type": "integer", "minimum": 1, "maximum": 50},
+                    },
+                },
+                fn=lambda query="", max_results=15: integration_manager.search_sam_mail(query, max_results=max_results),
+                origin="builtin", risk_tier="read_only", graduated=True, timeout_seconds=25.0,
+            ), replace=True)
+            registry.register(ToolSpec(
+                name="sam_mail.send",
+                description="Send an email from SAM's own dedicated email address (sam_mailbox).",
+                parameters={
+                    "type": "object",
+                    "properties": {
+                        "to": {"type": "string", "minLength": 3},
+                        "subject": {"type": "string", "minLength": 1},
+                        "body": {"type": "string", "minLength": 1},
+                    },
+                    "required": ["to", "subject", "body"],
+                },
+                fn=lambda to, subject, body: integration_manager.send_sam_mail(to=to, subject=subject, body=body),
+                origin="builtin", risk_tier="reversible", graduated=True,
+                side_effect_class="sam_own_email_send", verification_required=True, timeout_seconds=35.0,
+            ), replace=True)
         try:
             setattr(application, "integration_manager", integration_manager)
             _brain = getattr(application, "brain", None)

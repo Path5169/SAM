@@ -231,11 +231,28 @@ def prepare_oauth_session(provider_id: str, config: dict[str, Any], redirect_uri
     """Build authorization URL and PKCE parameters for a supported OAuth2 provider."""
     verifier, challenge = generate_pkce_pair()
 
-    if provider_id in ("google_calendar", "gmail", "google_drive", "google_contacts"):
+    if provider_id in ("google_workspace", "sam_mailbox", "google_calendar", "gmail", "google_drive", "google_contacts"):
         client_id, client_secret = extract_google_oauth_config(config)
         if not client_id:
             raise ValueError("Google OAuth2 Client ID (or credentials.json) is required.")
+        workspace_scope = (
+            "openid email profile "
+            "https://www.googleapis.com/auth/gmail.readonly "
+            "https://www.googleapis.com/auth/gmail.compose "
+            "https://www.googleapis.com/auth/gmail.send "
+            "https://www.googleapis.com/auth/calendar.events "
+            "https://www.googleapis.com/auth/drive.readonly "
+            "https://www.googleapis.com/auth/drive.file "
+            "https://www.googleapis.com/auth/contacts.readonly"
+        )
         scope_map = {
+            "google_workspace": workspace_scope,
+            "sam_mailbox": (
+                "openid email profile "
+                "https://www.googleapis.com/auth/gmail.readonly "
+                "https://www.googleapis.com/auth/gmail.compose "
+                "https://www.googleapis.com/auth/gmail.send"
+            ),
             "gmail": (
                 "https://www.googleapis.com/auth/gmail.readonly "
                 "https://www.googleapis.com/auth/gmail.compose "
@@ -249,6 +266,8 @@ def prepare_oauth_session(provider_id: str, config: dict[str, Any], redirect_uri
             "google_contacts": "https://www.googleapis.com/auth/contacts.readonly",
         }
         label_map = {
+            "google_workspace": "Google Workspace",
+            "sam_mailbox": "SAM Dedicated Mailbox",
             "gmail": "Gmail",
             "google_calendar": "Google Calendar",
             "google_drive": "Google Drive",

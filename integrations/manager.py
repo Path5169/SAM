@@ -27,6 +27,7 @@ from .providers import (
     GmailReauthorizationRequired,
     GoogleContactsProvider,
     GoogleDriveProvider,
+    SamMailboxProvider,
     SocialFeedProvider,
 )
 
@@ -69,6 +70,7 @@ class IntegrationManager:
             CalendarIcalProvider(),
             GoogleDriveProvider(),
             GoogleContactsProvider(),
+            SamMailboxProvider(),
             SocialFeedProvider(),
             CloudStorageProvider(),
             BrowserActivityProvider(),
@@ -728,6 +730,20 @@ class IntegrationManager:
             lambda p, c, s: p.search_contacts(c, query, max_results=max_results, granted_scopes=s),
         )
 
+    async def search_sam_mail(self, query: str = "", *, max_results: int = 15) -> list[dict[str, Any]]:
+        return await self._run_google_op(
+            "sam_mailbox",
+            "sam_mail_search",
+            lambda p, c, s: p.search_messages(c, query, max_results=max_results, granted_scopes=s),
+        )
+
+    async def send_sam_mail(self, *, to: str, subject: str, body: str) -> dict[str, Any]:
+        return await self._run_google_op(
+            "sam_mailbox",
+            "sam_mail_send",
+            lambda p, c, s: p.send_message(c, to=to, subject=subject, body=body, granted_scopes=s),
+        )
+
     async def start_oauth_flow(
         self,
         provider_id: str,
@@ -739,9 +755,11 @@ class IntegrationManager:
         timeout_seconds: float = 180.0,
     ) -> tuple[dict[str, Any], asyncio.Future[dict[str, Any]]]:
         """Start an interactive OAuth2 PKCE + loopback callback flow."""
+        is_workspace = provider_id == "google_workspace"
         provider = self._providers.get(provider_id)
-        if provider is None:
+        if not is_workspace and provider is None:
             raise ValueError(f"Unknown integration provider: {provider_id}")
+        display_name = "Google Workspace (All Services)" if is_workspace else provider.name
 
         import secrets
         import webbrowser
@@ -763,8 +781,8 @@ class IntegrationManager:
         await self._publish("activity", {
             "category": "waiting_permission",
             "module": "integrations",
-            "action": f"Awaiting browser OAuth2 authorization for {provider.name}",
-            "integration": provider.id,
+            "action": f"Awaiting browser OAuth2 authorization for {display_name}",
+            "integration": provider_id,
             "status": "waiting",
             "timestamp": time.time(),
         })
@@ -778,6 +796,22 @@ class IntegrationManager:
         async def _complete() -> dict[str, Any]:
             code = await wait_for_oauth_callback(server, cb_result, timeout_seconds=timeout_seconds)
             creds = await asyncio.to_thread(exchange_code_for_tokens, session, code)
+            if is_workspace:
+                workspace_targets = {
+                    "gmail": ["gmail.readonly", "gmail.compose", "gmail.send"],
+                    "google_calendar": ["calendar.events.read", "calendar.events.write"],
+                    "google_drive": ["drive.read", "drive.write"],
+                    "google_contacts": ["contacts.read"],
+                }
+                last_res: dict[str, Any] = {}
+                for pid, scopes in workspace_targets.items():
+                    last_res = await self.connect(
+                        pid,
+                        dict(creds),
+                        granted_scopes=scopes,
+                        sync_interval_seconds=sync_interval_seconds,
+                    )
+                return last_res
             return await self.connect(
                 provider_id,
                 creds,

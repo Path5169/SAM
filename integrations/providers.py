@@ -1108,3 +1108,119 @@ class GoogleContactsProvider(IntegrationProvider):
             for r in data.get("results", [])
             if isinstance(r, dict)
         ]
+
+
+class SamMailboxProvider(IntegrationProvider):
+    """SAM's own dedicated email identity (via Google OAuth or SMTP/IMAP app password)."""
+
+    id = "sam_mailbox"
+    name = "SAM's Own Email Identity"
+    category = "email"
+    description = "Give SAM its own dedicated email address to send, receive, and manage emails autonomously."
+    auth_type = "oauth2_or_smtp"
+    auth_instructions = "Sign in with SAM's own Google account OR enter SAM's email address and app password (SMTP/IMAP)."
+    rate_limit_seconds = 30.0
+    requested_scopes = (
+        ScopeSpec("sam_mail.read", "Read SAM's Inbox", "Read messages sent to SAM's own email address.", required=True),
+        ScopeSpec("sam_mail.send", "Send as SAM", "Send emails from SAM's own email address.", required=True),
+    )
+    auth_fields = (
+        AuthFieldSpec("email_address", "SAM Email Address", required=False, placeholder="sam-assistant@gmail.com"),
+        AuthFieldSpec("app_password", "App Password (for SMTP/IMAP)", secret=True, required=False, placeholder="16-char app password"),
+        AuthFieldSpec("smtp_host", "SMTP Host", required=False, default="smtp.gmail.com"),
+        AuthFieldSpec("smtp_port", "SMTP Port", required=False, default="465"),
+        AuthFieldSpec("imap_host", "IMAP Host", required=False, default="imap.gmail.com"),
+    )
+
+    def _is_oauth(self, credentials: dict[str, Any]) -> bool:
+        return bool(str(credentials.get("oauth_token") or credentials.get("access_token") or "").strip())
+
+    def validate_credentials(self, credentials: dict[str, Any]) -> str:
+        if self._is_oauth(credentials):
+            return GmailApiProvider().validate_credentials(credentials)
+        addr = str(credentials.get("email_address") or "").strip()
+        pwd = str(credentials.get("app_password") or "").strip()
+        if not addr or not pwd:
+            raise ValueError("Provide either Google OAuth or both Email Address and App Password for SAM's mailbox.")
+        imap_host = str(credentials.get("imap_host") or "imap.gmail.com").strip()
+        with imaplib.IMAP4_SSL(imap_host, 993, timeout=12) as imap:
+            imap.login(addr, pwd)
+        return addr
+
+    def sync(self, credentials: dict[str, Any], granted_scopes: list[str]) -> list[IntegrationItem]:
+        if "sam_mail.read" not in granted_scopes:
+            return []
+        if self._is_oauth(credentials):
+            raw_items = GmailApiProvider().sync(credentials, ["gmail.readonly"])
+            for it in raw_items:
+                it.provider_id = self.id
+                it.id = f"sammail-{it.id}"
+            return raw_items
+        addr = str(credentials.get("email_address") or "").strip()
+        pwd = str(credentials.get("app_password") or "").strip()
+        imap_host = str(credentials.get("imap_host") or "imap.gmail.com").strip()
+        items: list[IntegrationItem] = []
+        with imaplib.IMAP4_SSL(imap_host, 993, timeout=12) as imap:
+            imap.login(addr, pwd)
+            imap.select("INBOX")
+            _typ, data = imap.search(None, "ALL")
+            ids = (data[0] or b"").split()[-8:]
+            for num in reversed(ids):
+                _ftyp, msg_data = imap.fetch(num, "(RFC822.HEADER)")
+                raw_hdr = msg_data[0][1] if msg_data and isinstance(msg_data[0], tuple) else b""
+                msg = email.message_from_bytes(raw_hdr)
+                subj = str(msg.get("Subject") or "(No Subject)")
+                sender = str(msg.get("From") or "")
+                items.append(IntegrationItem(
+                    id=f"sammail-{num.decode('ascii', errors='ignore')}",
+                    provider_id=self.id,
+                    category=self.category,
+                    title=subj,
+                    summary=f"From {sender}",
+                    sender=sender,
+                    priority="normal",
+                    actionable=True,
+                ))
+        return items
+
+    def search_messages(
+        self, credentials: dict[str, Any], query: str, *, max_results: int = 15, granted_scopes: list[str]
+    ) -> list[dict[str, Any]]:
+        if "sam_mail.read" not in granted_scopes:
+            raise PermissionError("sam_mail.read scope is not granted.")
+        if self._is_oauth(credentials):
+            return GmailApiProvider().search_messages(credentials, query, max_results=max_results, granted_scopes=["gmail.readonly"])
+        items = self.sync(credentials, granted_scopes)
+        q = (query or "").strip().lower()
+        return [
+            {"id": it.id, "subject": it.title, "from": it.sender, "snippet": it.summary}
+            for it in items
+            if not q or q in it.title.lower() or q in it.sender.lower()
+        ][:max_results]
+
+    def send_message(
+        self, credentials: dict[str, Any], *, to: str, subject: str, body: str, granted_scopes: list[str]
+    ) -> dict[str, Any]:
+        if "sam_mail.send" not in granted_scopes:
+            raise PermissionError("sam_mail.send scope is not granted.")
+        if self._is_oauth(credentials):
+            msg_id = f"<sam-{int(time.time() * 1000)}@sam.local>"
+            return GmailApiProvider().send_message(
+                credentials, to=to, subject=subject, body=body, message_id=msg_id, granted_scopes=["gmail.send"]
+            )
+        import smtplib
+        from email.message import EmailMessage
+
+        addr = str(credentials.get("email_address") or "").strip()
+        pwd = str(credentials.get("app_password") or "").strip()
+        smtp_host = str(credentials.get("smtp_host") or "smtp.gmail.com").strip()
+        smtp_port = int(credentials.get("smtp_port") or 465)
+        msg = EmailMessage()
+        msg["From"] = addr
+        msg["To"] = to
+        msg["Subject"] = subject
+        msg.set_content(body)
+        with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=15) as smtp:
+            smtp.login(addr, pwd)
+            smtp.send_message(msg)
+        return {"from": addr, "to": to, "subject": subject, "verified": True}

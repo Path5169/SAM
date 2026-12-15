@@ -34,7 +34,7 @@ interface Props {
   onReadGmailThread: (threadId: string) => void;
 }
 
-const OAUTH_CAPABLE = new Set(['google_calendar', 'gmail', 'google_drive', 'google_contacts', 'social_mastodon_rss']);
+const OAUTH_CAPABLE = new Set(['google_calendar', 'gmail', 'google_drive', 'google_contacts', 'sam_mailbox', 'social_mastodon_rss']);
 
 function providerIcon(id: string, category: string) {
   if (id === 'gmail' || category === 'email') return <Mail size={15} aria-hidden="true" />;
@@ -161,9 +161,76 @@ export const IntegrationsCenter: React.FC<Props> = ({
   };
 
   const connectedCount = providers.filter((p) => p.connected).length;
+  const savedGoogleClientId =
+    oauthValues.client_id ||
+    providers.find((p) => p.saved_oauth_client_id)?.saved_oauth_client_id ||
+    '';
+  const googleConnectedCount = providers.filter(
+    (p) => ['gmail', 'google_calendar', 'google_drive', 'google_contacts'].includes(p.id) && p.connected
+  ).length;
+  const [showGoogleSetup, setShowGoogleSetup] = useState(false);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div className="detail-card" style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div>
+            <div style={{ fontWeight: 600, fontSize: '14px' }}>
+              1-Click Google Account ({googleConnectedCount}/4 services connected)
+            </div>
+            <div style={{ fontSize: '12px', color: 'var(--subtle)' }}>
+              Connect Gmail, Google Calendar, Drive, and Contacts together in one sign-in.
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            {savedGoogleClientId && (
+              <button type="button" className="cmd-btn" onClick={() => setShowGoogleSetup((v) => !v)}>
+                {showGoogleSetup ? 'Hide Setup' : 'OAuth App'}
+              </button>
+            )}
+            <button
+              type="button"
+              className="cmd-btn primary"
+              onClick={() => {
+                if (!savedGoogleClientId) {
+                  setShowGoogleSetup(true);
+                  return;
+                }
+                onStartOAuth(
+                  'google_workspace',
+                  {
+                    client_id: savedGoogleClientId,
+                    ...(oauthValues.client_secret ? { client_secret: oauthValues.client_secret } : {}),
+                  },
+                  [],
+                  300
+                );
+              }}
+            >
+              <Globe size={14} aria-hidden="true" />
+              {googleConnectedCount === 4 ? 'Reconnect Google' : 'Continue with Google'}
+            </button>
+          </div>
+        </div>
+        {(showGoogleSetup || !savedGoogleClientId) && (
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', paddingTop: '6px', borderTop: '1px solid var(--hairline)' }}>
+            <input
+              type="text"
+              placeholder="One-time Google Desktop OAuth Client ID (saved locally)"
+              value={oauthValues.client_id ?? savedGoogleClientId}
+              onChange={(e) => setOauthValues((prev) => ({ ...prev, client_id: e.target.value }))}
+              style={{ flex: 1, minWidth: '240px', padding: '7px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--hairline)', color: 'var(--text)' }}
+            />
+            <input
+              type="password"
+              placeholder="Client Secret (optional for Desktop apps)"
+              value={oauthValues.client_secret || ''}
+              onChange={(e) => setOauthValues((prev) => ({ ...prev, client_secret: e.target.value }))}
+              style={{ width: '210px', padding: '7px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--hairline)', color: 'var(--text)' }}
+            />
+          </div>
+        )}
+      </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
         <div className="filter-tabs" role="tablist" aria-label="Filter integrations" style={{ marginBottom: 0 }}>
         <button
