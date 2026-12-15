@@ -139,8 +139,18 @@ def _post_form(url: str, data: dict[str, str]) -> dict[str, Any]:
         },
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="replace")
+            parsed = json.loads(body)
+            detail = parsed.get("error_description") or parsed.get("error") or body
+        except Exception:
+            detail = body or str(exc)
+        raise RuntimeError(f"OAuth2 token exchange failed ({exc.code}): {detail}") from exc
 
 
 def register_mastodon_app(instance_url: str, redirect_uri: str) -> tuple[str, str]:

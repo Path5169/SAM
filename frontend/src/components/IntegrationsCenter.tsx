@@ -165,6 +165,9 @@ export const IntegrationsCenter: React.FC<Props> = ({
     oauthValues.client_id ||
     providers.find((p) => p.saved_oauth_client_id)?.saved_oauth_client_id ||
     '';
+  const savedGoogleClientSecret =
+    oauthValues.client_secret ||
+    (typeof window !== 'undefined' ? window.localStorage.getItem('sam_google_oauth_client_secret') || '' : '');
   const googleConnectedCount = providers.filter(
     (p) => ['gmail', 'google_calendar', 'google_drive', 'google_contacts'].includes(p.id) && p.connected
   ).length;
@@ -201,7 +204,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
                   'google_workspace',
                   {
                     client_id: savedGoogleClientId,
-                    ...(oauthValues.client_secret ? { client_secret: oauthValues.client_secret } : {}),
+                    ...(savedGoogleClientSecret ? { client_secret: savedGoogleClientSecret } : {}),
                   },
                   [],
                   300
@@ -224,10 +227,14 @@ export const IntegrationsCenter: React.FC<Props> = ({
             />
             <input
               type="password"
-              placeholder="Client Secret (optional for Desktop apps)"
-              value={oauthValues.client_secret || ''}
-              onChange={(e) => setOauthValues((prev) => ({ ...prev, client_secret: e.target.value }))}
-              style={{ width: '210px', padding: '7px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--hairline)', color: 'var(--text)' }}
+              placeholder="Client Secret (from Google Cloud Desktop app)"
+              value={savedGoogleClientSecret}
+              onChange={(e) => {
+                const val = e.target.value;
+                setOauthValues((prev) => ({ ...prev, client_secret: val }));
+                try { window.localStorage.setItem('sam_google_oauth_client_secret', val); } catch {}
+              }}
+              style={{ width: '240px', padding: '7px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--hairline)', color: 'var(--text)' }}
             />
           </div>
         )}
