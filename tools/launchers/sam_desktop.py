@@ -522,6 +522,7 @@ def main() -> int:
     </div>
     <script>
     const orb=document.getElementById('orb'), stage=document.getElementById('stage'), tip=document.getElementById('tip');
+    window.addEventListener('pywebviewready', ()=>{{ window.pywebview?.api?.set_orb_open?.(false, false); }});
     let down=false, moved=false, sx=0, sy=0, wx=0, wy=0;
     orb.addEventListener('pointerdown', (e)=>{{
       down=true; moved=false; sx=e.screenX; sy=e.screenY;
