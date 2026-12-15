@@ -348,10 +348,64 @@ def main() -> int:
             except Exception:
                 pass
 
-    loading_html = """<!doctype html><html><body style="margin:0;background:#090d16;color:#e2e8f0;font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:14px;">
-    <div style="width:48px;height:48px;border-radius:50%;border:3px solid rgba(34,211,238,0.25);border-top-color:#22d3ee;animation:spin 0.9s linear infinite;"></div>
-    <div style="font-size:15px;letter-spacing:0.14em;color:#38bdf8;">INITIALIZING SAM OS…</div>
+    loading_html = """<!doctype html><html><body style="margin:0;background:#141413;color:#ecebe4;font-family:Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:14px;">
+    <div style="width:44px;height:44px;border-radius:50%;border:3px solid rgba(217,138,95,0.22);border-top-color:#d98a5f;animation:spin 0.9s linear infinite;"></div>
+    <div style="font-size:14px;letter-spacing:0.12em;color:#d98a5f;">STARTING SAM…</div>
     <style>@keyframes spin{to{transform:rotate(360deg)}}</style></body></html>"""
+
+    orb_holder: dict[str, object] = {}
+
+    class _SamDesktopApi:
+        def toggle_fullscreen(self) -> None:
+            try:
+                win.toggle_fullscreen()
+            except Exception:
+                pass
+
+        def show_main(self) -> None:
+            try:
+                win.show()
+                win.restore()
+            except Exception:
+                pass
+
+        def toggle_main(self) -> None:
+            try:
+                if visible_state["visible"]:
+                    win.hide()
+                    visible_state["visible"] = False
+                else:
+                    win.show()
+                    win.restore()
+                    visible_state["visible"] = True
+            except Exception:
+                pass
+
+        def open_chat(self) -> None:
+            self.show_main()
+            visible_state["visible"] = True
+            try:
+                win.evaluate_js("window.dispatchEvent(new KeyboardEvent('keydown', { key: 'c', altKey: true }))")
+            except Exception:
+                pass
+
+        def open_view(self, view_name: str) -> None:
+            self.show_main()
+            visible_state["visible"] = True
+            try:
+                win.evaluate_js(f"window.__samSelectView && window.__samSelectView({view_name!r})")
+            except Exception:
+                pass
+
+        def move_orb(self, x: int, y: int) -> None:
+            ow = orb_holder.get("orb")
+            if ow is not None:
+                try:
+                    ow.move(int(x), int(y))  # type: ignore[attr-defined]
+                except Exception:
+                    pass
+
+    api = _SamDesktopApi()
 
     win = webview.create_window(
         "SAM — Personal AI Companion",
@@ -359,9 +413,92 @@ def main() -> int:
         width=1360,
         height=860,
         min_size=(960, 640),
-        background_color="#090d16",
+        resizable=True,
+        background_color="#141413",
+        js_api=api,
     )
     window_holder["win"] = win
+
+    orb_html = """<!doctype html><html><head><meta charset="utf-8"><style>
+    html,body{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;user-select:none;font-family:Segoe UI,sans-serif;}
+    .stage{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;}
+    .orb{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a27a,#c97448 58%,#1d1d1b 100%);border:2px solid rgba(236,235,228,0.35);box-shadow:0 8px 24px rgba(0,0,0,0.48),0 0 18px rgba(217,138,95,0.42);color:#ecebe4;font-weight:700;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:5;transition:transform .16s ease;}
+    .orb:active{cursor:grabbing;transform:scale(0.94);}
+    .bubble{position:absolute;width:44px;height:44px;border-radius:50%;background:#1d1d1b;border:1px solid rgba(217,138,95,0.48);color:#ecebe4;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translate(0,0) scale(0.5);transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 6px 16px rgba(0,0,0,0.45);}
+    .bubble:hover{background:#2b2b27;border-color:#d98a5f;color:#d98a5f;}
+    .stage.open .bubble{opacity:1;pointer-events:auto;}
+    .stage.open .b1{transform:translate(0,-74px) scale(1);}
+    .stage.open .b2{transform:translate(-68px,-26px) scale(1);}
+    .stage.open .b3{transform:translate(68px,-26px) scale(1);}
+    .stage.open .b4{transform:translate(-46px,58px) scale(1);}
+    .stage.open .b5{transform:translate(46px,58px) scale(1);}
+    </style></head><body>
+    <div class="stage" id="stage">
+      <button class="bubble b1" onclick="act('chat')" title="Toggle Chat (Alt+C)">Chat</button>
+      <button class="bubble b2" onclick="act('core')" title="Neural Core">Core</button>
+      <button class="bubble b3" onclick="act('tasks')" title="Tasks">Tasks</button>
+      <button class="bubble b4" onclick="act('conn')" title="Connections">Links</button>
+      <button class="bubble b5" onclick="act('toggle')" title="Show/Hide SAM">Show</button>
+      <div class="orb" id="orb" title="Click for shortcuts · Drag to move">SAM</div>
+    </div>
+    <script>
+    const orb=document.getElementById('orb'), stage=document.getElementById('stage');
+    let down=false, moved=false, sx=0, sy=0, wx=0, wy=0;
+    orb.addEventListener('pointerdown', (e)=>{
+      down=true; moved=false; sx=e.screenX; sy=e.screenY;
+      wx=window.screenX; wy=window.screenY;
+      orb.setPointerCapture(e.pointerId);
+    });
+    orb.addEventListener('pointermove', (e)=>{
+      if(!down) return;
+      const dx=e.screenX-sx, dy=e.screenY-sy;
+      if(Math.abs(dx)>4 || Math.abs(dy)>4) moved=true;
+      if(moved && window.pywebview?.api?.move_orb){
+        window.pywebview.api.move_orb(wx+dx, wy+dy);
+      }
+    });
+    orb.addEventListener('pointerup', (e)=>{
+      if(!down) return;
+      down=false;
+      if(!moved) stage.classList.toggle('open');
+    });
+    function act(k){
+      stage.classList.remove('open');
+      const a=window.pywebview?.api;
+      if(!a) return;
+      if(k==='chat') a.open_chat();
+      else if(k==='core') a.open_view('overview');
+      else if(k==='tasks') a.open_view('tasks');
+      else if(k==='conn') a.open_view('connections');
+      else if(k==='toggle') a.toggle_main();
+    }
+    </script></body></html>"""
+
+    try:
+        import ctypes
+        sw = int(ctypes.windll.user32.GetSystemMetrics(0))
+        sh = int(ctypes.windll.user32.GetSystemMetrics(1))
+        ox, oy = max(20, sw - 240), max(20, sh - 270)
+    except Exception:
+        ox, oy = 1000, 600
+
+    try:
+        orb_win = webview.create_window(
+            "SAM Orb",
+            html=orb_html,
+            width=220,
+            height=220,
+            x=ox,
+            y=oy,
+            frameless=True,
+            transparent=True,
+            on_top=True,
+            resizable=False,
+            js_api=api,
+        )
+        orb_holder["orb"] = orb_win
+    except Exception:
+        orb_win = None
 
     def _on_closing() -> bool:
         if quitting.is_set():
@@ -401,6 +538,12 @@ def main() -> int:
                 quitting.set()
                 try:
                     icon.stop()
+                except Exception:
+                    pass
+                try:
+                    ow = orb_holder.get("orb")
+                    if ow is not None:
+                        ow.destroy()  # type: ignore[attr-defined]
                 except Exception:
                     pass
                 try:

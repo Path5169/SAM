@@ -7,6 +7,7 @@ import {
   Database,
   HardDrive,
   ListChecks,
+  Maximize2,
   MessageSquare,
   Plug,
   Settings,
@@ -514,10 +515,25 @@ function SamOS() {
   const [chatOpen, setChatOpen] = useState(false);
 
   useEffect(() => {
+    (window as any).__samSelectView = (viewName: CommandTab) => {
+      setChatOpen(false);
+      setShowNotifPopover(false);
+      setTab(viewName);
+    };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'c') {
         e.preventDefault();
         setChatOpen((v) => !v);
+      } else if (e.key === 'F11') {
+        e.preventDefault();
+        const api = (window as any).pywebview?.api;
+        if (api?.toggle_fullscreen) {
+          api.toggle_fullscreen();
+        } else if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -601,6 +617,24 @@ function SamOS() {
             <MessageSquare size={14} />
             <span>Chat</span>
             <kbd style={{ fontSize: '10px', opacity: 0.75, fontFamily: 'var(--mono)' }}>Alt+C</kbd>
+          </button>
+          <button
+            type="button"
+            className="icon-ghost"
+            onClick={() => {
+              const api = (window as any).pywebview?.api;
+              if (api?.toggle_fullscreen) {
+                api.toggle_fullscreen();
+              } else if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.().catch(() => {});
+              } else {
+                document.exitFullscreen?.().catch(() => {});
+              }
+            }}
+            title="Toggle Fullscreen (F11)"
+            aria-label="Toggle Fullscreen"
+          >
+            <Maximize2 size={15} />
           </button>
           <button
             type="button"
@@ -710,13 +744,43 @@ function SamOS() {
         </nav>
 
         <main className="os-stage">
+          {chatOpen ? (
+            <div className="chat-page-shell">
+              {awaitingApprovalTasks.length > 0 && (
+                <div className="inspector-warn" style={{ justifyContent: 'space-between', marginTop: '12px' }}>
+                  <span>
+                    <strong>Approval needed:</strong> {awaitingApprovalTasks[0].objective}
+                  </span>
+                  <div style={{ display: 'flex', gap: '6px' }}>
+                    <button type="button" className="cmd-btn primary" onClick={() => sendWs('approve_task', { task_id: awaitingApprovalTasks[0].task_id })}>Approve</button>
+                    <button type="button" className="cmd-btn danger" onClick={() => sendWs('deny_task', { task_id: awaitingApprovalTasks[0].task_id })}>Deny</button>
+                  </div>
+                </div>
+              )}
+              <CommandSurface
+                messages={messages}
+                isGenerating={isGenerating}
+                thinkingDetail={thinkingDetail}
+                micEnabled={micEnabled}
+                voicePhase={voicePhase}
+                onSend={handleCommandSend}
+                onStop={() => sendWs('cancel_generation')}
+                onToggleMic={() => sendWs('microphone_set_enabled', { enabled: !micEnabled })}
+                onPttStart={() => sendWs('voice_ptt_start')}
+                onPttStop={(audio) => sendWs('voice_ptt_stop', { audio })}
+                onRateMessage={(messageId, rating) => sendWs('rate_response', { message_id: messageId, rating })}
+                fullPage={true}
+              />
+            </div>
+          ) : (
+          <>
           {tab === 'overview' && (
-            <div className={`os-overview-layout neural-workspace ${chatOpen ? 'has-chat' : 'full-canvas'}`}>
+            <div className="os-overview-layout neural-workspace full-canvas">
               <section className="os-core-pane" aria-label="Live neural pipeline">
                 <div className="neural-caption">
                   <div><span className="neural-caption-kicker">SAM / NEURAL CORE</span><strong>Live Cognitive Network</strong></div>
                   <span className="neural-caption-meta">
-                    {topology.health?.healthy_count ?? 0}/{topology.health?.total_count ?? 0} systems online · Press Alt+C for Chat
+                    {topology.health?.healthy_count ?? 0}/{topology.health?.total_count ?? 0} systems online · Alt+C for Chat · F11 Fullscreen
                   </span>
                 </div>
                 <SpatialNeuralCore
@@ -750,11 +814,16 @@ function SamOS() {
                 <div className="panel-header">
                   <div>
                     <h2>Connections</h2>
-                    <p>Manage Google Workspace services and paired companion devices.</p>
+                    <p>
+                      {connectionsSubTab === 'integrations'
+                        ? 'Connect external services so SAM can help with email, calendar, files, and contacts.'
+                        : 'Pair your Android phone over your local network or Tailscale.'}
+                    </p>
                   </div>
-                  <div className="task-controls">
+                  <div className="task-controls" style={{ flexWrap: 'nowrap' }}>
                     <button
                       type="button"
+                      style={{ whiteSpace: 'nowrap' }}
                       className={`cmd-btn ${connectionsSubTab === 'integrations' ? 'primary' : ''}`}
                       onClick={() => setConnectionsSubTab('integrations')}
                     >
@@ -762,6 +831,7 @@ function SamOS() {
                     </button>
                     <button
                       type="button"
+                      style={{ whiteSpace: 'nowrap' }}
                       className={`cmd-btn ${connectionsSubTab === 'devices' ? 'primary' : ''}`}
                       onClick={() => setConnectionsSubTab('devices')}
                     >
@@ -824,19 +894,19 @@ function SamOS() {
                   <div>
                     <h2>System Diagnostics</h2>
                     <p>
-                      Model: <strong>{telemetry.resident_model}</strong> · CPU {telemetry.cpu_percent}% · VRAM {(telemetry.vram_used / 1024).toFixed(1)}/{(telemetry.vram_total / 1024).toFixed(1)} GB · Autonomy: {telemetry.autonomy_mode.toUpperCase()}
+                      Model: <strong>{telemetry.resident_model}</strong> · CPU {telemetry.cpu_percent}% · VRAM {(telemetry.vram_used / 1024).toFixed(1)}/{(telemetry.vram_total / 1024).toFixed(1)} GB
                     </p>
                   </div>
-                  <div className="task-controls">
-                    <button type="button" className={`cmd-btn ${diagnosticsSubTab === 'mind' ? 'primary' : ''}`} onClick={() => setDiagnosticsSubTab('mind')}>Live Mind</button>
-                    <button type="button" className={`cmd-btn ${diagnosticsSubTab === 'models' ? 'primary' : ''}`} onClick={() => { setDiagnosticsSubTab('models'); sendWs('get_models'); }}>Models</button>
-                    <button type="button" className={`cmd-btn ${diagnosticsSubTab === 'activity' ? 'primary' : ''}`} onClick={() => { setDiagnosticsSubTab('activity'); sendWs('get_activity'); }}>Activity Log</button>
-                    <button type="button" className={`cmd-btn ${diagnosticsSubTab === 'evolution' ? 'primary' : ''}`} onClick={() => { setDiagnosticsSubTab('evolution'); sendWs('get_evolution_status'); }}>Evolution</button>
+                  <div className="task-controls" style={{ flexWrap: 'nowrap' }}>
+                    <button type="button" style={{ whiteSpace: 'nowrap' }} className={`cmd-btn ${diagnosticsSubTab === 'mind' ? 'primary' : ''}`} onClick={() => setDiagnosticsSubTab('mind')}>Live Mind</button>
+                    <button type="button" style={{ whiteSpace: 'nowrap' }} className={`cmd-btn ${diagnosticsSubTab === 'models' ? 'primary' : ''}`} onClick={() => { setDiagnosticsSubTab('models'); sendWs('get_models'); }}>Models</button>
+                    <button type="button" style={{ whiteSpace: 'nowrap' }} className={`cmd-btn ${diagnosticsSubTab === 'activity' ? 'primary' : ''}`} onClick={() => { setDiagnosticsSubTab('activity'); sendWs('get_activity'); }}>Activity Log</button>
+                    <button type="button" style={{ whiteSpace: 'nowrap' }} className={`cmd-btn ${diagnosticsSubTab === 'evolution' ? 'primary' : ''}`} onClick={() => { setDiagnosticsSubTab('evolution'); sendWs('get_evolution_status'); }}>Evolution</button>
                   </div>
                 </div>
                 <div className="panel-body">
                   {diagnosticsSubTab === 'mind' && (
-                    <div style={{ height: '480px', position: 'relative' }}>
+                    <div style={{ height: '100%', minHeight: '420px', position: 'relative', overflow: 'hidden', borderRadius: '10px' }}>
                       <SpatialNeuralCore
                         nodes={topology.nodes}
                         edges={topology.edges}
@@ -862,14 +932,15 @@ function SamOS() {
                                 <span className="os-badge st-waiting" title={(m as any).vram_note}>&gt;6GB VRAM</span>
                               )}
                             </div>
-                            <div className="mono-meta">{m.id}{m.size_gb ? ` · ${m.size_gb} GB` : ''}</div>
+                            <div className="mono-meta">{m.size_gb ? `${m.size_gb} GB` : 'Local Ollama'}</div>
                             <div className="task-controls">
                               <button
                                 type="button"
-                                className={`cmd-btn ${active ? '' : 'primary'}`}
+                                className="cmd-btn"
+                                disabled={active}
                                 onClick={() => sendWs('switch_chat_model', { model_id: m.id })}
                               >
-                                {active ? 'Resident' : 'Activate'}
+                                {active ? 'Active' : 'Switch'}
                               </button>
                             </div>
                           </div>
@@ -910,13 +981,14 @@ function SamOS() {
               <div className="panel-shell">
                 <div className="panel-header">
                   <div>
-                    <h2>Memory & Knowledge Graph</h2>
-                    <p>Working focus: {memoryStats.working_focus}</p>
+                    <h2>Memory</h2>
+                    <p>Current focus: {memoryStats.working_focus}</p>
                   </div>
                   <div className="task-controls">
                     <button
                       type="button"
                       className="cmd-btn"
+                      disabled={memoryStats.working_focus === 'None'}
                       onClick={() => sendWs('clear_memory_working')}
                     >
                       Clear Working Focus
@@ -933,13 +1005,18 @@ function SamOS() {
                     </button>
                   </div>
                 </div>
-                {memoryNote && <div className="fi-surface" style={{ marginBottom: 14 }}>{memoryNote}</div>}
-                <div className="stat-grid">
-                  <div className="stat-box"><label>Scratchpad</label><strong>{memoryStats.scratchpad_slots}</strong></div>
-                  <div className="stat-box"><label>Episodic Traces</label><strong>{memoryStats.episodic_traces}</strong></div>
-                  <div className="stat-box"><label>Semantic Facts</label><strong>{memoryStats.semantic_facts}</strong></div>
-                  <div className="stat-box"><label>KG Nodes</label><strong>{memoryStats.kg_nodes}</strong></div>
-                  <div className="stat-box"><label>KG Edges</label><strong>{memoryStats.kg_edges}</strong></div>
+                <div className="panel-body">
+                  {memoryNote && <div className="fi-surface" style={{ marginBottom: 14 }}>{memoryNote}</div>}
+                  <div className="stat-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
+                    <div className="stat-box"><label>Scratchpad</label><strong>{memoryStats.scratchpad_slots}</strong></div>
+                    <div className="stat-box"><label>Episodic Traces</label><strong>{memoryStats.episodic_traces}</strong></div>
+                    <div className="stat-box"><label>Semantic Facts</label><strong>{memoryStats.semantic_facts}</strong></div>
+                    <div className="stat-box"><label>Knowledge Nodes</label><strong>{memoryStats.kg_nodes}</strong></div>
+                    <div className="stat-box"><label>Knowledge Links</label><strong>{memoryStats.kg_edges}</strong></div>
+                  </div>
+                  <div className="fi-surface" style={{ marginTop: 16 }}>
+                    SAM stores your conversations, learned facts, and project context locally on your computer. You can teach SAM facts directly in chat (e.g. <code>/learn that ...</code>) or consolidate recent sessions above.
+                  </div>
                 </div>
               </div>
             </div>
@@ -958,17 +1035,29 @@ function SamOS() {
                 <div className="fi-section">
                   <label>Execution Autonomy</label>
                   <div className="task-controls">
-                    {(['review', 'auto', 'turbo'] as const).map((mode) => (
+                    {([
+                      { id: 'review', label: 'Review', hint: 'Ask before most actions' },
+                      { id: 'auto', label: 'Auto', hint: 'Safe actions run automatically; sensitive ones ask' },
+                      { id: 'turbo', label: 'Turbo', hint: 'Run all allowed actions automatically' },
+                    ] as const).map((m) => (
                       <button
-                        key={mode}
+                        key={m.id}
                         type="button"
-                        className={`cmd-btn ${telemetry.autonomy_mode === mode ? 'primary' : ''}`}
-                        onClick={() => sendWs('set_autonomy_mode', { mode })}
+                        title={m.hint}
+                        className={`cmd-btn ${telemetry.autonomy_mode === m.id ? 'primary' : ''}`}
+                        onClick={() => sendWs('set_autonomy_mode', { mode: m.id })}
                       >
-                        {mode.toUpperCase()}
+                        {m.label}
                       </button>
                     ))}
                   </div>
+                  <p className="sam-slider-desc" style={{ marginTop: 6 }}>
+                    {telemetry.autonomy_mode === 'review'
+                      ? 'Ask before most actions.'
+                      : telemetry.autonomy_mode === 'turbo'
+                      ? 'Run all allowed actions without asking.'
+                      : 'Safe actions run automatically; emails, calendar writes, and system changes ask first.'}
+                  </p>
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
                   <div className="sam-slider-header">
@@ -1035,70 +1124,42 @@ function SamOS() {
                   </div>
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
-                  <label>Voice Pipeline Mode</label>
+                  <label>Voice Mode</label>
                   <div className="task-controls">
-                    {(['off', 'push_to_talk', 'continuous', 'wake_word'] as const).map((vm) => (
+                    {([
+                      { id: 'off', label: 'Off' },
+                      { id: 'push_to_talk', label: 'Push to Talk' },
+                      { id: 'continuous', label: 'Continuous' },
+                      { id: 'wake_word', label: 'Wake Word' },
+                    ] as const).map((vm) => (
                       <button
-                        key={vm}
+                        key={vm.id}
                         type="button"
-                        className={`cmd-btn ${voiceMode === vm ? 'primary' : ''}`}
-                        onClick={() => sendWs('voice_set_mode', { mode: vm })}
+                        className={`cmd-btn ${voiceMode === vm.id ? 'primary' : ''}`}
+                        onClick={() => sendWs('voice_set_mode', { mode: vm.id })}
                       >
-                        <Volume2 size={13} /> {vm.replace(/_/g, ' ')}
+                        <Volume2 size={13} /> {vm.label}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div className="fi-section" style={{ marginTop: 18 }}>
-                  <label>Google Account (Unified Sign-In &amp; Workspace)</label>
+                  <label>Connected Accounts</label>
                   {googleSession.signed_in && googleSession.user ? (
                     <div className="fi-surface" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span>Signed in as <strong>{googleSession.user.name || googleSession.user.email}</strong> ({googleSession.user.email})</span>
                       <button type="button" className="cmd-btn danger" onClick={() => sendWs('logout_google')}>Sign Out</button>
                     </div>
                   ) : (
-                    <div className="auth-form">
-                      <div className="auth-note">
-                        <span>
-                          Use a <strong>Desktop app</strong> OAuth Client ID, or add{' '}
-                          <code>http://127.0.0.1:8765/oauth/callback</code> to Authorized Redirect URIs in Google Cloud Console.
-                        </span>
-                      </div>
-                      <div className="form-field">
-                        <input
-                          type="text"
-                          placeholder="Google OAuth2 Client ID (123...apps.googleusercontent.com)"
-                          value={googleClientId}
-                          onChange={(e) => setGoogleClientId(e.target.value)}
-                        />
-                      </div>
-                      <div className="form-field">
-                        <input
-                          type="password"
-                          placeholder="Client Secret (required for Web App clients, optional for Desktop)"
-                          value={googleClientSecret}
-                          onChange={(e) => setGoogleClientSecret(e.target.value)}
-                        />
-                      </div>
-                      <div className="task-controls">
-                        <button
-                          type="button"
-                          className="cmd-btn primary"
-                          onClick={() => sendWs('start_google_signin', { client_id: googleClientId.trim(), client_secret: googleClientSecret.trim(), open_browser: true })}
-                        >
-                          Continue with Google
-                        </button>
-                      </div>
-                      {googleAuthPending && (
-                        <div className="inspector-warn">
-                          <span>
-                            Waiting for Google Sign-In callback on <code>{googleAuthPending.redirect_uri}</code>.{' '}
-                            <a href={googleAuthPending.auth_url} target="_blank" rel="noreferrer" style={{ color: '#7dd3fc' }}>
-                              Open Google Sign-In
-                            </a>
-                          </span>
-                        </div>
-                      )}
+                    <div className="fi-surface" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+                      <span>Manage Gmail, Google Calendar, Drive, and Contacts in Connections.</span>
+                      <button
+                        type="button"
+                        className="cmd-btn primary"
+                        onClick={() => { setTab('connections'); setConnectionsSubTab('integrations'); }}
+                      >
+                        Open Connections
+                      </button>
                     </div>
                   )}
                 </div>
@@ -1112,26 +1173,10 @@ function SamOS() {
               </div>
             </div>
           )}
+          </>
+          )}
         </main>
       </div>
-
-      {/* Toggleable Chat Drawer (Alt+C or hotbar button) */}
-      {chatOpen && (
-        <CommandSurface
-          messages={messages}
-          isGenerating={isGenerating}
-          thinkingDetail={thinkingDetail}
-          micEnabled={micEnabled}
-          voicePhase={voicePhase}
-          onSend={handleCommandSend}
-          onStop={() => sendWs('cancel_generation')}
-          onToggleMic={() => sendWs('microphone_set_enabled', { enabled: !micEnabled })}
-          onPttStart={() => sendWs('voice_ptt_start')}
-          onPttStop={(audio) => sendWs('voice_ptt_stop', { audio })}
-          onRateMessage={(messageId, rating) => sendWs('rate_response', { message_id: messageId, rating })}
-          sideMode={true}
-        />
-      )}
     </div>
   );
 }
