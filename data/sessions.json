@@ -1,5 +1,358 @@
 [
   {
+    "id": "sess_af691514c2a9",
+    "conversation_id": "conv_ec6136a59f1d",
+    "created_at": 1797345980.4290352,
+    "last_active_at": 1797348160.877566,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_1efa4ae36e39",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey! Good evening! I'm online, everything is running smoothly, and I'm ready to chat or build whatever you've got in mind! What's on your plate today?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797345982.6902661,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_c9890917590f",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346119.0867045,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_a57799a2d2ff",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "https://www.chess.com/",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346219.1267407,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_e65a0d898d8a",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346372.8720186,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_9b24fd920fdf",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346619.3684063,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_a20181c76c3e",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346745.825049,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_84ff4b38d162",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346872.4234607,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_8a63b0f30a0f",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346999.7292871,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_b02a04fea4b4",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347126.9396114,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_cfa34c513f5b",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347253.882957,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_bc474f4ce536",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Just thinking, have you ever tried making your own ice cream at home? It's surprisingly easy and way more fun than buying it from the store! What do you think?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347380.0073276,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_949c3fac9046",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Nothing urgent occurred while you were away (1m).",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347527.6879163,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_0807bef97a8d",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Did you know that some birds can actually drink seawater? It's pretty cool how they've adapted to survive in salty environments!",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347651.889218,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_b75a9831f523",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "https://github.com/login/device/success",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347752.9296432,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_7ac03da831da",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "Hey there! Did you know that there's a species of fish that can survive on nothing but air and its own fat reserves for up to three years? It's like they have their own personal survival kit!",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347908.232357,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_df86caebd744",
+        "session_id": "sess_af691514c2a9",
+        "role": "user",
+        "content": "damm",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797348071.5674016,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      },
+      {
+        "id": "msg_0fc05a86387a",
+        "session_id": "sess_af691514c2a9",
+        "role": "assistant",
+        "content": "It seems like you might be experiencing some frustration. Would you like to talk about what's going on, or do you need help with something specific?",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797348071.579228,
+        "error": null,
+        "thought": null,
+        "duration_s": 11.8
+      }
+    ]
+  },
+  {
+    "id": "sess_69f31fc290f2",
+    "conversation_id": "conv_24a276f41476",
+    "created_at": 1797348125.358802,
+    "last_active_at": 1797348127.5886111,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_8bb38487f50b",
+        "session_id": "sess_69f31fc290f2",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Nothing urgent occurred while you were away (1m).",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797348127.5886111,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      }
+    ]
+  },
+  {
+    "id": "sess_26e64c6897e7",
+    "conversation_id": "conv_dcf2c117d349",
+    "created_at": 1797348125.3252544,
+    "last_active_at": 1797348127.5570745,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_310bb8842cde",
+        "session_id": "sess_26e64c6897e7",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Nothing urgent occurred while you were away (1m).",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797348127.5570745,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      }
+    ]
+  },
+  {
+    "id": "sess_0b305cd43496",
+    "conversation_id": "conv_ca4c58984c8c",
+    "created_at": 1797347759.0220273,
+    "last_active_at": 1797347761.238182,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_bc5b262cc611",
+        "session_id": "sess_0b305cd43496",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Nothing urgent occurred while you were away (3m).",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797347761.238182,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      }
+    ]
+  },
+  {
+    "id": "sess_9bcfdc9dd641",
+    "conversation_id": "conv_9ccd2866ee25",
+    "created_at": 1797346979.1154864,
+    "last_active_at": 1797346981.3254843,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_4287c2c61160",
+        "session_id": "sess_9bcfdc9dd641",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Nothing urgent occurred while you were away (1m).",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346981.3254843,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      }
+    ]
+  },
+  {
+    "id": "sess_3ea334b47fea",
+    "conversation_id": "conv_8c47c5f5ce4f",
+    "created_at": 1797346942.7136059,
+    "last_active_at": 1797346944.900154,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_b0c7aa9aa2e7",
+        "session_id": "sess_3ea334b47fea",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Nothing urgent occurred while you were away (1m).",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346944.900154,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      }
+    ]
+  },
+  {
+    "id": "sess_43989f6c9fd5",
+    "conversation_id": "conv_36144e45c0ee",
+    "created_at": 1797346170.4352512,
+    "last_active_at": 1797346172.6575062,
+    "client_meta": {
+      "transport": "loopback"
+    },
+    "messages": [
+      {
+        "id": "msg_5f721e20c4e3",
+        "session_id": "sess_43989f6c9fd5",
+        "role": "assistant",
+        "content": "Welcome back, Sir. Executive summary from the last 1m:\n- Google Antigravity authentication: https://antigravity.google/oauth-callback",
+        "modality": "text",
+        "status": "complete",
+        "created_at": 1797346172.6575062,
+        "error": null,
+        "thought": null,
+        "duration_s": null
+      }
+    ]
+  },
+  {
     "id": "sess_cc74350dacab",
     "conversation_id": "conv_117e85dc31d3",
     "created_at": 1797256835.0224285,
@@ -4134,356 +4487,6 @@
         "error": null,
         "thought": null,
         "duration_s": 9.38
-      }
-    ]
-  },
-  {
-    "id": "sess_8c03cef332d5",
-    "conversation_id": "conv_70a77cf915b5",
-    "created_at": 1797192469.7838101,
-    "last_active_at": 1797192469.7838101,
-    "client_meta": {},
-    "messages": []
-  },
-  {
-    "id": "sess_4f92f9265454",
-    "conversation_id": "conv_0b51100197be",
-    "created_at": 1797192456.1321037,
-    "last_active_at": 1797192456.1521559,
-    "client_meta": {},
-    "messages": [
-      {
-        "id": "msg_298d01e75796",
-        "session_id": "sess_4f92f9265454",
-        "role": "user",
-        "content": "Reply with the single word: BETA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192456.1457825,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_c638b3db3121",
-        "session_id": "sess_4f92f9265454",
-        "role": "assistant",
-        "content": "BETA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192456.1521559,
-        "error": null,
-        "thought": null,
-        "duration_s": 3.22
-      }
-    ]
-  },
-  {
-    "id": "sess_4ce9422df15f",
-    "conversation_id": "conv_c53dd761f829",
-    "created_at": 1797192456.1278102,
-    "last_active_at": 1797192456.138037,
-    "client_meta": {},
-    "messages": [
-      {
-        "id": "msg_7d0bb11d41dd",
-        "session_id": "sess_4ce9422df15f",
-        "role": "user",
-        "content": "Reply with the single word: ALPHA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192456.1358125,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_18f1831b5c05",
-        "session_id": "sess_4ce9422df15f",
-        "role": "assistant",
-        "content": "ALPHA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192456.138037,
-        "error": null,
-        "thought": null,
-        "duration_s": 4.17
-      }
-    ]
-  },
-  {
-    "id": "sess_002664a6e0dd",
-    "conversation_id": "conv_9009a2e5ad44",
-    "created_at": 1797192420.1470838,
-    "last_active_at": 1797192450.1622322,
-    "client_meta": {},
-    "messages": [
-      {
-        "id": "msg_857748de8a88",
-        "session_id": "sess_002664a6e0dd",
-        "role": "user",
-        "content": "My project codename is Orion-7. Just acknowledge briefly.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192420.1481194,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_c0c6a951d43c",
-        "session_id": "sess_002664a6e0dd",
-        "role": "assistant",
-        "content": "Your project codename is Orion-7.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192420.155409,
-        "error": null,
-        "thought": null,
-        "duration_s": 16.55
-      },
-      {
-        "id": "msg_2fd4d28db4f1",
-        "session_id": "sess_002664a6e0dd",
-        "role": "user",
-        "content": "What is my project codename?",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192436.712312,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_908d168d03d1",
-        "session_id": "sess_002664a6e0dd",
-        "role": "assistant",
-        "content": "Your project codename is Orion-7.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192436.7166603,
-        "error": null,
-        "thought": null,
-        "duration_s": 3.95
-      },
-      {
-        "id": "msg_c5879da0b089",
-        "session_id": "sess_002664a6e0dd",
-        "role": "user",
-        "content": "Use a tool to list the directory C:\\Users\\PARTH\\Desktop\\SAM\\config and tell me one filename in it.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192440.6787903,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_00bc655d0814",
-        "session_id": "sess_002664a6e0dd",
-        "role": "assistant",
-        "content": "One filename in the directory is `sam_config.py`.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192440.685804,
-        "error": null,
-        "thought": null,
-        "duration_s": 9.45
-      },
-      {
-        "id": "msg_e37114897bff",
-        "session_id": "sess_002664a6e0dd",
-        "role": "user",
-        "content": "Use hand.read_file to read C:\\Users\\PARTH\\Desktop\\SAM\\data\\definitely_missing_xyz_999.txt and report whether it exists.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192450.1576142,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_ff25c5d7a1cf",
-        "session_id": "sess_002664a6e0dd",
-        "role": "assistant",
-        "content": "The file `C:\\Users\\PARTH\\Desktop\\SAM\\data\\definitely_missing_xyz_999.txt` does not exist.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192450.1622322,
-        "error": null,
-        "thought": null,
-        "duration_s": 5.97
-      }
-    ]
-  },
-  {
-    "id": "sess_e1bc0f1b0349",
-    "conversation_id": "conv_35e283a0f562",
-    "created_at": 1797192387.9435596,
-    "last_active_at": 1797192387.963168,
-    "client_meta": {},
-    "messages": [
-      {
-        "id": "msg_099b40801b50",
-        "session_id": "sess_e1bc0f1b0349",
-        "role": "user",
-        "content": "Reply with the single word: BETA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192387.9580739,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_8ce252f216f0",
-        "session_id": "sess_e1bc0f1b0349",
-        "role": "assistant",
-        "content": "BETA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192387.963168,
-        "error": null,
-        "thought": null,
-        "duration_s": 3.31
-      }
-    ]
-  },
-  {
-    "id": "sess_beccae8dd13b",
-    "conversation_id": "conv_a794f0286b26",
-    "created_at": 1797192387.9416292,
-    "last_active_at": 1797192387.9493682,
-    "client_meta": {},
-    "messages": [
-      {
-        "id": "msg_48dc5f04b5b0",
-        "session_id": "sess_beccae8dd13b",
-        "role": "user",
-        "content": "Reply with the single word: ALPHA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192387.9493682,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_c88c6d46d0a1",
-        "session_id": "sess_beccae8dd13b",
-        "role": "assistant",
-        "content": "ALPHA",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192387.9493682,
-        "error": null,
-        "thought": null,
-        "duration_s": 3.89
-      }
-    ]
-  },
-  {
-    "id": "sess_71b2e26198fa",
-    "conversation_id": "conv_9d9d23260be1",
-    "created_at": 1797192356.4529002,
-    "last_active_at": 1797192376.379164,
-    "client_meta": {},
-    "messages": [
-      {
-        "id": "msg_0005cd7a79d0",
-        "session_id": "sess_71b2e26198fa",
-        "role": "user",
-        "content": "My project codename is Orion-7. Just acknowledge briefly.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192356.4529002,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_72548607f889",
-        "session_id": "sess_71b2e26198fa",
-        "role": "assistant",
-        "content": "Orion-7, acknowledged.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192356.45701,
-        "error": null,
-        "thought": null,
-        "duration_s": 6.26
-      },
-      {
-        "id": "msg_b18017006a52",
-        "session_id": "sess_71b2e26198fa",
-        "role": "user",
-        "content": "What is my project codename?",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192362.7338367,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_867316923c07",
-        "session_id": "sess_71b2e26198fa",
-        "role": "assistant",
-        "content": "Your project codename is Orion-7.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192362.7378097,
-        "error": null,
-        "thought": null,
-        "duration_s": 4.19
-      },
-      {
-        "id": "msg_57f0165ea635",
-        "session_id": "sess_71b2e26198fa",
-        "role": "user",
-        "content": "Use a tool to list the directory C:\\Users\\PARTH\\Desktop\\SAM\\config and tell me one filename in it.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192366.9325557,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_f26bffdce77e",
-        "session_id": "sess_71b2e26198fa",
-        "role": "assistant",
-        "content": "One filename in the directory is `sam_config.py`.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192366.9375284,
-        "error": null,
-        "thought": null,
-        "duration_s": 9.42
-      },
-      {
-        "id": "msg_0eddb70925c9",
-        "session_id": "sess_71b2e26198fa",
-        "role": "user",
-        "content": "Use hand.read_file to read C:\\Users\\PARTH\\Desktop\\SAM\\data\\definitely_missing_xyz_999.txt and report whether it exists.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192376.3752913,
-        "error": null,
-        "thought": null,
-        "duration_s": null
-      },
-      {
-        "id": "msg_a714cd08d102",
-        "session_id": "sess_71b2e26198fa",
-        "role": "assistant",
-        "content": "The file `definitely_missing_xyz_999.txt` does not exist in the specified directory.",
-        "modality": "text",
-        "status": "complete",
-        "created_at": 1797192376.379164,
-        "error": null,
-        "thought": null,
-        "duration_s": 11.56
       }
     ]
   }

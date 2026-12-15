@@ -92,6 +92,7 @@ def collect_hardware_telemetry(*, include_ollama: bool = True) -> SystemTelemetr
                 capture_output=True,
                 text=True,
                 timeout=3.0,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             if res.returncode == 0 and res.stdout.strip():
                 parts = [p.strip() for p in res.stdout.strip().splitlines()[0].split(",")]

@@ -855,7 +855,11 @@ class ConnectionHandler:
         from tempfile import TemporaryDirectory
         import subprocess
         with TemporaryDirectory(prefix="sam_cap_ui_inspect_") as tmp:
-            subprocess.run(["git","clone","--depth","1",url,tmp],check=True,capture_output=True,text=True,timeout=120)
+            subprocess.run(
+                ["git", "clone", "--depth", "1", url, tmp],
+                check=True, capture_output=True, text=True, timeout=120,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
             r=manager.inspect_path(tmp,url)
         await self._send(server_message("capability_inspection",{"repo_url":url,"runtimes":list(r.runtimes),"candidates":[{"command":list(c.command),"label":c.label,"reason":c.reason,"port":c.port} for c in r.candidates],"network_required":r.network_required,"likely_ui":r.likely_ui,"notes":list(r.notes)}))
 

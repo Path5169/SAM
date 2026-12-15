@@ -129,7 +129,11 @@ class BackgroundSupervisor:
             self.ensure_ollama()
             launch_ts = time.time()
             logger.info("Launching SAM runtime: %s", " ".join(self.command))
-            self._child = subprocess.Popen(self.command, cwd=str(SAM_ROOT))
+            self._child = subprocess.Popen(
+                self.command,
+                cwd=str(SAM_ROOT),
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
             self.write_heartbeat(state="running", child_pid=self._child.pid, last_exit_code=last_exit_code)
 
             while not self._stop_requested:

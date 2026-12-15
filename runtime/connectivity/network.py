@@ -67,7 +67,11 @@ def get_tailscale_status(timeout: float = 2.5) -> dict[str, Any]:
         return {"installed": False, "online": False, "ip": None, "dns_name": None, "backend_state": "not_installed"}
 
     try:
-        res = subprocess.run([ts_bin, "status", "--json"], capture_output=True, text=True, timeout=timeout)
+        res = subprocess.run(
+            [ts_bin, "status", "--json"],
+            capture_output=True, text=True, timeout=timeout,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
         if res.returncode != 0 or not res.stdout.strip():
             return {"installed": True, "online": False, "ip": None, "dns_name": None, "backend_state": "error"}
         data = json.loads(res.stdout)
