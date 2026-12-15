@@ -209,12 +209,12 @@ export const IntegrationsCenter: React.FC<Props> = ({
             className={`conn-card ${selected?.id === p.id ? 'active' : ''}`}
             onClick={() => selectProvider(p)}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '14px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', width: '100%' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, fontSize: '13.5px', minWidth: 0 }}>
                 {providerIcon(p.id, p.category)}
                 <span>{p.name}</span>
               </span>
-              <span className={`status-pill st-${p.status}`}>
+              <span className={`status-pill st-${p.status}`} style={{ flexShrink: 0 }}>
                 {p.connected ? 'Connected' : 'Available'}
               </span>
             </div>

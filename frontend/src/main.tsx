@@ -725,7 +725,7 @@ function SamOS() {
               key={n.id}
               type="button"
               className={`rail-item ${tab === n.id ? 'active' : ''}`}
-              onClick={() => { setShowNotifPopover(false); setTab(n.id); }}
+              onClick={() => { setShowNotifPopover(false); setChatOpen(false); setTab(n.id); }}
             >
               {n.icon}
               <span>{n.label}</span>
@@ -738,7 +738,7 @@ function SamOS() {
               key={n.id}
               type="button"
               className={`rail-item ${tab === n.id ? 'active' : ''}`}
-              onClick={() => { setShowNotifPopover(false); setTab(n.id); }}
+              onClick={() => { setShowNotifPopover(false); setChatOpen(false); setTab(n.id); }}
             >
               {n.icon}
               <span>{n.label}</span>

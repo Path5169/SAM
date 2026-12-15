@@ -614,6 +614,19 @@ html, body, #root {
   padding: 24px 4px 12px;
   gap: 16px;
 }
+.fullpage-command-surface .cs-msg.role-assistant {
+  background: transparent;
+  padding: 6px 2px;
+  border: none;
+}
+.fullpage-command-surface .cs-msg.role-user {
+  background: var(--surface-2);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 10px 14px;
+  align-self: flex-end;
+  max-width: 82%;
+}
 .fullpage-command-surface .cs-bar {
   border-radius: 16px;
   padding: 10px 14px;
@@ -760,13 +773,13 @@ html, body, #root {
 .lifecycle-step {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 9px;
-  border-radius: 8px;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 7px;
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--hairline);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 9.5px;
   color: var(--subtle);
 }
 .lifecycle-step .lc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--subtle); }
@@ -943,13 +956,13 @@ html, body, #root {
 
 .os-toast {
   position: fixed;
-  top: 60px;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: 20px;
+  right: 20px;
   z-index: 50;
   display: flex;
   align-items: center;
   gap: 12px;
+  max-width: min(440px, calc(100vw - 40px));
   padding: 9px 14px;
   background: var(--surface-glass);
   backdrop-filter: blur(18px);
