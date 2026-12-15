@@ -407,6 +407,9 @@ def main() -> int:
                 except Exception:
                     pass
 
+        def set_orb_open(self, opened: bool, show_tip: bool = False) -> None:
+            _apply_orb_region(bool(opened), bool(show_tip))
+
         def quit_sam(self) -> None:
             quitting.set()
             tray = tray_holder.get("tray")
@@ -537,20 +540,28 @@ def main() -> int:
       if(!down) return;
       down=false;
       if(!moved) {{
-        stage.classList.toggle('open');
-        if(!stage.classList.contains('open')) tip.classList.remove('show');
+        const isOpen = stage.classList.toggle('open');
+        if(!isOpen) tip.classList.remove('show');
+        window.pywebview?.api?.set_orb_open?.(isOpen, false);
       }}
     }});
     document.querySelectorAll('.bubble').forEach((b)=>{{
       b.addEventListener('mouseenter', ()=>{{
         tip.textContent=b.getAttribute('data-tip')||'';
         tip.classList.add('show');
+        window.pywebview?.api?.set_orb_open?.(stage.classList.contains('open'), true);
       }});
-      b.addEventListener('mouseleave', ()=>tip.classList.remove('show'));
+      b.addEventListener('mouseleave', ()=>{{
+        tip.classList.remove('show');
+        window.pywebview?.api?.set_orb_open?.(stage.classList.contains('open'), false);
+      }});
     }});
     function act(k){{
       tip.classList.remove('show');
-      setTimeout(()=>stage.classList.remove('open'), 90);
+      setTimeout(()=>{{
+        stage.classList.remove('open');
+        window.pywebview?.api?.set_orb_open?.(false, false);
+      }}, 90);
       const a=window.pywebview?.api;
       if(!a) return;
       if(k==='chat') a.open_chat();
@@ -570,6 +581,84 @@ def main() -> int:
     except Exception:
         ox, oy = 1000, 600
 
+    def _apply_orb_region(opened: bool, show_tip: bool = False) -> None:
+        if os.name != "nt":
+            return
+        ow = orb_holder.get("orb")
+        if ow is None:
+            return
+        try:
+            import ctypes
+            from ctypes import wintypes
+
+            user32 = ctypes.windll.user32
+            gdi32 = ctypes.windll.gdi32
+            hwnd = None
+            try:
+                native = getattr(ow, "native", None)
+                if native is not None and getattr(native, "Handle", None) is not None:
+                    hwnd = int(native.Handle.ToInt64())
+            except Exception:
+                hwnd = None
+            if not hwnd:
+                hwnd = int(user32.FindWindowW(None, "SAM Orb") or 0)
+            if not hwnd:
+                return
+
+            rect = wintypes.RECT()
+            if not user32.GetClientRect(hwnd, ctypes.byref(rect)) or rect.right <= 0:
+                return
+            scale = float(rect.right) / 260.0
+
+            def _elliptic(cx: float, cy: float, r: float):
+                return gdi32.CreateEllipticRgn(
+                    int(round((cx - r) * scale)),
+                    int(round((cy - r) * scale)),
+                    int(round((cx + r) * scale)),
+                    int(round((cy + r) * scale)),
+                )
+
+            if not opened:
+                rgn = _elliptic(130.0, 130.0, 39.0)
+                if rgn:
+                    if not user32.SetWindowRgn(hwnd, rgn, True):
+                        gdi32.DeleteObject(rgn)
+                return
+
+            RGN_OR = 2
+            combined = _elliptic(130.0, 130.0, 41.0)
+            if not combined:
+                return
+            bubbles = [
+                (130.0, 46.0, 27.0),
+                (56.0, 88.0, 27.0),
+                (204.0, 88.0, 27.0),
+                (56.0, 172.0, 27.0),
+                (204.0, 172.0, 27.0),
+                (130.0, 214.0, 27.0),
+            ]
+            for bx, by, br in bubbles:
+                part = _elliptic(bx, by, br)
+                if part:
+                    gdi32.CombineRgn(combined, combined, part, RGN_OR)
+                    gdi32.DeleteObject(part)
+            if show_tip:
+                tip_rgn = gdi32.CreateRoundRectRgn(
+                    int(round(30 * scale)),
+                    int(round(232 * scale)),
+                    int(round(230 * scale)),
+                    int(round(258 * scale)),
+                    int(round(14 * scale)),
+                    int(round(14 * scale)),
+                )
+                if tip_rgn:
+                    gdi32.CombineRgn(combined, combined, tip_rgn, RGN_OR)
+                    gdi32.DeleteObject(tip_rgn)
+            if not user32.SetWindowRgn(hwnd, combined, True):
+                gdi32.DeleteObject(combined)
+        except Exception:
+            pass
+
     try:
         orb_win = webview.create_window(
             "SAM Orb",
@@ -585,6 +674,11 @@ def main() -> int:
             js_api=api,
         )
         orb_holder["orb"] = orb_win
+        try:
+            orb_win.events.shown += lambda: _apply_orb_region(False, False)
+            orb_win.events.loaded += lambda: _apply_orb_region(False, False)
+        except Exception:
+            pass
     except Exception:
         orb_win = None
 
