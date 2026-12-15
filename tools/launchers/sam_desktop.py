@@ -427,35 +427,72 @@ def main() -> int:
         orb_img_uri = f"data:image/png;base64,{orb_b64}"
 
     orb_inner_html = (
-        f'<img src="{orb_img_uri}" alt="SAM" style="width:100%;height:100%;border-radius:50%;display:block;pointer-events:none;" />'
-        if orb_img_uri else "SAM"
+        f'<img class="orb-art" src="{orb_img_uri}" alt="SAM" />'
+        if orb_img_uri else '<span class="orb-fallback">SAM</span>'
     )
 
     orb_html = f"""<!doctype html><html><head><meta charset="utf-8"><style>
-    html,body{{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;user-select:none;font-family:Segoe UI,sans-serif;}}
-    .stage{{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center;}}
-    .orb{{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a27a,#c97448 58%,#1d1d1b 100%);border:1.5px solid rgba(217,138,95,0.55);box-shadow:0 8px 24px rgba(0,0,0,0.55),0 0 20px rgba(217,138,95,0.42);color:#ecebe4;font-weight:700;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:5;transition:transform .16s ease, box-shadow .16s ease;overflow:hidden;}}
-    .orb:hover{{box-shadow:0 10px 28px rgba(0,0,0,0.6),0 0 26px rgba(217,138,95,0.65);}}
-    .orb:active{{cursor:grabbing;transform:scale(0.94);}}
-    .bubble{{position:absolute;width:46px;height:46px;border-radius:50%;background:#1d1d1b;border:1px solid rgba(217,138,95,0.48);color:#ecebe4;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translate(0,0) scale(0.5);transition:all .2s cubic-bezier(.22,1,.36,1);box-shadow:0 6px 16px rgba(0,0,0,0.45);}}
-    .bubble:hover{{background:#2b2b27;border-color:#d98a5f;color:#d98a5f;}}
+    html,body{{margin:0;padding:0;width:100%;height:100%;background:transparent;overflow:hidden;user-select:none;font-family:'Segoe UI Variable','Segoe UI',sans-serif;}}
+    .stage{{position:relative;width:260px;height:260px;display:flex;align-items:center;justify-content:center;}}
+    @keyframes orbSpin{{from{{transform:rotate(0deg);}}to{{transform:rotate(360deg);}}}}
+    @keyframes ringCounterSpin{{from{{transform:rotate(360deg);}}to{{transform:rotate(0deg);}}}}
+    @keyframes orbBreathe{{0%,100%{{box-shadow:0 8px 24px rgba(0,0,0,0.55),0 0 18px rgba(217,138,95,0.38);}}50%{{box-shadow:0 10px 28px rgba(0,0,0,0.6),0 0 30px rgba(217,138,95,0.68);}}}}
+    @keyframes rippleOut{{0%{{transform:scale(0.85);opacity:0.75;}}100%{{transform:scale(1.9);opacity:0;}}}}
+    .ring-outer{{position:absolute;width:72px;height:72px;border-radius:50%;border:1.5px dashed rgba(217,138,95,0.45);pointer-events:none;animation:ringCounterSpin 18s linear infinite;transition:transform .28s ease,border-color .28s ease;}}
+    .stage.open .ring-outer{{transform:scale(1.16);border-color:rgba(217,138,95,0.85);animation-duration:8s;}}
+    .ripple{{position:absolute;width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(217,138,95,0.7);opacity:0;pointer-events:none;}}
+    .stage.open .ripple{{animation:rippleOut .55s ease-out forwards;}}
+    .orb{{position:relative;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8a27a,#c97448 58%,#1d1d1b 100%);border:1.5px solid rgba(217,138,95,0.62);color:#ecebe4;font-weight:700;font-size:12px;letter-spacing:.08em;display:flex;align-items:center;justify-content:center;cursor:grab;z-index:5;overflow:hidden;animation:orbBreathe 3.4s ease-in-out infinite;transition:transform .22s cubic-bezier(.34,1.56,.64,1),border-color .2s ease;}}
+    .orb:hover{{transform:scale(1.06);border-color:#f0b28a;}}
+    .orb:active{{cursor:grabbing;transform:scale(0.93);}}
+    .stage.open .orb{{transform:scale(1.07);border-color:#f0b28a;}}
+    .orb-art{{width:100%;height:100%;border-radius:50%;display:block;pointer-events:none;animation:orbSpin 24s linear infinite;}}
+    .stage.open .orb-art{{animation-duration:10s;}}
+    .bubble{{position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(25,25,23,0.95);border:1px solid rgba(217,138,95,0.45);color:#ecebe4;font-size:9.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;opacity:0;pointer-events:none;transform:translate(0,0) scale(0.35);transition:transform .32s cubic-bezier(.34,1.56,.64,1),opacity .22s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease;box-shadow:0 8px 20px rgba(0,0,0,0.48);z-index:4;padding:0;}}
+    .bubble svg{{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}}
+    .bubble:hover{{background:#2c2b27;border-color:#f0b28a;color:#f0b28a;box-shadow:0 10px 24px rgba(0,0,0,0.6),0 0 14px rgba(217,138,95,0.35);z-index:6;}}
     .stage.open .bubble{{opacity:1;pointer-events:auto;}}
-    .stage.open .b1{{transform:translate(0,-76px) scale(1);}}
-    .stage.open .b2{{transform:translate(-70px,-26px) scale(1);}}
-    .stage.open .b3{{transform:translate(70px,-26px) scale(1);}}
-    .stage.open .b4{{transform:translate(-48px,60px) scale(1);}}
-    .stage.open .b5{{transform:translate(48px,60px) scale(1);}}
+    .stage.open .b1{{transform:translate(0,-84px) scale(1);transition-delay:0ms;}}
+    .stage.open .b2{{transform:translate(-80px,-28px) scale(1);transition-delay:35ms;}}
+    .stage.open .b3{{transform:translate(80px,-28px) scale(1);transition-delay:70ms;}}
+    .stage.open .b4{{transform:translate(-52px,68px) scale(1);transition-delay:105ms;}}
+    .stage.open .b5{{transform:translate(52px,68px) scale(1);transition-delay:140ms;}}
+    .stage.open .b1:hover{{transform:translate(0,-84px) scale(1.12);}}
+    .stage.open .b2:hover{{transform:translate(-80px,-28px) scale(1.12);}}
+    .stage.open .b3:hover{{transform:translate(80px,-28px) scale(1.12);}}
+    .stage.open .b4:hover{{transform:translate(-52px,68px) scale(1.12);}}
+    .stage.open .b5:hover{{transform:translate(52px,68px) scale(1.12);}}
+    .fn-tip{{position:absolute;bottom:6px;left:50%;transform:translateX(-50%) translateY(6px);background:rgba(20,20,19,0.92);border:1px solid rgba(217,138,95,0.35);color:#ecebe4;font-size:10.5px;padding:3px 10px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .16s ease,transform .16s ease;}}
+    .fn-tip.show{{opacity:1;transform:translateX(-50%) translateY(0);}}
     </style></head><body>
     <div class="stage" id="stage">
-      <button class="bubble b1" onclick="act('chat')" title="Toggle Chat (Alt+C)">Chat</button>
-      <button class="bubble b2" onclick="act('core')" title="Neural Core">Core</button>
-      <button class="bubble b3" onclick="act('tasks')" title="Tasks">Tasks</button>
-      <button class="bubble b4" onclick="act('conn')" title="Connections">Links</button>
-      <button class="bubble b5" onclick="act('toggle')" title="Show/Hide SAM">Show</button>
+      <div class="ring-outer"></div>
+      <div class="ripple"></div>
+      <button class="bubble b1" data-tip="Open Chat (Alt+C)" onclick="act('chat')">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+      </button>
+      <button class="bubble b2" data-tip="3D Neural Network" onclick="act('core')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span>Core</span>
+      </button>
+      <button class="bubble b3" data-tip="Tasks & Approvals" onclick="act('tasks')">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Tasks</span>
+      </button>
+      <button class="bubble b4" data-tip="Google & Devices" onclick="act('conn')">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Links</span>
+      </button>
+      <button class="bubble b5" data-tip="Show / Hide Window" onclick="act('toggle')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
+        <span>Window</span>
+      </button>
       <div class="orb" id="orb" title="Click for shortcuts · Drag to move">{orb_inner_html}</div>
+      <div class="fn-tip" id="tip"></div>
     </div>
     <script>
-    const orb=document.getElementById('orb'), stage=document.getElementById('stage');
+    const orb=document.getElementById('orb'), stage=document.getElementById('stage'), tip=document.getElementById('tip');
     let down=false, moved=false, sx=0, sy=0, wx=0, wy=0;
     orb.addEventListener('pointerdown', (e)=>{{
       down=true; moved=false; sx=e.screenX; sy=e.screenY;
@@ -473,10 +510,21 @@ def main() -> int:
     orb.addEventListener('pointerup', (e)=>{{
       if(!down) return;
       down=false;
-      if(!moved) stage.classList.toggle('open');
+      if(!moved) {{
+        stage.classList.toggle('open');
+        if(!stage.classList.contains('open')) tip.classList.remove('show');
+      }}
+    }});
+    document.querySelectorAll('.bubble').forEach((b)=>{{
+      b.addEventListener('mouseenter', ()=>{{
+        tip.textContent=b.getAttribute('data-tip')||'';
+        tip.classList.add('show');
+      }});
+      b.addEventListener('mouseleave', ()=>tip.classList.remove('show'));
     }});
     function act(k){{
-      stage.classList.remove('open');
+      tip.classList.remove('show');
+      setTimeout(()=>stage.classList.remove('open'), 90);
       const a=window.pywebview?.api;
       if(!a) return;
       if(k==='chat') a.open_chat();
@@ -491,7 +539,7 @@ def main() -> int:
         import ctypes
         sw = int(ctypes.windll.user32.GetSystemMetrics(0))
         sh = int(ctypes.windll.user32.GetSystemMetrics(1))
-        ox, oy = max(20, sw - 240), max(20, sh - 270)
+        ox, oy = max(20, sw - 280), max(20, sh - 300)
     except Exception:
         ox, oy = 1000, 600
 
@@ -499,8 +547,8 @@ def main() -> int:
         orb_win = webview.create_window(
             "SAM Orb",
             html=orb_html,
-            width=220,
-            height=220,
+            width=260,
+            height=260,
             x=ox,
             y=oy,
             frameless=True,
