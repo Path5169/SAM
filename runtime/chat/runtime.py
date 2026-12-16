@@ -418,7 +418,15 @@ class ChatRuntime:
                         for step in (pending.planned_steps or []):
                             tool_name = step.get("tool") if isinstance(step, dict) else None
                             if isinstance(tool_name, str) and tool_name.strip():
-                                self.permission_engine.grant_session_approval(tool_name.strip())
+                                params = step.get("parameters") or step.get("params") or step.get("args") or {}
+                                try:
+                                    from agent_system.registry import arguments_hash
+                                    params_hash = arguments_hash(params if isinstance(params, dict) else {})
+                                except Exception:
+                                    params_hash = None
+                                self.permission_engine.grant_session_approval(
+                                    tool_name.strip(), params_hash=params_hash
+                                )
                 answer = await pending.resume()
             except Exception as exc:
                 from agent_system.execution_policy import ApprovalRequired

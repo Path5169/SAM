@@ -116,6 +116,8 @@ class PermissionEngine:
     autonomy_mode: AutonomyMode = AutonomyMode.AUTO
     emergency_stopped: bool = False
     approved_for_session: set[str] = field(default_factory=set)
+    approved_params: dict[str, set[str]] = field(default_factory=dict)
+    session_grant_all: set[str] = field(default_factory=set)
     approved_for_task: set[str] = field(default_factory=set)
     task_approved_tools: set[str] = field(default_factory=set)
     project_profiles: dict[str, ProjectPermissionProfile] = field(default_factory=dict)
@@ -168,47 +170,61 @@ class PermissionEngine:
         """Determine the capability tier of a tool invocation."""
         name = getattr(spec, "name", str(spec))
         risk_tier = getattr(spec, "risk_tier", "reversible")
+        lower_name = name.lower()
 
-        # 1. Path checking for filesystem tools
-        path_arg = next((kwargs[k] for k in ("path", "file_path", "filepath", "filename", "output_dir", "directory", "dir_path") if k in kwargs), None)
-        if path_arg and isinstance(path_arg, str):
-            try:
-                is_write = any(w in name for w in ("write", "delete", "create", "append", "remove", "modify", "generate"))
-                self.workspace_policy.check(path_arg, write=is_write)
-            except WorkspacePolicyError as exc:
-                _log.warning("Tool %s touched restricted path: %s", name, exc)
-                return CapabilityTier.RESTRICTED
+        # 1. Command validation first: a dangerous command is RESTRICTED even
+        # when the tool also takes a path argument.
+        tokens = set(re.split(r"[._-]+", lower_name))
+        is_cmd_tool = (
+            any(w in lower_name for w in ("execute_command", "run_command", "terminal", "shell", "bash", "powershell"))
+            or bool(tokens & {"cmd", "exec", "cli"})
+            or risk_tier == "system_control"
+            or any(k in kwargs for k in ("command", "cmd", "script"))
+        )
+        cmd_tier: CapabilityTier | None = None
+        if is_cmd_tool:
+            for k in ("command", "cmd", "script", "code"):
+                val = kwargs.get(k)
+                if isinstance(val, str) and val.strip():
+                    for pattern in _DANGEROUS_COMMANDS:
+                        if pattern.search(val.strip()):
+                            _log.critical("Blocked dangerous command in tool %s: %s", name, val)
+                            return CapabilityTier.RESTRICTED
+            cmd_tier = CapabilityTier.CONSEQUENTIAL
 
-            # Within authorized workspace boundaries:
-            if any(w in name for w in ("delete", "remove", "unlink", "rmdir")):
+        # 2. Path checking for every path-like argument
+        path_keys = (
+            "path", "file_path", "filepath", "filename", "output_dir", "directory", "dir_path",
+            "source", "destination", "src", "dest", "target_path", "target_dir", "root", "folder",
+        )
+        path_args = [kwargs[k] for k in path_keys if isinstance(kwargs.get(k), str) and kwargs.get(k)]
+        if path_args:
+            write_markers = (
+                "write", "delete", "create", "append", "remove", "modify", "generate",
+                "move", "copy", "rename", "save", "edit", "mkdir", "rmdir", "unlink",
+                "patch", "replace", "upload", "extract", "compress", "download",
+            )
+            delete_markers = ("delete", "remove", "unlink", "rmdir", "purge", "destroy", "truncate", "wipe")
+            is_delete = any(w in lower_name for w in delete_markers)
+            is_write = is_delete or any(w in lower_name for w in write_markers)
+            for path_arg in path_args:
+                try:
+                    self.workspace_policy.check(path_arg, write=is_write)
+                except WorkspacePolicyError as exc:
+                    _log.warning("Tool %s touched restricted path: %s", name, exc)
+                    return CapabilityTier.RESTRICTED
+            if cmd_tier is not None:
+                return cmd_tier
+            if is_delete:
                 return CapabilityTier.CONSEQUENTIAL
             if is_write:
                 return CapabilityTier.PRODUCTIVE
             return CapabilityTier.ROUTINE
 
-        # 2. Command validation for terminal / shell / system_control tools
-        tokens = set(re.split(r"[._-]+", name.lower()))
-        is_cmd_tool = (
-            any(w in name.lower() for w in ("execute_command", "run_command", "terminal", "shell", "bash", "powershell"))
-            or bool(tokens & {"cmd", "exec", "cli"})
-            or risk_tier == "system_control"
-            or any(k in kwargs for k in ("command", "cmd", "script"))
-        )
-        if is_cmd_tool:
-            cmd = ""
-            for k in ("command", "cmd", "script", "code"):
-                if k in kwargs and isinstance(kwargs[k], str):
-                    cmd = kwargs[k].strip()
-                    break
-            if cmd:
-                for pattern in _DANGEROUS_COMMANDS:
-                    if pattern.search(cmd):
-                        _log.critical("Blocked dangerous command in tool %s: %s", name, cmd)
-                        return CapabilityTier.RESTRICTED
-            return CapabilityTier.CONSEQUENTIAL
+        if cmd_tier is not None:
+            return cmd_tier
 
-        # 2b. External communication & permission-granting tools
-        lower_name = name.lower()
+        # 3. External communication & permission-granting tools
         if any(p in lower_name for p in (
             "email.send", "gmail.send", "calendar.create_event", "calendar.delete_event",
             "drive.upload_file", "social.publish", "social.post", "grant_permission", "oauth.grant",
@@ -217,7 +233,7 @@ class PermissionEngine:
         if any(p in lower_name for p in ("email.draft", "gmail.draft", "gmail.create_draft")):
             return CapabilityTier.PRODUCTIVE
 
-        # 3. Categorize by risk tier
+        # 4. Categorize by risk tier
         if risk_tier == "read_only":
             return CapabilityTier.ROUTINE
         elif risk_tier == "reversible":
@@ -320,7 +336,7 @@ class PermissionEngine:
             for g_tid, g_tool in ctx_grants
         )
         has_grant = (
-            name in self.approved_for_session
+            self._session_grant_matches(name, params_hash)
             or (task_id is None and name in self.task_approved_tools)
             or has_ctx_grant
             or (profile is not None and name in profile.allowed_tools)
@@ -426,13 +442,29 @@ class PermissionEngine:
             raise ValueError(f"Wildcard or empty tool approval is strictly forbidden: '{tool_name}'")
         self.task_approved_tools.add(tool_name.strip())
 
-    def grant_session_approval(self, tool_name: str) -> None:
-        self.approved_for_session.add(tool_name)
+    def _session_grant_matches(self, tool_name: str, params_hash: str | None = None) -> bool:
+        if tool_name in self.session_grant_all:
+            return True
+        if params_hash and params_hash in self.approved_params.get(tool_name, set()):
+            return True
+        return False
+
+    def grant_session_approval(self, tool_name: str, params_hash: str | None = None) -> None:
+        """Grant a session approval. With params_hash, only those exact arguments are allowed."""
+        if params_hash:
+            self.approved_params.setdefault(tool_name, set()).add(params_hash)
+        else:
+            self.approved_for_session.add(tool_name)
+            self.session_grant_all.add(tool_name)
 
     def revoke_session_approvals(self) -> None:
         """Clear only session-scoped grants ("always allow"); task grants are kept."""
         self.approved_for_session.clear()
+        self.approved_params.clear()
+        self.session_grant_all.clear()
 
     def revoke_approvals(self) -> None:
         self.approved_for_session.clear()
+        self.approved_params.clear()
+        self.session_grant_all.clear()
         self.task_approved_tools.clear()

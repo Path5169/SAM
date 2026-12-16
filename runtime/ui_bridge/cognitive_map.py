@@ -362,6 +362,22 @@ class CognitiveTelemetryTracker:
                 node.status = "idle"
                 node.current_task = "Standby"
 
+        # Heartbeat: while TaskEngine reports a live task, keep processing nodes
+        # from decaying to idle during long steps.
+        task_engine = getattr(context, "task_engine", None)
+        if task_engine is not None and hasattr(task_engine, "store"):
+            try:
+                for t in task_engine.store.list_tasks(limit=10):
+                    raw = getattr(t, "status", getattr(t, "state", ""))
+                    st = str(getattr(raw, "value", raw)).upper()
+                    if st in ("PLANNING", "EXECUTING", "RUNNING", "VERIFYING", "AWAITING_APPROVAL", "READY"):
+                        for node in self._nodes.values():
+                            if node.status == "processing":
+                                node.last_active_at = now
+                        break
+            except Exception:
+                pass
+
         # Reflect authoritative live backend state
         pe = getattr(context, "permission_engine", None)
         if pe is not None:

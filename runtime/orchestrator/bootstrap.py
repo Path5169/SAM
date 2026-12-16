@@ -1024,6 +1024,14 @@ async def stop_runtime(context: RuntimeContext) -> None:
         except Exception as exc:
             logger.warning("integration manager stop failed: %s", exc)
 
+    task_engine = getattr(context, "task_engine", None)
+    if task_engine is not None and hasattr(task_engine, "shutdown"):
+        try:
+            await task_engine.shutdown()
+            logger.debug("task engine shut down")
+        except Exception as exc:
+            logger.warning("task engine shutdown failed: %s", exc)
+
     if getattr(context, "memory_manager", None) is not None:
         try:
             context.memory_manager.close()

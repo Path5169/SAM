@@ -2,10 +2,64 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import inspect
+import json
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable
+
+
+def arguments_hash(kwargs: dict[str, Any]) -> str:
+    """Stable hash of tool arguments, used to bind approvals to exact arguments."""
+    try:
+        canonical = json.dumps(kwargs, sort_keys=True, default=str, separators=(",", ":"))
+    except Exception:
+        canonical = repr(sorted((str(k), repr(v)) for k, v in kwargs.items()))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def result_has_proof(result: Any) -> bool:
+    """Return True when a tool result carries explicit verification proof."""
+    keys = ("verified", "readback", "proof")
+    if isinstance(result, dict):
+        return any(result.get(k) not in (None, False, "", [], {}) for k in keys)
+    return any(getattr(result, k, None) not in (None, False, "", [], {}) for k in keys)
+
+
+def classify_tool_result(result: Any) -> tuple[bool, str]:
+    """Classify a tool result without trusting the invocation alone.
+
+    Returns (passed, detail). `passed` is False only on an explicit failure
+    signal. A result with no success or failure marker stays passed=True but
+    the detail says it is unconfirmed.
+    """
+    failure_statuses = {"failed", "failure", "error", "denied", "rejected"}
+    if isinstance(result, dict):
+        success = result.get("success")
+        status = str(result.get("status") or "").strip().lower()
+        error = result.get("error") or result.get("detail") or result.get("message") or status
+        if success is False:
+            return False, f"Tool reported failure: {error}"
+        if status in failure_statuses:
+            return False, f"Tool reported status '{status}': {error}"
+        if success is True:
+            return True, "Tool returned success=True"
+        if result_has_proof(result):
+            return True, "Tool returned verification proof"
+        return True, "Unconfirmed: tool returned a result with no explicit success or failure signal"
+    success = getattr(result, "success", None)
+    status = str(getattr(result, "status", "") or "").strip().lower()
+    error = getattr(result, "error", None) or status
+    if success is False:
+        return False, f"Tool reported failure: {error}"
+    if status in failure_statuses:
+        return False, f"Tool reported status '{status}': {error}"
+    if success is True:
+        return True, "Tool returned success=True"
+    if result_has_proof(result):
+        return True, "Tool returned verification proof"
+    return True, "Unconfirmed: tool returned a result with no explicit success or failure signal"
 
 
 class ToolValidationError(ValueError):
@@ -107,6 +161,7 @@ class ToolInvokeRecord:
     duration_s: float
     success: bool
     error: str | None = None
+    outcome: str = "ok"
 
 
 class ToolRegistry:
@@ -162,17 +217,40 @@ class ToolRegistry:
             raise KeyError(f"Unknown tool: '{name}'")
         _validate_tool_args(spec, kwargs)
         if self._authorizer is not None:
-            self._authorizer(spec, kwargs)
+            try:
+                sig = inspect.signature(self._authorizer)
+                accepts_hash = "params_hash" in sig.parameters or any(
+                    p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
+                )
+            except (TypeError, ValueError):
+                accepts_hash = False
+            if accepts_hash:
+                self._authorizer(spec, kwargs, params_hash=arguments_hash(kwargs))
+            else:
+                self._authorizer(spec, kwargs)
         elif self._execution_policy is not None:
             self._execution_policy.authorize(spec, kwargs)
         t0 = time.monotonic()
         try:
-            call_coro = spec.fn(**kwargs)
-            if inspect.isawaitable(call_coro):
-                timeout = getattr(spec, "timeout_seconds", 0.0) or 0.0
+            timeout = getattr(spec, "timeout_seconds", 0.0) or 0.0
+            if inspect.iscoroutinefunction(spec.fn):
+                call = spec.fn(**kwargs)
+            elif timeout > 0:
+                try:
+                    call = await asyncio.wait_for(
+                        asyncio.to_thread(spec.fn, **kwargs), timeout=float(timeout)
+                    )
+                except asyncio.TimeoutError as exc:
+                    raise TimeoutError(
+                        f"Tool '{name}' timed out after {float(timeout):g}s; its outcome is NOT confirmed. "
+                        "Verify before retrying."
+                    ) from exc
+            else:
+                call = await asyncio.to_thread(spec.fn, **kwargs)
+            if inspect.isawaitable(call):
                 if timeout > 0:
                     try:
-                        result = await asyncio.wait_for(call_coro, timeout=float(timeout))
+                        result = await asyncio.wait_for(call, timeout=float(timeout))
                     except asyncio.TimeoutError as exc:
                         # A bare TimeoutError has an empty message, which surfaced to the agent as a
                         # blank failure. The tool's real-world effect may still have happened.
@@ -181,9 +259,9 @@ class ToolRegistry:
                             "Verify before retrying."
                         ) from exc
                 else:
-                    result = await call_coro
+                    result = await call
             else:
-                result = call_coro
+                result = call
 
             if getattr(result, "success", None) is False:
                 err_msg = getattr(result, "error", None) or f"Tool '{name}' reported failure"
@@ -192,11 +270,14 @@ class ToolRegistry:
                 err_msg = result.get("error") or f"Tool '{name}' reported failure"
                 raise RuntimeError(str(err_msg))
 
+            passed, detail = classify_tool_result(result)
+            outcome = "failed" if not passed else ("unconfirmed" if detail.startswith("Unconfirmed") else "ok")
             rec = ToolInvokeRecord(
                 tool_name=name,
                 args=dict(kwargs),
                 duration_s=round(time.monotonic() - t0, 4),
                 success=True,
+                outcome=outcome,
             )
             for listener in list(self._invoke_listeners):
                 try:
@@ -211,6 +292,7 @@ class ToolRegistry:
                 duration_s=round(time.monotonic() - t0, 4),
                 success=False,
                 error=str(exc),
+                outcome="failed",
             )
             for listener in list(self._invoke_listeners):
                 try:

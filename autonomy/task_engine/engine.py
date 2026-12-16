@@ -16,6 +16,28 @@ from .models import (
 from .sqlite_store import SQLiteTaskStore
 from .verifier import IndependentVerifier
 
+try:
+    from agent_system.registry import classify_tool_result, result_has_proof
+except Exception:  # pragma: no cover - registry is optional in isolated tests
+    def classify_tool_result(result: Any) -> tuple[bool, str]:
+        if isinstance(result, dict):
+            if result.get("success") is False:
+                return False, f"Tool reported failure: {result.get('error') or 'unknown error'}"
+            status = str(result.get("status") or "").strip().lower()
+            if status in {"failed", "failure", "error", "denied", "rejected"}:
+                return False, f"Tool reported status '{status}'"
+            if result.get("success") is True:
+                return True, "Tool returned success=True"
+        elif getattr(result, "success", None) is False:
+            return False, f"Tool reported failure: {getattr(result, 'error', None) or 'unknown error'}"
+        return True, "Unconfirmed: tool returned a result with no explicit success or failure signal"
+
+    def result_has_proof(result: Any) -> bool:
+        keys = ("verified", "readback", "proof")
+        if isinstance(result, dict):
+            return any(result.get(k) not in (None, False, "", [], {}) for k in keys)
+        return any(getattr(result, k, None) not in (None, False, "", [], {}) for k in keys)
+
 logger = logging.getLogger("sam.autonomy.task_engine")
 
 
@@ -171,6 +193,15 @@ class TaskEngine:
                 recovered.append(task.task_id)
         return recovered
 
+    async def shutdown(self, reason: str = "Runtime shutdown") -> list[str]:
+        """Record interrupted tasks before the runtime stops."""
+        affected: list[str] = []
+        for task in self.store.list_active_tasks():
+            if task.status in (TaskState.PLANNING, TaskState.EXECUTING, TaskState.VERIFYING):
+                self.transition(task, TaskState.READY, reason)
+                affected.append(task.task_id)
+        return affected
+
     async def execute_task(
         self,
         task_id: str,
@@ -258,10 +289,21 @@ class TaskEngine:
                             else:
                                 raise
                         outputs.append(str(res))
+                        passed, detail = classify_tool_result(res)
+                        spec = None
+                        getter = getattr(self.tool_registry, "get", None)
+                        if callable(getter):
+                            try:
+                                spec = getter(tool_name)
+                            except Exception:
+                                spec = None
+                        if getattr(spec, "verification_required", False) is True and not result_has_proof(res):
+                            passed = False
+                            detail = f"Tool '{tool_name}' requires verification proof but returned none"
                         evidence.append(VerificationEvidence(
                             check_name=f"step:{tool_name}",
-                            passed=True,
-                            detail=f"Invoked {tool_name}",
+                            passed=passed,
+                            detail=detail,
                         ))
                         step_num += 1
             elif self.coordinator is not None and hasattr(self.coordinator, "run_goal"):
@@ -307,7 +349,7 @@ class TaskEngine:
             task.metadata["verification_level"] = level.value
             task.metadata["outcome_claim"] = claim.value
 
-            if partial_or_incomplete:
+            if partial_or_incomplete or not overall_ok:
                 self.transition(task, TaskState.PARTIALLY_COMPLETED, "Task incomplete or unverified")
                 self._emit("task.partially_completed", {"task_id": task.task_id, "objective": task.objective})
                 return task

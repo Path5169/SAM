@@ -292,14 +292,19 @@ class InferenceQueue:
         self._active_count: int = 0
         self._model_lock = asyncio.Lock()
     
-    async def acquire(self, model_id: str) -> None:
+    async def acquire(self, model_id: str, timeout: float = 30.0) -> None:
         """Acquire permission to run inference on model_id without deadlocking."""
+        deadline = time.monotonic() + timeout
         while True:
             async with self._model_lock:
                 if self._active_model == model_id or self._active_count == 0:
                     self._active_model = model_id
                     self._active_count += 1
                     return
+            if time.monotonic() >= deadline:
+                raise TimeoutError(
+                    f"Timed out after {timeout:g}s waiting for the inference queue (model={model_id})"
+                )
             await asyncio.sleep(0.05)
     
     async def release(self, model_id: str) -> None:
@@ -654,6 +659,7 @@ class UnifiedModelGateway:
         
         # Acquire queue slot (serializes cross-model swaps)
         await self._queue.acquire(slot.model_id)
+        acquired = True
         try:
             # Ensure model is loaded
             await self._ensure_model_loaded(slot)
@@ -751,7 +757,8 @@ class UnifiedModelGateway:
                 duration_seconds=duration,
             )
         finally:
-            await self._queue.release(slot.model_id)
+            if acquired:
+                await self._queue.release(slot.model_id)
 
     async def _dispatch(self, slot: ModelSlot, request: InferenceRequest) -> InferenceResult:
         """Dispatch inference to either adapter or ollama backend based on slot."""
@@ -1084,14 +1091,20 @@ class UnifiedModelGateway:
 
     def _get_fallback(self, failed_slot: ModelSlot, role: InferenceRole | None = None) -> ModelSlot | None:
         """Find the lightest available, capability-compatible Ollama fallback model."""
-        candidates = [
+        base = [
             slot for slot in self._slots.values()
             if slot.model_id != failed_slot.model_id
             and not slot.model_id.startswith("sam_adapter:")
             and getattr(slot, "installed", True)
-            and (role is None or role in slot.roles)
             and slot.estimated_vram_mb < failed_slot.estimated_vram_mb
         ]
+        candidates = [slot for slot in base if role is None or role in slot.roles]
+        if not candidates and role is not None:
+            # No exact role match: fall back to any lighter chat/planning model.
+            candidates = [
+                slot for slot in base
+                if any(r in slot.roles for r in (InferenceRole.CHAT, InferenceRole.PLANNING))
+            ]
         if not candidates:
             return None
         candidates.sort(key=lambda s: s.estimated_vram_mb)

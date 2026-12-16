@@ -173,7 +173,6 @@ function SamOS() {
     sendWs('get_integrations');
     sendWs('get_intelligence_feed');
     sendWs('get_notifications');
-    sendWs('get_cognitive_topology');
     sendWs('get_memory_stats');
     sendWs('get_models');
     sendWs('get_evolution_status');

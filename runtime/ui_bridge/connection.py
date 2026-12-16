@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import logging
+import time
 from typing import AsyncIterator, Awaitable, Callable
 
 from ..chat.runtime import ChatRuntime
@@ -33,6 +34,7 @@ class ConnectionHandler:
         self._rate_timestamps: list[float] = []
         self._seen_request_ids: dict[str, float] = {}
         self._remote_results: dict[str, dict] = {}
+        self._last_topology_push: float = 0.0
 
     def _is_local_desktop(self) -> bool:
         remote = self._client_meta.get("remote")
@@ -1464,6 +1466,20 @@ class ConnectionHandler:
             self._context.cognitive_tracker = tracker
         await self._send(server_message("cognitive_topology", tracker.snapshot(self._context)))
 
+    async def _push_topology_if_due(self) -> None:
+        """Push a topology snapshot after runtime events, throttled to 300 ms."""
+        now = time.monotonic()
+        if now - self._last_topology_push < 0.3:
+            return
+        tracker = getattr(self._context, "cognitive_tracker", None)
+        if tracker is None:
+            return
+        self._last_topology_push = now
+        try:
+            await self._send(server_message("cognitive_topology", tracker.snapshot(self._context)))
+        except Exception:
+            pass
+
     async def _handle_cancel_task(self, payload: dict) -> None:
         task_id = str(payload.get("task_id") or "").strip()
         te = getattr(self._context, "task_engine", None)
@@ -2092,6 +2108,7 @@ class ConnectionHandler:
             payload = {**event.payload, "source": "desktop_microphone"}
         try:
             await self._send(server_message(event.kind.value, payload))
+            await self._push_topology_if_due()
         except (ConnectionError, OSError):
             self._outbound_closed = True
             self._context.router.unsubscribe_all(self._unsubscribe_handler)
