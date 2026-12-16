@@ -15,3 +15,31 @@ Verified systemic issues. Leads go to BUG_REGISTER.md.
 ## To investigate
 - Whether anything outside tests imports `core/*` packages (event_bus, reflex_engine, health_supervisor, scheduler, resource_bus, idle_cycle, actuation).
 - Duplicate package pairs: `plugins` vs `plugin_system`, `skills` vs `skill_system`, `capabilities` vs `capability_runtime`.
+
+## Chunk 4 additions (verified 2026-12-16)
+
+- AF7 (no orchestration layer): there is no agent identity, lifecycle, registry,
+  scheduler, supervisor or agent-to-agent channel anywhere in the tree. A
+  codebase-wide search for `subagent|sub_agent|SubAgent|MultiAgent|multi_agent|delegate|spawn_agent`
+  returns tool-code hits only. `agent_system/` (8 files) is a tool layer, not an
+  agent layer. Any multi-agent feature must be built, not enabled.
+- AF8 (no concurrency machinery): zero matches for
+  `Semaphore|Queue(|max_concurrent|concurrency|asyncio.gather` in `autonomy`,
+  `cognition`, `runtime/chat`. `TaskEngine.execute_task` is a sequential loop on
+  the caller's asyncio task, keeps no handle registry, and cannot be cancelled.
+  Concurrency today comes only from accidental `create_task` sites, unmanaged.
+- AF9 (telemetry transport is poll-based): the neural view is fed by
+  `get_cognitive_topology` request/response. `CognitiveTelemetryTracker` builds
+  10 fixed nodes and 11 static edges; `SpatialNeuralCore` has a hard-coded 3D
+  position map for exactly those 10 ids. The renderer is real-data driven (good),
+  but the node set and the transport are closed to dynamic actors (agents).
+- AF10 (single task, single model): one `UnifiedModelGateway` with a model-slot
+  list, one TaskEngine, one coordinator loop. The local hardware is the reason
+  (6 GB VRAM), and it is also the design constraint any orchestration proposal
+  must respect: parallelism must come from tool I/O and non-LLM work, not from
+  loading more models.
+- AF11 (test estate is two codebases): 104 collection errors reference modules
+  that never existed in this git history, plus 18 brain tests that describe a
+  `cognitive_router`/greeting fast path the live Brain does not have. The test
+  estate is partly from an older, larger codebase. Treat a green test run as
+  weak evidence until this is triaged (FIX-004).

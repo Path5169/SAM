@@ -866,5 +866,33 @@
     "dismissed": false,
     "dedup_key": "integration_manager:browser::Play Chess Online for FREE - 2 Player Chess - Chess.com",
     "metadata": {}
+  },
+  {
+    "id": "ntf-9bc905fe4d",
+    "title": "File tracked: Freebuff.lnk",
+    "message": "2455 bytes in Desktop",
+    "why": "Ingested from integration_manager",
+    "source": "integration_manager",
+    "category": "storage",
+    "priority": "normal",
+    "created_at": 1797417223.0538392,
+    "read": false,
+    "dismissed": false,
+    "dedup_key": "integration_manager:storage::File tracked: Freebuff.lnk",
+    "metadata": {}
+  },
+  {
+    "id": "ntf-7c8e3edce4",
+    "title": "File tracked: TLauncher.lnk",
+    "message": "1942 bytes in Desktop",
+    "why": "Ingested from integration_manager",
+    "source": "integration_manager",
+    "category": "storage",
+    "priority": "normal",
+    "created_at": 1797417223.057857,
+    "read": false,
+    "dismissed": false,
+    "dedup_key": "integration_manager:storage::File tracked: TLauncher.lnk",
+    "metadata": {}
   }
 ]

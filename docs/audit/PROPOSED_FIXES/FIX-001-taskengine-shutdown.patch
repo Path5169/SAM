@@ -1,0 +1,41 @@
+diff --git a/autonomy/task_engine/engine.py b/autonomy/task_engine/engine.py
+--- a/autonomy/task_engine/engine.py
++++ b/autonomy/task_engine/engine.py
+@@ -171,6 +171,21 @@ class TaskEngine:
+                 recovered.append(task.task_id)
+         return recovered
+ 
++    async def shutdown(self, reason: str = "Runtime shutdown") -> list[str]:
++        """Record in-flight tasks as interrupted so the next start resumes them.
++
++        The engine keeps no asyncio handles -- execute_task() runs on the
++        caller's task -- so there is nothing to cancel here. The missing part
++        was persistence: without this a task stays EXECUTING after a clean exit
++        and the interruption is never recorded.
++        """
++        interrupted: list[str] = []
++        for task in self.store.list_active_tasks():
++            if task.status in (TaskState.PLANNING, TaskState.EXECUTING, TaskState.VERIFYING):
++                self.transition(task, TaskState.READY, reason)
++                interrupted.append(task.task_id)
++        return interrupted
++
+     async def execute_task(
+         self,
+         task_id: str,
+diff --git a/runtime/orchestrator/bootstrap.py b/runtime/orchestrator/bootstrap.py
+--- a/runtime/orchestrator/bootstrap.py
++++ b/runtime/orchestrator/bootstrap.py
+@@ -1020,5 +1020,12 @@ async def stop_runtime(context: RuntimeContext) -> None:
+             logger.warning("integration manager stop failed: %s", exc)
+ 
++    if getattr(context, "task_engine", None) is not None:
++        try:
++            await context.task_engine.shutdown()
++            logger.debug("task engine stopped")
++        except Exception as exc:
++            logger.warning("task engine stop failed: %s", exc)
++
+     if getattr(context, "memory_manager", None) is not None:
+         try:
+             context.memory_manager.close()

@@ -42,6 +42,19 @@ Legend: WORKING / BROKEN / PARTIAL / NOT INVESTIGATED / UNABLE TO VERIFY
 | 12 | Logging / diagnostics | NOT INVESTIGATED | |
 
 ## Next checkpoint
+**Chunk 4 (2026-12-16) completed: live boot verified, full test census, orchestration and neural-interface baseline.** Evidence in INVESTIGATION_LOG chunk 4. Headline results:
+- `python sam.py --diagnostic` -> exit 0, boot 10.28 s, clean shutdown, every check OK (Ollama reachable, 5 model slots, openwakeword, KG 2 nodes). This is the first journaled full boot.
+- Test census: 1019 collected, 104 collection errors. Unit folders: 787 passed, 2 skipped, 20 failed, 88 errors. Frontend `tsc` clean, `vite build` OK. `compileall` and `pip check` clean.
+- No multi-agent layer exists. No concurrency primitives in `autonomy`/`cognition`/`runtime/chat`. `TaskEngine.execute_task` is sequential and has no shutdown path.
+- The neural view is real telemetry but fixed at 10 nodes / 11 static edges and refreshed by a 3.5 s poll only.
+- New: BUG-026 (no TaskEngine shutdown), BUG-027 (evidence records invocation, not outcome), BUG-028 (poll-only topology), BUG-029 (duplicate topology request), BUG-030 (8 s state decay hides long activity).
+- New docs: `PROPOSAL_MULTI_AGENT_NEURAL.md` (design, 9-patch sequence), `PROPOSED_FIXES/` (FIX-001 patch validated with `git apply --check`; FIX-002..004 documented).
+
+**Chunk 5 (2026-12-16) completed: inference gateway read, BUG-027 reproduced, lead L5 closed.** See INVESTIGATION_LOG chunk 5. The gateway is a real implementation (role slots, live VRAM budget, queue, timeout, fallback). BUG-027 reproduced: a tool returning `{"status": "failed"}` yields `COMPLETED` + `confirmed` verification with evidence `passed=True`. New: BUG-031 (fallback role gap), BUG-032 (queue spin). L5 closed: `MemoryManager` reuses the shared `MemoryCore`, so there is no second SQLite connection.
+
+Next chunk: (1) one real chat turn traced end to end (needs user go-ahead: writes `data/sessions.db`); (2) planner/coordinator path and the greeting fast-path gap; (3) decide FIX-003 and add its regression test; (4) draft P2 (AgentRecord table) patch.
+
+## Chunk 3 checkpoint (superseded)
 **Chunk 3 status (2026-12-16, resumed): step 1 DONE (175 passed / 2 failed / 8 errors, see log). Step 3 DONE (BUG-012 determined: modules never tracked; BUG-023 added). Subsystems 5, 8, 9 are PARTIAL (mail/desktop/browser fixes exist but were verified with a faked network; no live check journaled).** Remaining, in order:
 1. Regression tests for BUG-005/006/007/010 (health probes, gateway-stopped flag, start rollback, headless early death).
 2. Run a REAL end-to-end check (not faked): `python outputs/live_mail_check.py` and `live_app_check.py` after reading them; they touch the user's real Gmail and desktop, so ask first.

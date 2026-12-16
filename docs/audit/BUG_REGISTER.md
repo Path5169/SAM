@@ -29,7 +29,14 @@ Evidence = file + what was read or run on 2026-12-16.
 | BUG-019 | High | Mail | Tool timeout left the ledger at EXECUTING and a retry sent twice. Now UNKNOWN and blocked until reconciled. | FIXED-VERIFIED (network faked) |
 | BUG-020 | Med | Desktop | `desktop.open_app` claimed success without checking. Now uses the verified Windows launcher; `open_url` states the load is unverified. | FIXED-VERIFIED (unit, no live launch) |
 | BUG-021 | Low | Registry | `ToolSpec.verification_required` is set but never read. | OPEN |
-| BUG-022 | Critical | Secrets | `data/` (hub_master.key, vault.dpapi.json, memory and session databases) is tracked and pushed to a public GitHub repo. | OPEN (needs user) |
+| BUG-022 | Critical | Secrets | `data/` (hub_master.key, vault.dpapi.json, memory and session databases) is tracked and pushed to a public GitHub repo. Chunk 4: `.gitignore` ignores only `data/logs/` and `*.log`; key/DB/OAuth files are not covered. Untracking and rotation steps in `PROPOSED_FIXES/FIX-002-runtime-data-and-secrets.md`. | OPEN (needs user) |
+| BUG-026 | Med | Autonomy | `TaskEngine` has no `stop`/`shutdown` and `stop_runtime()` never references `context.task_engine` (bootstrap.py:950-1057). A task in `EXECUTING` stays `EXECUTING` in SQLite after a clean exit; `recover_on_startup()` is only reached on the next boot, so the interruption is never recorded. Confirmed BUG-008 with exact evidence. Patch ready: FIX-001 (validated with `git apply --check`). | OPEN (patch ready) |
+| BUG-027 | High | Verification | `TaskEngine.execute_task` records `evidence.passed=True, detail='Invoked <tool>'` for every call that does not raise. `registry.invoke` raises only when the result has `success is False`. **Reproduced in chunk 5**: a fake tool returning `{"status": "failed", "error": "SMTP auth rejected"}` produced `final_status=COMPLETED`, `verification_level=confirmed`, evidence `passed=True`, while `observed_result` contained "failed". Real false-success path. Fix options in `PROPOSED_FIXES/FIX-003-verification-evidence.md`. | CONFIRMED-REPRODUCED |
+| BUG-031 | Low | Inference | `UnifiedModelGateway._get_fallback()` filters by `role in slot.roles`. Fallback model is registered `CHAT`/`PLANNING` only, coding model `CODING` only. A `TOOL` or `CODING` timeout/error therefore finds no fallback and returns TIMEOUT/ERROR even though a lighter compatible model is registered. Static read only. | OPEN |
+| BUG-032 | Low | Inference | `InferenceQueue.acquire()` busy-waits (`while True` + `sleep(0.05)`) with no deadline and no fairness. Cross-model swaps make concurrent requests spin; no queue-depth metric. | OPEN |
+| BUG-028 | Low | UI/Telemetry | Topology is request/response only (`get_cognitive_topology`); the frontend polls every 3500 ms (`main.tsx:483-487`). No push channel exists, so short-lived events (fast tool calls, sub-second state changes) can be missed entirely. This limits any live agent visualization. | OPEN |
+| BUG-029 | Low | UI | `refreshAll()` in `main.tsx` sends `get_cognitive_topology` twice per call (lines 170 and 176). Two snapshots per refresh, and double tracker work. | OPEN |
+| BUG-030 | Med | UI/Telemetry | `CognitiveTelemetryTracker.snapshot()` decays `processing`/`completed` to `idle` after 8 s and errors after 30 s. A long tool or inference step (>8 s) that emits no event is shown as idle while it is still running. No heartbeat exists for long steps. | OPEN |
 
 ## Test-quality notes
 - `tests/harness/test_companion_behavior_suite.py:154-155` evaluates `gmail.send` with a stub tier of `"reversible"`, while the real registration is `system_control`. That test cannot catch real policy regressions.
@@ -37,7 +44,7 @@ Evidence = file + what was read or run on 2026-12-16.
 
 ## Unconfirmed leads (from TODO.md; verify in source)
 - L1: Reflex engine receives no event-bus signals. L2: reflex outbox consumers. L3: threat monitor registration. L4: `RegulationPortForSleep` zeros. Note: these refer to `core/*` and the adapters layer, which the real composition does not wire (see BUG-004); re-check whether `core/*` packages are used at all.
-- L5: `MemoryCore` and `MemoryManager` both open `data/memory.db` (bootstrap step 11); schema/lock conflict unchecked.
+- ~~L5: `MemoryCore` and `MemoryManager` both open `data/memory.db`~~ **CLOSED chunk 5: false.** `bootstrap.py:368-372` passes `memory_core=shared_memory_core`; `MemoryManager.__init__` reuses it (`memory/manager.py:75-82`). One connection only.
 - L6: Chat session does not resume across restart.
 
 ## Fix log
