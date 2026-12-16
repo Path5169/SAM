@@ -171,7 +171,15 @@ class ToolRegistry:
             if inspect.isawaitable(call_coro):
                 timeout = getattr(spec, "timeout_seconds", 0.0) or 0.0
                 if timeout > 0:
-                    result = await asyncio.wait_for(call_coro, timeout=float(timeout))
+                    try:
+                        result = await asyncio.wait_for(call_coro, timeout=float(timeout))
+                    except asyncio.TimeoutError as exc:
+                        # A bare TimeoutError has an empty message, which surfaced to the agent as a
+                        # blank failure. The tool's real-world effect may still have happened.
+                        raise TimeoutError(
+                            f"Tool '{name}' timed out after {float(timeout):g}s; its outcome is NOT confirmed. "
+                            "Verify before retrying."
+                        ) from exc
                 else:
                     result = await call_coro
             else:

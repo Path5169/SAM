@@ -2,11 +2,15 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
 import time
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
 from typing import Any
+
+_log = logging.getLogger("sam.knowledge_graph")
 
 
 class EdgeType(str, Enum):
@@ -238,26 +242,56 @@ class KnowledgeGraph:
                 for e in self._edges
             ],
         }
-        self.persist_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        # Atomic write: a crash mid-write must never truncate the live file.
+        tmp_path = self.persist_path.with_name(self.persist_path.name + ".tmp")
+        tmp_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        os.replace(tmp_path, self.persist_path)
 
     def _load(self) -> None:
         try:
             raw = json.loads(self.persist_path.read_text(encoding="utf-8"))
-            for n in raw.get("nodes") or []:
-                self.add_node(Node(
+            # Parse everything first so a bad record cannot leave a half-loaded graph.
+            nodes = [
+                Node(
                     id=n["id"],
                     type=n.get("type", "concept"),
                     label=n.get("label", n["id"]),
                     attrs=dict(n.get("attrs") or {}),
                     created_at=float(n.get("created_at") or time.time()),
-                ))
-            for e in raw.get("edges") or []:
-                self.add_edge(Edge(
+                )
+                for n in raw.get("nodes") or []
+            ]
+            edges = [
+                Edge(
                     source_id=e["source_id"],
                     relation=e.get("relation", "related_to"),
                     target_id=e["target_id"],
                     confidence=float(e.get("confidence", 1.0)),
                     created_at=float(e.get("created_at") or time.time()),
-                ))
-        except Exception:
-            pass
+                )
+                for e in raw.get("edges") or []
+            ]
+        except Exception as exc:
+            self._quarantine_unreadable(exc)
+            return
+        for node in nodes:
+            self.add_node(node)
+        for edge in edges:
+            self.add_edge(edge)
+
+    def _quarantine_unreadable(self, exc: Exception) -> None:
+        """Move an unreadable graph file aside so the next save() cannot overwrite it."""
+        backup = self.persist_path.with_name(
+            f"{self.persist_path.name}.corrupt-{time.strftime('%Y%m%d-%H%M%S')}"
+        )
+        try:
+            os.replace(self.persist_path, backup)
+            _log.warning(
+                "Knowledge graph file %s could not be loaded (%r); preserved as %s and starting empty",
+                self.persist_path, exc, backup,
+            )
+        except OSError as move_exc:
+            _log.error(
+                "Knowledge graph file %s could not be loaded (%r) and could not be moved aside (%r)",
+                self.persist_path, exc, move_exc,
+            )

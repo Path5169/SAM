@@ -31,6 +31,12 @@ from .terminal import TerminalInterface
 logger = logging.getLogger("sam.cli.headless")
 
 
+def _report_ws_exit(task: asyncio.Task) -> None:
+    """Surface a WebSocket server that dies while SAM keeps running."""
+    if not task.cancelled() and task.exception() is not None:
+        logger.error("websocket server task died: %r", task.exception())
+
+
 async def run_headless(
     *,
     application_root: Path | str | None = None,
@@ -81,15 +87,26 @@ async def run_headless(
         # "listening" message already being on screen. Waiting for
         # serve()'s own ready_event -- set only after the real bind
         # succeeds -- makes this message trustworthy.
-        try:
-            await asyncio.wait_for(ws_ready.wait(), timeout=15)
+        ready_waiter = asyncio.ensure_future(ws_ready.wait())
+        done, _pending = await asyncio.wait(
+            {ws_task, ready_waiter}, timeout=15, return_when=asyncio.FIRST_COMPLETED,
+        )
+        if ready_waiter in done:
             print(f"WebSocket server listening on ws://{host}:{port} -- a browser may connect at any time.")
-        except asyncio.TimeoutError:
-            print(
-                f"WARNING: WebSocket server did not confirm it was listening on "
-                f"ws://{host}:{port} within 15s. Check the log above for a bind "
-                f"error (e.g. the port already being in use)."
-            )
+        else:
+            ready_waiter.cancel()
+            if ws_task in done:
+                # serve() ended before binding (e.g. port already in use): say so now.
+                exc = None if ws_task.cancelled() else ws_task.exception()
+                print(f"WARNING: WebSocket server failed to start on ws://{host}:{port}: {exc!r}")
+                logger.error("websocket server task ended during startup: %r", exc)
+            else:
+                print(
+                    f"WARNING: WebSocket server did not confirm it was listening on "
+                    f"ws://{host}:{port} within 15s. Check the log above for a bind "
+                    f"error (e.g. the port already being in use)."
+                )
+        ws_task.add_done_callback(_report_ws_exit)
     elif server_microphone_conversation_mode is not None:
         # No WebSocket requested but a server-microphone conversational
         # loop still was -- start it directly (serve() is the only

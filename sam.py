@@ -115,4 +115,10 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        exit_code = main()
+    except KeyboardInterrupt:
+        # asyncio.run() already cancelled the main task and ran its shutdown handlers;
+        # exit quietly instead of printing a traceback.
+        exit_code = 130
+    raise SystemExit(exit_code)

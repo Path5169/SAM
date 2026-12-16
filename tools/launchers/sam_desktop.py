@@ -444,13 +444,20 @@ def main() -> int:
         if orb_holder.get("orb") is not None:
             return
         try:
-            from native_orb import create_native_orb
+            from native_orb_layered import create_native_orb
 
             res = create_native_orb(ORB_PNG, api)
             if res is not None:
                 orb_holder["orb"] = res
         except Exception:
-            pass
+            try:
+                import traceback
+
+                LOG_DIR.mkdir(parents=True, exist_ok=True)
+                with (LOG_DIR / "orb.log").open("a", encoding="utf-8") as fh:
+                    fh.write("orb spawn failed:\n" + traceback.format_exc() + "\n")
+            except Exception:
+                pass
 
     win.events.shown += _spawn_native_orb
 

@@ -17,6 +17,17 @@ class SAMConfig:
     port: int = 8899
     enable_server_microphone_attention: bool = False
     speech_engine: str = "null"
+    # SAM's own Google account. Not a secret (credentials live only in the DPAPI vault).
+    # Integrations that represent SAM's identity refuse to connect to any other account.
+    sam_mailbox_address: str = "SAM18112345@gmail.com"
+
+
+def sam_mailbox_address() -> str:
+    """Return the configured address of SAM's own mailbox (lower-cased, may be empty)."""
+    raw = os.environ.get("SAM_MAILBOX_ADDRESS")
+    if raw is not None:
+        return raw.strip().lower()
+    return SAMConfig.sam_mailbox_address.strip().lower()
 
 
 def _parse_bool_env(name: str, default: bool) -> bool:
@@ -55,4 +66,5 @@ def load_config() -> SAMConfig:
         port=_parse_port_env("SAM_PORT", 8899),
         enable_server_microphone_attention=_parse_bool_env("SAM_ENABLE_SERVER_MIC_ATTENTION", False),
         speech_engine=(os.environ.get("SAM_SPEECH_ENGINE") or "null").strip() or "null",
+        sam_mailbox_address=sam_mailbox_address(),
     )

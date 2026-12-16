@@ -32,6 +32,7 @@ hiddenimports = [
     "pyperclip",
     "mss",
     "psutil",
+    "playwright.async_api",
     "qrcode",
     "PIL",
     "faster_whisper",

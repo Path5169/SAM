@@ -300,6 +300,14 @@ class IntegrationManager:
         })
 
         account_label = await asyncio.to_thread(provider.validate_credentials, credentials)
+        if provider_id == "sam_mailbox":
+            from config.sam_config import sam_mailbox_address
+            expected = sam_mailbox_address()
+            actual = str(account_label or "").strip().lower()
+            if expected and actual != expected:
+                raise PermissionError(
+                    f"SAM's mailbox must be {expected}, but the authorized account is {actual or 'unknown'}. "
+                    "Sign in with SAM's own Google account (not the owner's).")
         allowed_ids = {s.id for s in provider.requested_scopes}
         if granted_scopes is None:
             scopes = [s.id for s in provider.requested_scopes if s.required]
@@ -548,35 +556,67 @@ class IntegrationManager:
             self._mark_reauthorization_required("gmail", str(exc))
             raise
 
-    @staticmethod
-    def _gmail_action_key(operation: str, to: str, subject: str, body: str) -> str:
-        material = "\n".join((operation, to.strip().lower(), subject, body))
-        return hashlib.sha256(material.encode("utf-8")).hexdigest()
+    # A finished mail action only blocks an identical request for this long. After it, the same
+    # text is treated as a new, deliberate request (e.g. a recurring reminder) instead of being
+    # silently "replayed" as if it had just been sent.
+    _MAIL_REPLAY_WINDOW_S = 900.0
 
-    async def _gmail_mutation(self, operation: str, *, to: str, subject: str, body: str) -> dict[str, Any]:
+    @staticmethod
+    def _gmail_action_key(operation: str, to: str, subject: str, body: str, provider_id: str = "gmail") -> str:
+        parts = [operation, to.strip().lower(), subject, body]
+        if provider_id != "gmail":
+            parts.insert(0, provider_id)  # gmail keys stay identical to the pre-existing ledger
+        return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
+
+    async def _gmail_mutation(self, operation: str, *, to: str, subject: str, body: str,
+                              provider_id: str = "gmail") -> dict[str, Any]:
         if not to.strip() or not subject.strip() or not body.strip():
             return {"state": "MISSING_INFORMATION", "operation": operation,
                     "error": "recipient, subject, and body are required"}
-        key = self._gmail_action_key(operation, to, subject, body)
+        key = self._gmail_action_key(operation, to, subject, body, provider_id)
         prior = self._gmail_actions.get(key)
-        if prior and prior.get("state") in {"COMPLETED", "READBACK_VERIFIED", "PROVIDER_ACCEPTED", "UNKNOWN"}:
-            return {**prior, "idempotent_replay": True}
-        record = {"operation": operation, "state": "VALIDATING", "action_key": key,
+        if prior:
+            pstate = prior.get("state")
+            if pstate == "EXECUTING":
+                # Cancelled (tool timeout) or crashed mid-flight: the provider may have accepted it.
+                prior = {**prior, "state": "UNKNOWN",
+                         "error": prior.get("error") or "interrupted while executing; provider outcome unconfirmed"}
+                self._gmail_actions[key] = prior
+                self._save_gmail_actions()
+                pstate = "UNKNOWN"
+            fresh = (time.time() - float(prior.get("updated_at") or 0.0)) < self._MAIL_REPLAY_WINDOW_S
+            if pstate == "UNKNOWN" or (pstate in {"COMPLETED", "READBACK_VERIFIED", "PROVIDER_ACCEPTED"} and fresh):
+                return {**prior, "idempotent_replay": True}
+        record = {"operation": operation, "state": "VALIDATING", "action_key": key, "provider_id": provider_id,
                   "to": to, "subject": subject, "body_sha256": hashlib.sha256(body.encode()).hexdigest(),
                   "updated_at": time.time()}
         self._gmail_actions[key] = record
         self._save_gmail_actions()
         try:
-            provider, creds, scopes = await self._oauth_credentials_for("gmail")
-            if not isinstance(provider, GmailApiProvider):
-                raise RuntimeError("The registered Gmail provider is not a Gmail API provider.")
-            required = "gmail.compose" if operation == "draft" else "gmail.send"
-            if required not in scopes:
-                record.update(state="FAILED", error=f"{required} scope is not granted")
-                self._save_gmail_actions()
-                return dict(record)
-            # A stable Message-ID makes timeout reconciliation and duplicate prevention possible.
-            message_id = f"<sam-{key[:32]}@localhost>"
+            provider, creds, scopes = await self._oauth_credentials_for(provider_id)
+            if provider_id == "sam_mailbox":
+                if not provider._is_oauth(creds):  # type: ignore[attr-defined]
+                    raise RuntimeError(
+                        "SAM's mailbox is connected with an app password; verified drafts/sends need "
+                        "Google OAuth. Reconnect SAM's mailbox through Google sign-in.")
+                required = "sam_mail.draft" if operation == "draft" else "sam_mail.send"
+                if required not in scopes:
+                    record.update(state="FAILED", error=f"{required} scope is not granted")
+                    self._save_gmail_actions()
+                    return dict(record)
+                provider = GmailApiProvider()
+                scopes = ["gmail.compose" if operation == "draft" else "gmail.send"]
+            else:
+                if not isinstance(provider, GmailApiProvider):
+                    raise RuntimeError("The registered Gmail provider is not a Gmail API provider.")
+                required = "gmail.compose" if operation == "draft" else "gmail.send"
+                if required not in scopes:
+                    record.update(state="FAILED", error=f"{required} scope is not granted")
+                    self._save_gmail_actions()
+                    return dict(record)
+            # A per-attempt Message-ID makes timeout reconciliation possible and keeps a deliberate
+            # re-send after the replay window from being treated as a duplicate by Gmail.
+            message_id = f"<sam-{key[:24]}-{int(time.time())}@localhost>"
             record.update(state="EXECUTING", provider_message_id=message_id, updated_at=time.time())
             self._save_gmail_actions()
             if operation == "draft":
@@ -589,8 +629,19 @@ class IntegrationManager:
                 record.update(result, state="READBACK_VERIFIED", updated_at=time.time())
             record["state"] = "COMPLETED"
         except GmailReauthorizationRequired as exc:
-            self._mark_reauthorization_required("gmail", str(exc))
+            self._mark_reauthorization_required(provider_id, str(exc))
             record.update(state="FAILED", error=str(exc), updated_at=time.time())
+        except asyncio.CancelledError:
+            # The tool timeout cancels us while the worker thread may still complete the request.
+            if record.get("state") == "EXECUTING":
+                record.update(state="UNKNOWN", updated_at=time.time(),
+                              error="cancelled (tool timeout) while the provider call was in flight")
+            else:
+                record.update(state="FAILED", error="cancelled before the provider call started",
+                              updated_at=time.time())
+            self._gmail_actions[key] = record
+            self._save_gmail_actions()
+            raise
         except (TimeoutError, asyncio.TimeoutError) as exc:
             # Do not claim failure or success: the ledger is deliberately reconciliable by action key.
             record.update(state="UNKNOWN", error=f"provider timeout: {exc}", updated_at=time.time())
@@ -603,7 +654,7 @@ class IntegrationManager:
             record.update(state="FAILED", error=str(exc), updated_at=time.time())
         self._gmail_actions[key] = record
         self._save_gmail_actions()
-        self._audit(f"gmail_{operation}", "gmail", json.dumps({"state": record.get("state"), "action_key": key}))
+        self._audit(f"gmail_{operation}", provider_id, json.dumps({"state": record.get("state"), "action_key": key}))
         return dict(record)
 
     async def create_gmail_draft(self, *, to: str, subject: str, body: str) -> dict[str, Any]:
@@ -616,16 +667,19 @@ class IntegrationManager:
         record = self._gmail_actions.get(str(action_key or "").strip())
         if not record:
             return {"state": "FAILED", "error": "action key was not found in the local Gmail ledger"}
-        if record.get("state") != "UNKNOWN":
+        if record.get("state") not in {"UNKNOWN", "EXECUTING"}:
             return dict(record)
         try:
-            provider, creds, scopes = await self._oauth_credentials_for("gmail")
-            if not isinstance(provider, GmailApiProvider):
+            pid = str(record.get("provider_id") or "gmail")
+            provider, creds, scopes = await self._oauth_credentials_for(pid)
+            if pid == "sam_mailbox":
+                provider, scopes = GmailApiProvider(), ["gmail.readonly"]
+            elif not isinstance(provider, GmailApiProvider):
                 raise RuntimeError("The registered Gmail provider is not a Gmail API provider.")
             message_id = str(record.get("provider_message_id") or "")
             if not message_id:
                 return dict(record)
-            found = await asyncio.to_thread(provider.search_messages, creds, f"rfc822msgid:{message_id}",
+            found = await asyncio.to_thread(provider.search_messages, creds, f"rfc822msgid:{message_id.strip('<>')}",
                                               max_results=5, granted_scopes=scopes)
             match = next((m for m in found if m.get("id")), None)
             if match:
@@ -737,7 +791,21 @@ class IntegrationManager:
             lambda p, c, s: p.search_messages(c, query, max_results=max_results, granted_scopes=s),
         )
 
+    def _sam_mailbox_is_oauth(self) -> bool:
+        try:
+            creds = self._vault.load("sam_mailbox") or {}
+        except Exception:
+            return False
+        return bool(str(creds.get("oauth_token") or creds.get("access_token") or "").strip())
+
+    async def create_sam_mail_draft(self, *, to: str, subject: str, body: str) -> dict[str, Any]:
+        """Create a verified draft in SAM's own mailbox (Google OAuth only), through the shared ledger."""
+        return await self._gmail_mutation("draft", to=to, subject=subject, body=body, provider_id="sam_mailbox")
+
     async def send_sam_mail(self, *, to: str, subject: str, body: str) -> dict[str, Any]:
+        if self._sam_mailbox_is_oauth():
+            # Same ledger, replay window and readback verification as gmail.send; no duplicate sends.
+            return await self._gmail_mutation("send", to=to, subject=subject, body=body, provider_id="sam_mailbox")
         return await self._run_google_op(
             "sam_mailbox",
             "sam_mail_send",
@@ -770,8 +838,21 @@ class IntegrationManager:
             wait_for_oauth_callback,
         )
 
+        prev_server = getattr(self, "_active_oauth_server", None)
+        if prev_server is not None:
+            try:
+                prev_server.server_close()
+            except Exception:
+                pass
+            self._active_oauth_server = None
+        prev_task = getattr(self, "_active_oauth_task", None)
+        if prev_task is not None and not prev_task.done():
+            prev_task.cancel()
+            self._active_oauth_task = None
+
         state = secrets.token_urlsafe(24)
         server, redirect_uri, cb_result = start_loopback_callback_server(state)
+        self._active_oauth_server = server
         try:
             session = await asyncio.to_thread(prepare_oauth_session, provider_id, config, redirect_uri, state)
         except Exception:
@@ -820,6 +901,7 @@ class IntegrationManager:
             )
 
         task = asyncio.create_task(_complete(), name=f"oauth-complete-{provider_id}")
+        self._active_oauth_task = task
         return {
             "provider_id": provider_id,
             "auth_url": session.auth_url,

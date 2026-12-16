@@ -151,28 +151,33 @@ def open_app(app_name: str, *, args: list[str] | None = None) -> WindowsActionRe
         audit_windows_action("open_app", params={"app": app_name}, success=False, error=res.error)
         return res
     try:
-        if target.endswith(":") or target.lower().endswith(".lnk"):
+        from .launch_verify import verify_app_launch, visible_window_handles
+
+        before = visible_window_handles()
+        started_at = time.time()
+        method = "startfile" if (target.endswith(":") or target.lower().endswith(".lnk")) else "popen"
+        pid = None
+        if method == "startfile":
             os.startfile(target)  # noqa: S606
-            audit_windows_action("open_app", params={"app": app_name, "target": target}, success=True, verified=True)
-            return WindowsActionResult(
-                success=True, action="open_app", verified=True,
-                data={"app": app_name, "target": target, "method": "startfile"},
-                duration_ms=(time.monotonic() - t0) * 1000.0,
+        else:
+            proc = subprocess.Popen(
+                [target, *(args or [])],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                stdin=subprocess.DEVNULL,
+                creationflags=getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
             )
-        cmd = [target, *(args or [])]
-        proc = subprocess.Popen(
-            cmd,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            stdin=subprocess.DEVNULL,
-            creationflags=getattr(subprocess, "DETACHED_PROCESS", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
-        )
-        time.sleep(0.15)
-        alive = proc.poll() is None or proc.pid > 0
-        audit_windows_action("open_app", params={"app": app_name, "target": target, "pid": proc.pid}, success=True, verified=alive)
+            pid = proc.pid
+        evidence = verify_app_launch(target, started_at=started_at, before_windows=before)
+        verified = bool(evidence.get("verified"))
+        err = None if verified else (
+            f"Launch of '{app_name}' was requested but not confirmed: {evidence.get('detail')}. "
+            "It may be slow to start or blocked; check before retrying.")
+        audit_windows_action("open_app", params={"app": app_name, "target": target, "pid": pid},
+                             success=verified, verified=verified, error=err)
         return WindowsActionResult(
-            success=True, action="open_app", verified=alive,
-            data={"app": app_name, "target": target, "pid": proc.pid, "method": "popen"},
+            success=verified, action="open_app", verified=verified, error=err,
+            data={"app": app_name, "target": target, "pid": pid, "method": method, "evidence": evidence},
             duration_ms=(time.monotonic() - t0) * 1000.0,
         )
     except Exception as exc:

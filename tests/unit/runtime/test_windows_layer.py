@@ -85,7 +85,7 @@ async def test_desktop_and_system_tools_register_unified_windows_tools():
     reg = ToolRegistry()
     sys_names = register_system_tools(reg)
     desk_count = register_desktop_tools(reg)
-    assert desk_count == 22
+    assert desk_count == 23
     assert len(sys_names) == 14
     for expected in (
         "desktop.position_window",

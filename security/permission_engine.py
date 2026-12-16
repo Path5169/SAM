@@ -429,6 +429,10 @@ class PermissionEngine:
     def grant_session_approval(self, tool_name: str) -> None:
         self.approved_for_session.add(tool_name)
 
+    def revoke_session_approvals(self) -> None:
+        """Clear only session-scoped grants ("always allow"); task grants are kept."""
+        self.approved_for_session.clear()
+
     def revoke_approvals(self) -> None:
         self.approved_for_session.clear()
         self.task_approved_tools.clear()

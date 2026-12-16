@@ -119,12 +119,17 @@ export const IntegrationsCenter: React.FC<Props> = ({
         setJsonError('Could not find "client_id" in JSON. Download a Desktop OAuth client JSON from Google Cloud Console.');
         return;
       }
+      const cid = String(block.client_id || '');
+      const csec = String(block.client_secret || '');
       setOauthValues((prev) => ({
         ...prev,
-        client_id: String(block.client_id || ''),
-        client_secret: String(block.client_secret || ''),
+        client_id: cid,
+        client_secret: csec,
         credentials_json: rawText,
       }));
+      try {
+        if (csec) window.localStorage.setItem('sam_google_oauth_client_secret', csec);
+      } catch {}
       setJsonNotice('Loaded Google OAuth2 Client ID & Secret from credentials.json.');
       setJsonImportOpen(false);
     } catch {
@@ -195,6 +200,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
               type="button"
               className="cmd-btn primary"
               style={{ whiteSpace: 'nowrap' }}
+              disabled={oauthPending?.provider_id === 'google_workspace'}
               onClick={() => {
                 if (!savedGoogleClientId) {
                   setShowGoogleSetup(true);
@@ -212,7 +218,11 @@ export const IntegrationsCenter: React.FC<Props> = ({
               }}
             >
               <Globe size={14} aria-hidden="true" />
-              {googleConnectedCount === 4 ? 'Reconnect Google' : 'Continue with Google'}
+              {oauthPending?.provider_id === 'google_workspace'
+                ? 'Waiting for Google…'
+                : googleConnectedCount === 4
+                ? 'Reconnect Google'
+                : 'Continue with Google'}
             </button>
           </div>
         </div>
@@ -236,6 +246,11 @@ export const IntegrationsCenter: React.FC<Props> = ({
               }}
               style={{ width: '240px', padding: '7px 10px', borderRadius: '8px', background: 'var(--surface-2)', border: '1px solid var(--hairline)', color: 'var(--text)' }}
             />
+            <label className="cmd-btn" style={{ cursor: 'pointer', whiteSpace: 'nowrap' }} title="Import client_secret_*.json from Google Cloud Console">
+              <FileJson size={13} aria-hidden="true" />
+              Import JSON
+              <input type="file" accept=".json,application/json" hidden onChange={handleJsonFileUpload} />
+            </label>
           </div>
         )}
       </div>
@@ -386,7 +401,7 @@ export const IntegrationsCenter: React.FC<Props> = ({
                         </span>
                       </div>
 
-                      {selected.id === 'google_calendar' || selected.id === 'gmail' ? (
+                      {selected.id === 'google_calendar' || selected.id === 'gmail' || selected.id === 'sam_mailbox' ? (
                         <>
                           <div className="preset-bar">
                             <button

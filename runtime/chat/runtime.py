@@ -359,6 +359,8 @@ class ChatRuntime:
                 policy = getattr(registry, "_execution_policy", None)
                 if policy is not None:
                     policy.reset_session_approval()
+                if self.permission_engine is not None:
+                    self.permission_engine.revoke_approvals()
 
             output = await self._handle_runtime_command(input_event)
             reply_text = output.text if (output and output.text) else "Command executed."
@@ -1039,6 +1041,11 @@ class ChatRuntime:
                         for item in im.list_integrations():
                             label = item.get("name") or item.get("id") or ""
                             if item.get("connected"):
+                                acct = str(item.get("account_label") or "").strip()
+                                if item.get("id") == "sam_mailbox" and acct:
+                                    label = f"{label} - SAM's OWN mailbox <{acct}> (sam_mail.* tools)"
+                                elif item.get("id") == "gmail" and acct:
+                                    label = f"{label} <{acct}> (gmail.* tools)"
                                 connected_ints.append(label)
                             else:
                                 disconnected_ints.append(label)

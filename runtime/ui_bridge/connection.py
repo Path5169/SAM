@@ -1449,6 +1449,10 @@ class ConnectionHandler:
             else:
                 policy.reset_session_approval()
                 policy.max_autonomous_risk = "reversible"
+        if raw_mode != "turbo" and pe is not None and hasattr(pe, "revoke_session_approvals"):
+            # PermissionEngine is the live authorizer; downgrading the mode must
+            # also drop "always allow" grants made under a looser mode.
+            pe.revoke_session_approvals()
         await self._send(server_message("autonomy_mode", {"mode": raw_mode}))
         await self._send(server_message("notice", {"summary": f"Autonomy mode switched to {raw_mode.upper()}"}))
 

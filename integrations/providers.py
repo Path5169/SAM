@@ -1123,6 +1123,7 @@ class SamMailboxProvider(IntegrationProvider):
     requested_scopes = (
         ScopeSpec("sam_mail.read", "Read SAM's Inbox", "Read messages sent to SAM's own email address.", required=True),
         ScopeSpec("sam_mail.send", "Send as SAM", "Send emails from SAM's own email address.", required=True),
+        ScopeSpec("sam_mail.draft", "Draft as SAM", "Create verified drafts in SAM's own mailbox (needs Google OAuth).", required=True),
     )
     auth_fields = (
         AuthFieldSpec("email_address", "SAM Email Address", required=False, placeholder="sam-assistant@gmail.com"),
@@ -1219,8 +1220,52 @@ class SamMailboxProvider(IntegrationProvider):
         msg["From"] = addr
         msg["To"] = to
         msg["Subject"] = subject
+        msg_id = email.utils.make_msgid(domain=(addr.split("@")[-1] or "sam.local"))
+        msg["Message-ID"] = msg_id
+        msg["Date"] = email.utils.formatdate(localtime=False, usegmt=True)
         msg.set_content(body)
         with smtplib.SMTP_SSL(smtp_host, smtp_port, timeout=15) as smtp:
             smtp.login(addr, pwd)
             smtp.send_message(msg)
-        return {"from": addr, "to": to, "subject": subject, "verified": True}
+        # SMTP acceptance is not delivery proof. Only claim verification after the
+        # message is actually found in the account's Sent folder.
+        imap_host = str(credentials.get("imap_host") or "imap.gmail.com").strip()
+        verified = self._verify_sent_via_imap(imap_host, addr, pwd, msg_id)
+        return {
+            "from": addr, "to": to, "subject": subject, "message_id": msg_id,
+            "verified": verified,
+            "state": "READBACK_VERIFIED" if verified else "PROVIDER_ACCEPTED",
+            "verification": "imap_sent_folder" if verified else "smtp_accepted_not_verified",
+        }
+
+    @staticmethod
+    def _verify_sent_via_imap(host: str, addr: str, pwd: str, msg_id: str, *, attempts: int = 3) -> bool:
+        """Look for ``msg_id`` in the Sent folder over IMAP. Returns False when it cannot be confirmed."""
+        for attempt in range(attempts):
+            try:
+                with imaplib.IMAP4_SSL(host, 993, timeout=12) as imap:
+                    imap.login(addr, pwd)
+                    folders = ["[Gmail]/Sent Mail"]
+                    try:
+                        status, listing = imap.list()
+                        if status == "OK":
+                            for raw in listing or []:
+                                line = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else str(raw)
+                                if "\\Sent" in line:
+                                    name = line.rsplit(' "/" ', 1)[-1].strip().strip('"')
+                                    if name:
+                                        folders.insert(0, name)
+                    except Exception:
+                        pass
+                    for folder in folders:
+                        status, _ = imap.select(f'"{folder}"', readonly=True)
+                        if status != "OK":
+                            continue
+                        status, data = imap.search(None, "HEADER", "Message-ID", f'"{msg_id}"')
+                        if status == "OK" and data and data[0].split():
+                            return True
+            except Exception:
+                pass
+            if attempt < attempts - 1:
+                time.sleep(1.5)
+        return False

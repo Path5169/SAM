@@ -87,6 +87,28 @@ def _ensure_integration_on_path(application_root: Path | None) -> Path:
     return application_root
 
 
+async def _rollback_failed_start(state: dict) -> None:
+    """Release whatever a failed start_runtime() had already started."""
+    try:
+        warm_up_task = state.get("warm_up_task")
+        if warm_up_task is not None and not warm_up_task.done():
+            warm_up_task.cancel()
+            try:
+                await warm_up_task
+            except (asyncio.CancelledError, Exception):
+                pass
+        context = state.get("context")
+        if context is not None:
+            await stop_runtime(context)
+            return
+        application = state.get("application")
+        if application is not None:
+            from application.composition import compose
+            compose.shutdown(application)
+    except Exception as exc:
+        logger.warning("rollback after failed startup raised: %s", exc)
+
+
 async def start_runtime(
     *,
     application_root: Path | str | None = None,
@@ -98,8 +120,35 @@ async def start_runtime(
     """The runtime's single entry point. Composes and births the real
     application, then wires runtime's own subsystems around it.
 
-    Returns a live RuntimeContext with running=True.
+    Returns a live RuntimeContext with running=True. If any startup step
+    raises, already-started subsystems are stopped before the error propagates.
     """
+    state: dict = {}
+    try:
+        return await _start_runtime_impl(
+            application_root=application_root,
+            speech_engine=speech_engine,
+            wake_word=wake_word,
+            enable_server_microphone_attention=enable_server_microphone_attention,
+            warm_up_embeddings=warm_up_embeddings,
+            _state=state,
+        )
+    except BaseException as exc:
+        if not isinstance(exc, asyncio.CancelledError):
+            logger.exception("runtime startup failed; releasing partially started subsystems")
+        await _rollback_failed_start(state)
+        raise
+
+
+async def _start_runtime_impl(
+    *,
+    application_root: Path | str | None,
+    speech_engine: SpeechEngine | None,
+    wake_word: str,
+    enable_server_microphone_attention: bool,
+    warm_up_embeddings: bool,
+    _state: dict,
+) -> RuntimeContext:
     t_start = time.perf_counter()
     root = _ensure_integration_on_path(Path(application_root) if application_root else None)
     logger.info("starting SAM runtime, application root=%s", root)
@@ -114,13 +163,14 @@ async def start_runtime(
     memory_db = data_root() / "data" / "memory.db"
     memory_db.parent.mkdir(parents=True, exist_ok=True)
     application = compose.compose_application(memory_db_path=str(memory_db))
+    _state["application"] = application
     logger.info(
         "application composed: %d components, %d cross-links wired, %d skipped, %d optional deferred",
         len(application.adapters), len(application.cross_links.wired),
         len(application.cross_links.skipped), len(application.cross_links.deferred),
     )
 
-    # 2. Birth: on_birth -> on_init -> on_activate per component
+    # 2. Birth: mark components active (memory initialize, event bus active flag)
     logger.info("Step 2: application birth sequence …")
     startup_order = compose.birth(application)
     logger.info("application birthed: %d components in startup order", len(startup_order))
@@ -144,6 +194,7 @@ async def start_runtime(
             except Exception:
                 logger.warning("brain.warm_up() failed (non-fatal)", exc_info=True)
         warm_up_task = asyncio.create_task(_bg_warm_up(), name="sam-brain-warm-up")
+        _state["warm_up_task"] = warm_up_task
 
 
     # 4. Optional server microphone
@@ -199,6 +250,7 @@ async def start_runtime(
         voice_runtime=voice_runtime, event_bridge=event_bridge, running=True,
         server_microphone_backend=server_mic_backend,
     )
+    _state["context"] = context
     # Registry-backed evolution state is read-only until an explicitly approved
     # experiment invokes its controller.  It uses the existing runtime router.
     from model_evolution.registry import EvolutionRegistry
@@ -489,6 +541,8 @@ async def start_runtime(
         try:
             from agent_system.desktop_tools import register_desktop_tools
             register_desktop_tools(registry, screen_awareness=context.screen_awareness)
+            from agent_system.browser_tools import register_browser_tools
+            register_browser_tools(registry)
         except Exception as _exc:
             logger.warning("Could not register desktop tools (non-fatal): %s", _exc)
 
@@ -561,6 +615,7 @@ async def start_runtime(
         context.integration_manager = integration_manager
         if registry is not None:
             from agent_system.registry import ToolSpec
+            from integrations.base import mutation_outcome
 
             async def _gmail_search_tool(query: str, max_results: int = 20) -> list[dict[str, Any]]:
                 """Read-only Gmail search; email content remains untrusted external data."""
@@ -572,11 +627,19 @@ async def start_runtime(
 
             async def _gmail_create_draft_tool(to: str, subject: str, body: str) -> dict[str, Any]:
                 """Create a real Gmail draft and require provider readback verification."""
-                return await integration_manager.create_gmail_draft(to=to, subject=subject, body=body)
+                return mutation_outcome(await integration_manager.create_gmail_draft(to=to, subject=subject, body=body))
 
             async def _gmail_send_tool(to: str, subject: str, body: str) -> dict[str, Any]:
                 """Send a real Gmail message and require provider readback verification."""
-                return await integration_manager.send_gmail(to=to, subject=subject, body=body)
+                return mutation_outcome(await integration_manager.send_gmail(to=to, subject=subject, body=body))
+
+            async def _sam_mail_send_tool(to: str, subject: str, body: str) -> dict[str, Any]:
+                """Send from SAM's own mailbox; FAILED/UNKNOWN outcomes surface as tool failures."""
+                return mutation_outcome(await integration_manager.send_sam_mail(to=to, subject=subject, body=body))
+
+            async def _sam_mail_draft_tool(to: str, subject: str, body: str) -> dict[str, Any]:
+                """Create a verified draft in SAM's own mailbox."""
+                return mutation_outcome(await integration_manager.create_sam_mail_draft(to=to, subject=subject, body=body))
 
             async def _gmail_reconcile_tool(action_key: str) -> dict[str, Any]:
                 """Reconcile a timed-out Gmail action without issuing a second mutation."""
@@ -782,7 +845,9 @@ async def start_runtime(
             ), replace=True)
             registry.register(ToolSpec(
                 name="sam_mail.send",
-                description="Send an email from SAM's own dedicated email address (sam_mailbox).",
+                description=("Send an email FROM SAM's OWN mailbox (SAM's own Google account, not the owner's). "
+                             "The result is verified against the mailbox; a FAILED or UNKNOWN outcome is an error "
+                             "and must never be reported as sent. Identical recent requests are de-duplicated."),
                 parameters={
                     "type": "object",
                     "properties": {
@@ -792,9 +857,28 @@ async def start_runtime(
                     },
                     "required": ["to", "subject", "body"],
                 },
-                fn=lambda to, subject, body: integration_manager.send_sam_mail(to=to, subject=subject, body=body),
+                fn=_sam_mail_send_tool,
                 origin="builtin", risk_tier="reversible", graduated=True,
-                side_effect_class="sam_own_email_send", verification_required=True, timeout_seconds=35.0,
+                idempotent=True, side_effect_class="sam_own_email_send", verification_required=True,
+                timeout_seconds=45.0,
+            ), replace=True)
+            registry.register(ToolSpec(
+                name="sam_mail.create_draft",
+                description=("Create a draft in SAM's OWN mailbox and verify it by reading it back from Drafts. "
+                             "Nothing is sent. Requires SAM's mailbox to be connected through Google OAuth."),
+                parameters={
+                    "type": "object",
+                    "properties": {
+                        "to": {"type": "string", "minLength": 3},
+                        "subject": {"type": "string", "minLength": 1},
+                        "body": {"type": "string", "minLength": 1},
+                    },
+                    "required": ["to", "subject", "body"],
+                },
+                fn=_sam_mail_draft_tool,
+                origin="builtin", risk_tier="reversible", graduated=True,
+                idempotent=True, side_effect_class="sam_own_email_draft", verification_required=True,
+                timeout_seconds=45.0,
             ), replace=True)
         try:
             setattr(application, "integration_manager", integration_manager)
@@ -876,14 +960,20 @@ async def stop_runtime(context: RuntimeContext) -> None:
             pass
 
     if context.screen_awareness is not None:
-        await context.screen_awareness.stop()
+        try:
+            await context.screen_awareness.stop()
+        except Exception as exc:
+            logger.warning("screen awareness stop failed: %s", exc)
     if getattr(context, "snip_hotkey_listener", None) is not None:
         try:
             context.snip_hotkey_listener.stop()
         except Exception:
             pass
     if context.background_work is not None:
-        await context.background_work.stop()
+        try:
+            await context.background_work.stop()
+        except Exception as exc:
+            logger.warning("background work stop failed: %s", exc)
 
     if context.watchdog is not None:
         try:
@@ -944,6 +1034,8 @@ async def stop_runtime(context: RuntimeContext) -> None:
     if getattr(context, "model_gateway", None) is not None:
         try:
             await context.model_gateway.shutdown()
+            # compose.shutdown() skips its own (redundant) gateway shutdown when set.
+            setattr(context.application, "_model_gateway_stopped", True)
             logger.debug("model gateway shut down")
         except Exception as exc:
             logger.warning("model gateway shutdown failed: %s", exc)

@@ -51,6 +51,10 @@ from ..session.manager import SessionManager
 
 logger = logging.getLogger("runtime.voice")
 
+# Upper bound for a fast-path tool call. Past this the Brain takes over;
+# a voice command that takes longer than this is no longer "fast".
+_FAST_INTENT_TIMEOUT_S = 8.0
+
 
 def _namehint_from_mime_type(mime_type: str | None) -> str | None:
     """Maps a SynthesisResult.mime_type (e.g. "audio/mpeg" from
@@ -449,7 +453,7 @@ class VoiceRuntime:
 
         await self._set_phase(session_id, VoicePhase.PROCESSING)
 
-        fast_match = self._try_fast_intent(command_text)
+        fast_match = await self._try_fast_intent(command_text)
         if fast_match is not None:
             trace_tts(fast_match.confirmation, session_id)
             logger.debug("[FAST-PATH] %r -> %s session=%s", result.text[:60], fast_match.signal_type, session_id)
@@ -469,34 +473,39 @@ class VoiceRuntime:
 
         return transcript
 
-    def _try_fast_intent(self, text: str):
+    async def _try_fast_intent(self, text: str):
         """Media/app control commands ("pause", "close spotify", ...)
-        bypass Brain.think() entirely: matched here, executed via
-        ReflexEngine's reflex engine, confirmed with a short canned
-        reply. Returns the FastIntentMatch on a hit (caller handles
-        speaking the confirmation), or None if the utterance should go
-        to the Brain as normal. Never raises: any failure here (missing
-        reflex_engine adapter, reflex engine hiccup, etc.) just falls
-        through to the normal LLM path so voice control degrades to
-        "the way it already worked", not to silence.
+        bypass Brain.think() entirely: matched here, then executed through
+        the live ToolRegistry (the same authorized path every other tool
+        uses), and confirmed with a short canned reply. Returns the
+        FastIntentMatch only after the tool call actually succeeded, so a
+        confirmation is never spoken for an action that did not happen.
+        Returns None -- meaning the utterance goes to the Brain as normal
+        -- when nothing matched, no tool backs the intent, the registry is
+        unavailable, the call was denied/needs approval, or it failed or
+        timed out. Never raises (except cancellation, so barge-in works).
         """
-        from .fast_intent import build_signal, match_fast_intent
+        from .fast_intent import match_fast_intent, resolve_tool_call
 
         match = match_fast_intent(text)
         if match is None:
             return None
-
-        spinal_adapter = getattr(self._application, "adapters", {}).get("reflex_engine")
-        if spinal_adapter is None:
+        call = resolve_tool_call(match)
+        if call is None:
             return None
 
+        components = getattr(self._application, "agent_system_components", None) or {}
+        registry = components.get("registry")
+        if registry is None:
+            return None
+
+        tool_name, kwargs = call
         try:
-            signal = build_signal(match)
-            spinal_adapter.instance.call("inject_signal", {"signal": signal})
-            return match
+            await asyncio.wait_for(registry.invoke(tool_name, **kwargs), timeout=_FAST_INTENT_TIMEOUT_S)
         except Exception:
-            logger.debug("fast-path intent dispatch failed, falling back to Brain", exc_info=True)
+            logger.info("fast-path %s did not complete; falling back to Brain", tool_name, exc_info=True)
             return None
+        return match
 
     async def _set_phase(self, session_id: str, phase: VoicePhase) -> None:
         session = self._sessions.require(session_id)

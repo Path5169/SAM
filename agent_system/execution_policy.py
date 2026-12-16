@@ -50,6 +50,9 @@ class ExecutionPolicy:
         self.max_autonomous_risk = max_autonomous_risk
         self.denied_tools: set[str] = set(denied_tools or ())
         self.approved_tools: set[str] = set(approved_tools or ())
+        # Session-scoped grants are kept apart from ``approved_tools`` (explicit,
+        # persistent approvals) so reset_session_approval() cannot wipe those.
+        self._session_approved: set[str] = set()
         self._session_allow_all = False
 
     def approve(self, tool_name: str) -> None:
@@ -62,7 +65,16 @@ class ExecutionPolicy:
         if tool_name is None or tool_name == "*":
             self._session_allow_all = True
         else:
-            self.approved_tools.add(tool_name)
+            self._session_approved.add(tool_name)
+
+    def reset_session_approval(self) -> None:
+        """Drop every session-scoped grant (allow-all and per-tool).
+
+        Callers: the ``/permissions reset`` command and the autonomy-mode switch
+        in the UI bridge. Persistent ``approved_tools`` are left untouched.
+        """
+        self._session_allow_all = False
+        self._session_approved.clear()
 
     def allow_for_task(self, tool_name: str) -> Token:
         current = set(_ctx_task_approvals.get())
@@ -82,6 +94,7 @@ class ExecutionPolicy:
         if (
             self._session_allow_all
             or name in self.approved_tools
+            or name in self._session_approved
             or name in task_approved
             or "*" in task_approved
         ):

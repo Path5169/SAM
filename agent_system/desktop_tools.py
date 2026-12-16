@@ -188,24 +188,69 @@ def register_desktop_tools(registry: Any, *, screen_awareness: Any = None) -> in
         return await asyncio.to_thread(_scroll_sync, amount, x, y)
 
     def _open_app_sync(app: str) -> str:
-        target = _resolve_app_target(app)
-        if target is None:
-            return f"Could not find application '{app}'."
-        if target.startswith("ms-") or target.lower().endswith(".lnk"):
-            os.startfile(target)  # type: ignore[attr-defined]
-            return f"Launched '{app}' ({target})."
-        subprocess.Popen([target], close_fds=True)
-        return f"Launched '{app}' ({target})."
+        from runtime.windows.apps_and_processes import open_app
+
+        # Aliases are resolved here; the Windows layer launches and verifies.
+        res = open_app(_resolve_app_target(app) or app)
+        if not res.success:
+            raise RuntimeError(res.error or f"Launch of '{app}' was not confirmed.")
+        return f"Launched '{app}' (verified: {res.data['evidence']['evidence']})."
 
     async def _tool_open_app(app: str) -> str:
         return await asyncio.to_thread(_open_app_sync, app)
+
+    def _close_app_sync(app: str) -> str:
+        import time
+
+        import psutil
+        import win32con
+        import win32gui
+        import win32process
+
+        stem = Path(_resolve_app_target(app) or app).stem.lower()
+        # Closing Explorer's desktop window opens the Windows shutdown dialog.
+        if stem in {"explorer", "sam"}:
+            raise RuntimeError(f"Refusing to close '{app}'.")
+
+        def _windows() -> list[int]:
+            found: list[int] = []
+
+            def _cb(hwnd: int, _extra: Any) -> None:
+                if not (win32gui.IsWindowVisible(hwnd) and win32gui.GetWindowText(hwnd)):
+                    return
+                try:
+                    pid = win32process.GetWindowThreadProcessId(hwnd)[1]
+                    if Path(psutil.Process(pid).name()).stem.lower() == stem:
+                        found.append(hwnd)
+                except psutil.Error:
+                    pass
+
+            win32gui.EnumWindows(_cb, None)
+            return found
+
+        targets = _windows()
+        if not targets:
+            raise RuntimeError(f"No open window found for '{app}'.")
+        for hwnd in targets:
+            win32gui.PostMessage(hwnd, win32con.WM_CLOSE, 0, 0)
+        deadline = time.monotonic() + 5.0
+        while _windows():
+            if time.monotonic() >= deadline:
+                raise RuntimeError(f"'{app}' is still open; it may be asking to save. Not force-closed.")
+            time.sleep(0.25)
+        return f"Closed '{app}' ({len(targets)} window(s), verified)."
+
+    async def _tool_close_app(app: str) -> str:
+        return await asyncio.to_thread(_close_app_sync, app)
 
     async def _tool_open_url(url: str) -> str:
         clean = str(url).strip()
         if not clean.startswith(("http://", "https://")):
             clean = "https://" + clean
         opened = await asyncio.to_thread(webbrowser.open, clean, 2)
-        return f"Opened {clean} in browser." if opened else f"Requested browser open for {clean}."
+        if not opened:
+            raise RuntimeError(f"The system did not accept the request to open {clean}.")
+        return f"Asked the default browser to open {clean}; page load not verified (use browser.open for that)."
 
     async def _tool_see_screen(question: str = "What is currently visible on the screen?") -> str:
         if screen_awareness is None:
@@ -592,6 +637,19 @@ def register_desktop_tools(registry: Any, *, screen_awareness: Any = None) -> in
                 "required": ["app"],
             },
             fn=_tool_open_app,
+            origin="builtin",
+            risk_tier="write",
+            graduated=True,
+        ),
+        ToolSpec(
+            name="desktop.close_app",
+            description="Close an application's windows by app name (e.g. 'notepad', 'chrome'). Never force-kills.",
+            parameters={
+                "type": "object",
+                "properties": {"app": {"type": "string"}},
+                "required": ["app"],
+            },
+            fn=_tool_close_app,
             origin="builtin",
             risk_tier="write",
             graduated=True,

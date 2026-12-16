@@ -76,6 +76,36 @@ class IntegrationRecord:
         return asdict(self)
 
 
+# Ledger states in which a mail mutation really happened at the provider.
+MUTATION_OK_STATES = frozenset({"COMPLETED", "READBACK_VERIFIED", "PROVIDER_ACCEPTED"})
+
+
+def mutation_outcome(result: dict[str, Any]) -> dict[str, Any]:
+    """Make a mail-mutation result honest for the tool registry.
+
+    ``ToolRegistry.invoke`` treats a returned dict as success unless it carries
+    ``success: False``. Ledger results use ``state`` instead, so a FAILED,
+    MISSING_INFORMATION or UNKNOWN action used to be recorded as a successful
+    tool call. This adds an explicit ``success`` flag (and an ``error`` for the
+    registry to raise) without changing any other field.
+    """
+    out = dict(result)
+    state = str(out.get("state") or "").upper()
+    if state in MUTATION_OK_STATES:
+        out["success"] = True
+        return out
+    key = str(out.get("action_key") or "")
+    if state in {"UNKNOWN", "EXECUTING"}:
+        out["error"] = (
+            f"Outcome UNKNOWN: the provider did not confirm this action ({out.get('error') or 'no readback'}). "
+            f"Do NOT retry or report it as sent. Call gmail.reconcile with action_key={key} to check."
+        )
+    else:
+        out["error"] = str(out.get("error") or f"Mail action ended in state {state or 'UNSPECIFIED'}.")
+    out["success"] = False
+    return out
+
+
 class IntegrationProvider(ABC):
     """Abstract base for all SAM external/local service integrations."""
 
