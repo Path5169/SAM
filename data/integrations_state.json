@@ -99,7 +99,7 @@
       "storage.metadata.read"
     ],
     "sync_interval_seconds": 60,
-    "last_sync_at": 1797417401.5659187,
+    "last_sync_at": 1797422310.8363419,
     "last_error": null,
     "account_label": "C:\\Users\\PARTH\\Desktop",
     "items_count": 8,
@@ -114,7 +114,7 @@
       "browser.history.read"
     ],
     "sync_interval_seconds": 240,
-    "last_sync_at": 1797417401.625502,
+    "last_sync_at": 1797422310.865365,
     "last_error": null,
     "account_label": "Default",
     "items_count": 8,
