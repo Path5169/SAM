@@ -32,6 +32,10 @@ dist/
 data/logs/
 *.log
 
+# Runtime data: databases, keys, OAuth tokens and session state.
+# This folder must never be committed or pushed.
+data/
+
 # Image generation
 experiments/image_generation/.venv/
 experiments/image_generation/checkpoints/
@@ -45,3 +49,6 @@ experiments/language_model_finetuning/checkpoints/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Executables
+*.exe
