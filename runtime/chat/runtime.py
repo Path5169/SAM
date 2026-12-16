@@ -1002,9 +1002,11 @@ class ChatRuntime:
         try:
             self._sync_live_self_model(brain)
             prompt_text = input_event.raw
+            project_id = None
             if self.classify_conversational_intent(prompt_text) == "project_continuation" and self.memory_manager is not None:
                 proj = self.memory_manager.resolve_project_continuation()
                 if proj is not None:
+                    project_id = proj.get("project_id")
                     self.memory_manager.set_focus(f"Continuing project {proj.get('name', proj.get('project_id'))}")
                     issues = ", ".join(proj.get("issues") or []) or "none recorded"
                     features = ", ".join(proj.get("features") or []) or "none recorded"
@@ -1013,7 +1015,15 @@ class ChatRuntime:
                         f"Status: {proj.get('status')} | Features: {features} | Open issues: {issues}]\n"
                         f"{prompt_text}"
                     )
-            return await brain.think(prompt_text, role="user")
+            try:
+                from agent_system.registry import invocation_scope
+                from security.permission_engine import DataTrustLevel
+                scope = invocation_scope(project_id=project_id, trust_level=DataTrustLevel.USER)
+            except Exception:
+                from contextlib import nullcontext
+                scope = nullcontext()
+            with scope:
+                return await brain.think(prompt_text, role="user")
         finally:
             screen_tool_allowed.reset(screen_token)
             reset_progress_callback(progress_token)

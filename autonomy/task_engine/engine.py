@@ -4,6 +4,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+from contextlib import contextmanager
 from typing import Any, Callable
 
 from .models import (
@@ -17,8 +18,12 @@ from .sqlite_store import SQLiteTaskStore
 from .verifier import IndependentVerifier
 
 try:
-    from agent_system.registry import classify_tool_result, result_has_proof
+    from agent_system.registry import classify_tool_result, invocation_scope, result_has_proof
 except Exception:  # pragma: no cover - registry is optional in isolated tests
+    @contextmanager
+    def invocation_scope(**_kwargs: Any):
+        yield
+
     def classify_tool_result(result: Any) -> tuple[bool, str]:
         if isinstance(result, dict):
             if result.get("success") is False:
@@ -271,7 +276,8 @@ class TaskEngine:
                     action_type = step.get("action_type") or ("tool" if tool_name else "unknown")
                     if action_type == "tool" and tool_name:
                         try:
-                            res = await _call_tool(tool_name, params)
+                            with invocation_scope(task_id=task.task_id):
+                                res = await _call_tool(tool_name, params)
                         except Exception as step_exc:
                             if step_exc.__class__.__name__ == "ApprovalRequired":
                                 raise
@@ -282,7 +288,8 @@ class TaskEngine:
                                 if isinstance(replanned, dict) and (replanned.get("tool") or replanned.get("target")):
                                     retry_tool = replanned.get("tool") or replanned.get("target")
                                     retry_params = replanned.get("args") or replanned.get("parameters") or replanned.get("params") or {}
-                                    res = await _call_tool(str(retry_tool), dict(retry_params))
+                                    with invocation_scope(task_id=task.task_id):
+                                        res = await _call_tool(str(retry_tool), dict(retry_params))
                                     tool_name = str(retry_tool)
                                 else:
                                     raise

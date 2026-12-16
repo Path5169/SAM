@@ -144,3 +144,10 @@ A tool that returns `{"status": "failed", "error": "SMTP auth rejected"}` (no `s
 - Quarantine: 104 collection-error test files plus the 4 failing brain-router test files were moved to `tests/_orphans/` (not deleted). `tests/_orphans/conftest.py` makes pytest ignore the tree. `pytest --collect-only -q` now collects with 0 errors.
 - Code changes: argument-bound session approvals (`security/permission_engine.py`, `runtime/chat/runtime.py`), `params_hash` wired into the authorizer (`agent_system/registry.py`), dangerous-command-first classification and multi-path checks, sync tools in `asyncio.to_thread`, honest evidence via `classify_tool_result()` and `verification_required` proof checks (`autonomy/task_engine/engine.py`), `TaskEngine.shutdown()` called from `stop_runtime()`, relaxed gateway fallback and queue timeout, topology push channel, cognitive-map heartbeat, duplicate topology poll removed.
 - New test file: `tests/unit/autonomy/test_task_engine_evidence_honesty.py`.
+
+## 2026-12-16 - Chunk 7: remaining items
+- BUG-009: removed the dead `application.llm_router` bridge block in `runtime/orchestrator/bootstrap.py` (`ApplicationComposition` has no `llm_router` field and no `LLMRouter` class exists).
+- BUG-014: added `invocation_scope()` context in `agent_system/registry.py`. `ToolRegistry.invoke()` now passes `project_id`, `trust_level`, `task_id` and `params_hash` to the authorizer when it accepts them. TaskEngine sets `task_id` for each tool step; chat sets `project_id` on project continuation and `trust_level=USER`.
+- Tests added for BUG-005/006/007/009/010/014/015 in `tests/unit/runtime/test_startup_shutdown_health.py`. 73 passed together with the autonomy evidence and security suites.
+- Leads L1-L4 closed: `core/reflex_engine/` has only stale `.pyc` files; `core/*` and `adapters` are not in live composition. L6 closed: `SessionManager.__init__` loads `data/sessions.json`.
+- Not verified live: real email send, real app launch, real chat turn.

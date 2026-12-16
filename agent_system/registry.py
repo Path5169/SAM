@@ -6,8 +6,30 @@ import hashlib
 import inspect
 import json
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import Any, Callable
+
+
+_invocation_scope: ContextVar[dict[str, Any]] = ContextVar("sam_tool_invocation_scope", default={})
+
+
+@contextmanager
+def invocation_scope(*, project_id: str | None = None, trust_level: Any = None, task_id: str | None = None):
+    """Set the data-origin scope for tool calls in this async context."""
+    current = dict(_invocation_scope.get())
+    if project_id is not None:
+        current["project_id"] = project_id
+    if trust_level is not None:
+        current["trust_level"] = trust_level
+    if task_id is not None:
+        current["task_id"] = task_id
+    token = _invocation_scope.set(current)
+    try:
+        yield
+    finally:
+        _invocation_scope.reset(token)
 
 
 def arguments_hash(kwargs: dict[str, Any]) -> str:
@@ -217,16 +239,20 @@ class ToolRegistry:
             raise KeyError(f"Unknown tool: '{name}'")
         _validate_tool_args(spec, kwargs)
         if self._authorizer is not None:
+            scope = _invocation_scope.get()
+            extra: dict[str, Any] = {"params_hash": arguments_hash(kwargs)}
+            for key in ("project_id", "trust_level", "task_id"):
+                if scope.get(key) is not None:
+                    extra[key] = scope[key]
             try:
                 sig = inspect.signature(self._authorizer)
-                accepts_hash = "params_hash" in sig.parameters or any(
-                    p.kind == inspect.Parameter.VAR_KEYWORD for p in sig.parameters.values()
-                )
+                params = sig.parameters
+                if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values()):
+                    self._authorizer(spec, kwargs, **extra)
+                else:
+                    accepted = {k: v for k, v in extra.items() if k in params}
+                    self._authorizer(spec, kwargs, **accepted)
             except (TypeError, ValueError):
-                accepts_hash = False
-            if accepts_hash:
-                self._authorizer(spec, kwargs, params_hash=arguments_hash(kwargs))
-            else:
                 self._authorizer(spec, kwargs)
         elif self._execution_policy is not None:
             self._execution_policy.authorize(spec, kwargs)

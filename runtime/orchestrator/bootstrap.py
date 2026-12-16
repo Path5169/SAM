@@ -896,20 +896,6 @@ async def _start_runtime_impl(
         degraded_subsystems["integration_manager"] = repr(_exc)
         logger.warning("Could not initialize IntegrationManager: %s", _exc, exc_info=True)
 
-    if model_gateway is not None and hasattr(application, "llm_router") and application.llm_router is not None:
-        try:
-            if hasattr(application.llm_router, "attach_unified_gateway"):
-                application.llm_router.attach_unified_gateway(model_gateway)
-            else:
-                application.llm_router._caller = model_gateway.as_chat_caller()
-                application.llm_router._backend = "unified_model_gateway"
-                if hasattr(application.llm_router, "_kwargs") and isinstance(application.llm_router._kwargs, dict):
-                    application.llm_router._kwargs["model"] = model_gateway._default_model
-            logger.info("application.llm_router bridged to UnifiedModelGateway (default model: %s)", model_gateway._default_model)
-        except Exception as _exc:
-            degraded_subsystems["llm_router_bridge"] = repr(_exc)
-            logger.warning("Could not bridge application.llm_router to UnifiedModelGateway: %s", _exc, exc_info=True)
-
     context.degraded_subsystems = degraded_subsystems
     if degraded_subsystems:
         logger.warning("Runtime started with degraded Phase 1-6 subsystems: %s", list(degraded_subsystems))
